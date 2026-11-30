@@ -9,27 +9,36 @@ import {
     Award,
     Calendar,
     Shield,
-} from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import FormField from '@/components/form-field';
-import type { SchoolProfile } from '@/types/school-profile';
-import { logoFields } from './section-card';
+} from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import FormField from "@/components/form-field";
+import type { SchoolProfile } from "@/types/school-profile";
+import { Link } from "@inertiajs/react";
+import { home } from "@/routes";
+import { useState } from "react";
+import { AspectRatio } from "@/components/ui/aspect-ratio";
 
 interface SidebarProps {
-    data: SchoolProfile;
+    form: SchoolProfile;
+    previewImage: Record<string, string> | null;
+    handleImageChange: (name: string, file: File | null) => void;
+    setData: (field: any, val: any) => void;
     errors?: Record<string, string>;
 }
 
 export default function SchoolProfileSidebar({
-    data,
+    form,
+    previewImage,
+    handleImageChange,
+    setData,
     errors = {},
 }: SidebarProps) {
     return (
         <div className="flex flex-col gap-4">
             {/* Logo Section */}
             <Card className="bg-muted/50">
-                <CardHeader className="pb-3">
+                <CardHeader>
                     <div className="flex items-start gap-3">
                         <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary dark:bg-primary/20">
                             <ImageIcon className="size-5" />
@@ -45,51 +54,46 @@ export default function SchoolProfileSidebar({
                     </div>
                 </CardHeader>
                 <CardContent className="space-y-4 pt-2">
-                    <div className="relative mx-auto aspect-square w-full max-w-xs overflow-hidden rounded-lg border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-800">
-                        {data.logo ? (
-                            <img
-                                src={data.logo}
-                                alt={`${data.name} Logo`}
-                                className="h-full w-full object-cover"
-                            />
-                        ) : (
-                            <div className="flex h-full flex-col items-center justify-center gap-2 text-slate-400 dark:text-slate-500">
-                                <ImageIcon className="size-12" />
-                                <span className="text-sm">Belum ada logo</span>
-                            </div>
-                        )}
-                    </div>
+                    <Card>
+                        <CardContent>
+                            <AspectRatio ratio={1 / 1}>
+                                {previewImage?.logo || form.logo_link ? (
+                                    <img
+                                        src={
+                                            previewImage?.logo ??
+                                            (form.logo_link as string)
+                                        }
+                                        alt={`${form.name} Logo`}
+                                        className="h-full w-full object-cover"
+                                    />
+                                ) : (
+                                    <div className="flex h-full flex-col items-center justify-center gap-2 text-slate-400 dark:text-slate-500">
+                                        <ImageIcon className="size-8" />
+                                        <span className="text-sm">
+                                            Belum ada logo
+                                        </span>
+                                    </div>
+                                )}
+                            </AspectRatio>
+                        </CardContent>
+                    </Card>
 
                     <FormField
-                        {...logoFields[0]}
-                        defaultValue={data.logo ?? ''}
+                        name="logo"
+                        label="Ganti Logo Sekolah"
+                        type="file"
+                        className="sm:col-span-2"
+                        onChange={(val) =>
+                            handleImageChange("logo", val as File | null)
+                        }
                         error={errors.logo}
                     />
-
-                    <div className="flex gap-2">
-                        <Button
-                            type="button"
-                            variant="outline"
-                            className="flex-1 gap-2"
-                        >
-                            <Upload className="size-4" />
-                            Upload
-                        </Button>
-                        <Button
-                            type="button"
-                            variant="outline"
-                            className="flex-1 gap-2"
-                        >
-                            <Camera className="size-4" />
-                            Kamera
-                        </Button>
-                    </div>
                 </CardContent>
             </Card>
 
             {/* Headmaster Section */}
             <Card className="bg-muted/50">
-                <CardHeader className="pb-3">
+                <CardHeader>
                     <div className="flex items-start gap-3">
                         <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary dark:bg-primary/20">
                             <ImageIcon className="size-5" />
@@ -105,57 +109,52 @@ export default function SchoolProfileSidebar({
                     </div>
                 </CardHeader>
                 <CardContent className="space-y-4 pt-2">
-                    <div className="flex items-start gap-4">
-                        <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-800">
-                            {data.headmaster_photo ? (
-                                <img
-                                    src={data.headmaster_photo}
-                                    alt={
-                                        data.headmaster_name ?? 'Kepala Sekolah'
-                                    }
-                                    className="h-full w-full object-cover"
-                                />
-                            ) : (
-                                <div className="flex h-full items-center justify-center text-slate-400 dark:text-slate-500">
-                                    <ImageIcon className="size-8" />
-                                </div>
-                            )}
-                        </div>
-                        <div className="min-w-0 flex-1">
-                            <p className="truncate font-medium text-slate-900 dark:text-slate-100">
-                                {data.headmaster_name ?? 'Belum diisi'}
-                            </p>
-                            <p className="mt-1 line-clamp-2 text-sm text-slate-500 dark:text-slate-400">
-                                {data.headmaster_greeting ??
-                                    'Belum ada sambutan'}
-                            </p>
-                        </div>
-                    </div>
-
-                    <div className="flex gap-2">
-                        <Button
-                            type="button"
-                            variant="outline"
-                            className="flex-1 gap-2"
-                        >
-                            <Edit className="size-4" />
-                            Edit Sambutan
-                        </Button>
-                        <Button
-                            type="button"
-                            variant="outline"
-                            className="flex-1 gap-2"
-                        >
-                            <Camera className="size-4" />
-                            Ganti Foto
-                        </Button>
-                    </div>
+                    <Card>
+                        <CardContent>
+                            <AspectRatio ratio={3 / 4}>
+                                {previewImage?.headmaster_photo ||
+                                form.headmaster_photo_link ? (
+                                    <img
+                                        src={
+                                            previewImage?.headmaster_photo ??
+                                            (form.headmaster_photo_link as string)
+                                        }
+                                        alt={
+                                            form.headmaster_name ??
+                                            "Kepala Sekolah"
+                                        }
+                                        className="h-full w-full object-cover"
+                                    />
+                                ) : (
+                                    <div className="flex h-full flex-col items-center justify-center gap-2 text-slate-400 dark:text-slate-500">
+                                        <ImageIcon className="size-8" />
+                                        <span className="text-sm">
+                                            Belum ada foto
+                                        </span>
+                                    </div>
+                                )}
+                            </AspectRatio>
+                        </CardContent>
+                    </Card>
+                    <FormField
+                        name="headmaster_photo"
+                        label="Ganti Foto Kepala Sekolah"
+                        type="file"
+                        className="sm:col-span-2"
+                        onChange={(val) =>
+                            handleImageChange(
+                                "headmaster_photo",
+                                val as File | null,
+                            )
+                        }
+                        error={errors.headmaster_photo}
+                    />
                 </CardContent>
             </Card>
 
             {/* Quick Actions */}
             <Card className="bg-muted/50">
-                <CardHeader className="pb-3">
+                <CardHeader>
                     <div className="flex items-start gap-3">
                         <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary dark:bg-primary/20">
                             <Download className="size-5" />
@@ -178,23 +177,30 @@ export default function SchoolProfileSidebar({
                     <Button
                         variant="outline"
                         className="w-full justify-center gap-2"
+                        asChild
                     >
-                        <ExternalLink className="size-4" />
-                        Lihat Halaman Publik
+                        <Link href={home.url()}>
+                            <ExternalLink className="size-4" />
+                            Lihat Halaman Publik
+                        </Link>
                     </Button>
                     <Button
+                        type="submit"
                         variant="outline"
                         className="w-full justify-center gap-2"
+                        asChild
                     >
-                        <MapPin className="size-4" />
-                        Buka di Google Maps
+                        <a href={form.maps_url ?? "#"}>
+                            <MapPin className="size-4" />
+                            Buka di Google Maps
+                        </a>
                     </Button>
                 </CardContent>
             </Card>
 
             {/* Stats Summary */}
             <Card className="bg-muted/50">
-                <CardHeader className="pb-3">
+                <CardHeader>
                     <div className="flex items-start gap-3">
                         <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary dark:bg-primary/20">
                             <Award className="size-5" />
@@ -214,7 +220,7 @@ export default function SchoolProfileSidebar({
                                 NPSN
                             </dt>
                             <dd className="font-medium text-slate-900 dark:text-slate-100">
-                                {data.npsn ?? '-'}
+                                {form.npsn ?? "-"}
                             </dd>
                         </div>
                         <div className="flex justify-between">
@@ -222,7 +228,7 @@ export default function SchoolProfileSidebar({
                                 Akreditasi
                             </dt>
                             <dd className="font-medium text-slate-900 dark:text-slate-100">
-                                {data.accreditation ?? '-'}
+                                {form.accreditation ?? "-"}
                             </dd>
                         </div>
                         <div className="flex justify-between">
@@ -230,7 +236,7 @@ export default function SchoolProfileSidebar({
                                 Tahun Berdiri
                             </dt>
                             <dd className="font-medium text-slate-900 dark:text-slate-100">
-                                {data.established_year ?? '-'}
+                                {form.established_year ?? "-"}
                             </dd>
                         </div>
                         <div className="flex justify-between">

@@ -37,8 +37,6 @@ return new class extends Migration
             $table->string('phone', 20)->nullable();
             $table->string('whatsapp', 20)->nullable();
             $table->string('email', 150)->nullable();
-            $table->decimal('latitude', 10, 7)->nullable();
-            $table->decimal('longitude', 10, 7)->nullable();
             $table->text('maps_embed_url')->nullable();
             $table->json('social_links')->nullable();
             $table->timestamps();

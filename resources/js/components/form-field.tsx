@@ -1,9 +1,9 @@
-import * as React from 'react';
-import { cn } from '@/lib/utils';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
-import { Label } from '@/components/ui/label';
-import { Checkbox } from '@/components/ui/checkbox';
+import * as React from "react";
+import { cn } from "@/lib/utils";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
     Select,
     SelectContent,
@@ -12,25 +12,28 @@ import {
     SelectLabel,
     SelectTrigger,
     SelectValue,
-} from '@/components/ui/select';
-import { Field, FieldError } from './ui/field';
+} from "@/components/ui/select";
+import { Field, FieldError } from "./ui/field";
+import { Button } from "./ui/button";
+import { Upload } from "lucide-react";
 
-interface FormFieldProps {
+export interface FormFieldProps {
     name: string;
     label?: string;
     type?:
-        | 'text'
-        | 'number'
-        | 'email'
-        | 'password'
-        | 'textarea'
-        | 'select'
-        | 'date'
-        | 'checkbox';
+        | "text"
+        | "number"
+        | "file"
+        | "email"
+        | "password"
+        | "textarea"
+        | "select"
+        | "date"
+        | "checkbox";
     defaultValue?: string | number | readonly string[] | undefined | boolean;
     value?: string | number | readonly string[] | undefined | boolean;
     onChange?: (
-        value: string | number | readonly string[] | boolean,
+        value: string | number | readonly string[] | File | boolean | null,
     ) => void;
     onCheckedChange?: (checked: boolean) => void;
     placeholder?: string;
@@ -45,12 +48,12 @@ interface FormFieldProps {
 export default function FormField({
     name,
     label,
-    type = 'text',
+    type = "text",
     defaultValue,
     value,
     onChange,
     onCheckedChange,
-    placeholder = '',
+    placeholder = "",
     options = [],
     rows,
     disabled = false,
@@ -61,25 +64,25 @@ export default function FormField({
     const errorId = `${name}-error`;
     const invalid = Boolean(error);
     const ariaProps = {
-        'aria-invalid': invalid,
-        'aria-describedby': invalid ? errorId : undefined,
+        "aria-invalid": invalid,
+        "aria-describedby": invalid ? errorId : undefined,
     };
 
     const isControlled = value !== undefined;
 
     return (
-        <Field className={cn('flex w-full flex-col gap-2', className)}>
+        <Field className={cn("flex w-full flex-col gap-2", className)}>
             {label && (
                 <Label
                     htmlFor={name}
-                    className={cn(invalid && 'text-destructive')}
+                    className={cn(invalid && "text-destructive")}
                 >
                     {label}
                     {required && <span className="text-destructive">*</span>}
                 </Label>
             )}
 
-            {type === 'textarea' ? (
+            {type === "textarea" ? (
                 <Textarea
                     id={name}
                     name={name}
@@ -99,7 +102,7 @@ export default function FormField({
                     disabled={disabled}
                     {...ariaProps}
                 />
-            ) : type === 'select' ? (
+            ) : type === "select" ? (
                 <Select
                     name={name}
                     value={isControlled ? String(value) : undefined}
@@ -130,7 +133,7 @@ export default function FormField({
                         </SelectGroup>
                     </SelectContent>
                 </Select>
-            ) : type === 'checkbox' ? (
+            ) : type === "checkbox" ? (
                 <div className="flex items-center gap-2">
                     <Checkbox
                         id={name}
@@ -151,12 +154,44 @@ export default function FormField({
                         {label}
                     </Label>
                 </div>
+            ) : type === "file" ? (
+                <>
+                    <Input
+                        id={name}
+                        name={name}
+                        type={type}
+                        onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                            const file = e.target.files
+                                ? e.target.files[0]
+                                : null;
+                            onChange?.(file ?? null);
+                        }}
+                        placeholder={placeholder}
+                        disabled={disabled}
+                        {...ariaProps}
+                        className="hidden"
+                    />
+                    <Button
+                        type="button"
+                        variant="outline"
+                        className="flex-1 gap-2"
+                        disabled={disabled}
+                        asChild
+                    >
+                        <label htmlFor={name}>
+                            <Upload className="size-4" />
+                            Upload
+                        </label>
+                    </Button>
+                </>
             ) : (
                 <Input
                     id={name}
                     name={name}
                     type={type}
-                    value={isControlled ? (value as string | number) : undefined}
+                    value={
+                        isControlled ? (value as string | number) : undefined
+                    }
                     defaultValue={
                         !isControlled
                             ? (defaultValue as

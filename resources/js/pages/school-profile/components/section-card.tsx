@@ -22,6 +22,7 @@ import {
     Download,
     Camera,
     Upload,
+    ImageIcon,
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -30,11 +31,9 @@ import { Form } from "@inertiajs/react";
 import FormField from "@/components/form-field";
 import FormFieldWrapper from "@/components/form-field-wrapper";
 import type { ComponentProps } from "react";
-import type {
-    SchoolProfile,
-    MissionItem,
-    SocialLink,
-} from "@/types/school-profile";
+import type { SchoolProfile, SocialLink } from "@/types/school-profile";
+import { AspectRatio } from "@/components/ui/aspect-ratio";
+import { RichEditor } from "@/components/rich-editor";
 
 type FieldConfig = ComponentProps<typeof FormField>;
 
@@ -86,6 +85,44 @@ const visionFields: FieldConfig[] = [
     },
 ];
 
+const missionFields: FieldConfig[] = [
+    {
+        name: "mission_0",
+        label: "Misi 1",
+        type: "textarea",
+        placeholder: "Misi pertama",
+        rows: 2,
+    },
+    {
+        name: "mission_1",
+        label: "Misi 2",
+        type: "textarea",
+        placeholder: "Misi kedua",
+        rows: 2,
+    },
+    {
+        name: "mission_2",
+        label: "Misi 3",
+        type: "textarea",
+        placeholder: "Misi ketiga",
+        rows: 2,
+    },
+    {
+        name: "mission_3",
+        label: "Misi 4",
+        type: "textarea",
+        placeholder: "Misi keempat",
+        rows: 2,
+    },
+    {
+        name: "mission_4",
+        label: "Misi 5",
+        type: "textarea",
+        placeholder: "Misi kelima",
+        rows: 2,
+    },
+];
+
 const headmasterFields: FieldConfig[] = [
     {
         name: "headmaster_name",
@@ -93,12 +130,6 @@ const headmasterFields: FieldConfig[] = [
         className: "sm:col-span-2",
         placeholder: "Nama lengkap",
         required: true,
-    },
-    {
-        name: "headmaster_photo",
-        label: "Foto Kepala Sekolah",
-        type: "text",
-        placeholder: "/images/headmaster.jpg",
     },
     {
         name: "headmaster_greeting",
@@ -117,13 +148,18 @@ const addressFields: FieldConfig[] = [
         type: "textarea",
         placeholder: "Alamat lengkap sekolah",
         rows: 2,
+        className: "sm:col-span-3",
+    },
+    {
+        name: "regency",
+        label: "Kabupaten/Kota",
+        placeholder: "Kabupaten/Kota",
         className: "sm:col-span-2",
     },
+    { name: "postal_code", label: "Kode Pos", placeholder: "Kode pos" },
     { name: "village", label: "Kelurahan/Desa", placeholder: "Kelurahan/Desa" },
     { name: "district", label: "Kecamatan", placeholder: "Kecamatan" },
-    { name: "regency", label: "Kabupaten/Kota", placeholder: "Kabupaten/Kota" },
     { name: "province", label: "Provinsi", placeholder: "Provinsi" },
-    { name: "postal_code", label: "Kode Pos", placeholder: "Kode pos" },
 ];
 
 const contactFields: FieldConfig[] = [
@@ -138,8 +174,6 @@ const contactFields: FieldConfig[] = [
 ];
 
 const coordinateFields: FieldConfig[] = [
-    { name: "latitude", label: "Latitude", placeholder: "-7.5668" },
-    { name: "longitude", label: "Longitude", placeholder: "110.8218" },
     {
         name: "maps_embed_url",
         label: "Google Maps Embed URL",
@@ -197,16 +231,6 @@ const socialFields: FieldConfig[] = [
     },
 ];
 
-const logoFields: FieldConfig[] = [
-    {
-        name: "logo",
-        label: "Logo Sekolah",
-        type: "text",
-        placeholder: "/images/logo-school.png",
-        className: "sm:col-span-2",
-    },
-];
-
 interface SectionCardProps {
     title: string;
     description: string;
@@ -224,7 +248,7 @@ export function SectionCard({
 }: SectionCardProps) {
     return (
         <Card className={`${className ?? ""} bg-muted/50`}>
-            <CardHeader className="pb-3">
+            <CardHeader>
                 <div className="flex items-start gap-3">
                     <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary dark:bg-primary/20">
                         <Icon className="size-5" />
@@ -243,72 +267,55 @@ export function SectionCard({
 }
 
 function renderMissionFields(
-    data: SchoolProfile,
+    form: SchoolProfile,
+    setData: (field: string, val: any) => void,
     errors: Record<string, string>,
 ) {
-    // return missionFields.map((field, index) => {
-    //     const value = JSON.parse(data.mission)[index] ?? "";
-    //     return (
-    //         <FormField
-    //             key={value}
-    //             {...field}
-    //             defaultValue={value}
-    //             error={errors[field.name]}
-    //         />
-    //     );
-    // });
-    //
-    //
-    return JSON.parse(data.mission).map((value: string, index: number) => {
-        console.log(value);
-        console.log(index);
+    return missionFields.map((field, index) => {
+        const value = form.mission?.[index] || "";
         return (
             <FormField
-                key={value}
-                name="mission[]"
-                label={"Misi ke " + index}
-                type="textarea"
-                rows={2}
-                defaultValue={value}
-                error={errors["mission"]}
+                key={field.name}
+                {...field}
+                value={value}
+                onChange={(val) => {
+                    const newMission = [...(form.mission || [])];
+                    newMission[index] = val as string;
+                    setData("mission", newMission);
+                }}
+                error={errors.mission}
             />
         );
     });
 }
 
 function renderSocialFields(
-    data: SchoolProfile,
+    form: SchoolProfile,
     errors: Record<string, string>,
 ) {
-    return socialFields.map((field) => {
-        const platform = field.name.replace("social_", "");
-        // const value =
-        //     data.social_links?.find((s) => s.platform === platform)?.url ?? '';
-        {
-            /*<FormField
-                key={field.name}
-                {...field}
-                defaultValue={value}
-                error={errors[field.name]}
-            />*/
-        }
-        return (
-            <>
-                Lorem ipsum dolor, sit amet consectetur adipisicing elit. Ab
-                dicta dolores amet aliquam quidem, illo aperiam itaque quaerat
-                exercitationem sed esse eius quos sapiente labore veniam nihil
-                error veritatis deserunt.
-            </>
-        );
-    });
+    return socialFields.map((field) => (
+        <FormField
+            key={field.name}
+            {...field}
+            value={form[field.name] ?? ""}
+            onChange={(val) => form.setData(field.name as any, val)}
+            error={errors[field.name]}
+        />
+    ));
 }
 
 export function SchoolProfileMainForm({
-    data,
+    form,
+    setData,
     errors = {},
+    previewImage,
+    handleImageChange,
 }: {
-    data: SchoolProfile;
+    form: SchoolProfile;
+    setData: (field: any, val: any) => void;
     errors?: Record<string, string>;
+    previewImage: Record<string, string> | null;
+    handleImageChange: (name: string, file: File | null) => void;
 }) {
     return (
         <div className="flex flex-col gap-4">
@@ -323,14 +330,8 @@ export function SchoolProfileMainForm({
                         <FormField
                             key={field.name}
                             {...field}
-                            defaultValue={
-                                data[field.name as keyof SchoolProfile] as
-                                    | string
-                                    | number
-                                    | readonly string[]
-                                    | boolean
-                                    | undefined
-                            }
+                            value={form[field.name] ?? ""}
+                            onChange={(val) => setData(field.name as any, val)}
                             error={errors[field.name]}
                         />
                     ))}
@@ -348,14 +349,8 @@ export function SchoolProfileMainForm({
                         <FormField
                             key={field.name}
                             {...field}
-                            defaultValue={
-                                data[field.name as keyof SchoolProfile] as
-                                    | string
-                                    | number
-                                    | readonly string[]
-                                    | boolean
-                                    | undefined
-                            }
+                            value={form[field.name] ?? ""}
+                            onChange={(val) => setData(field.name as any, val)}
                             error={errors[field.name]}
                         />
                     ))}
@@ -365,7 +360,7 @@ export function SchoolProfileMainForm({
                     Misi
                 </label>
                 <FormFieldWrapper cols={1}>
-                    {renderMissionFields(data, errors)}
+                    {renderMissionFields(form, setData, errors)}
                 </FormFieldWrapper>
             </SectionCard>
 
@@ -380,28 +375,8 @@ export function SchoolProfileMainForm({
                         <FormField
                             key={field.name}
                             {...field}
-                            defaultValue={
-                                field.name.startsWith("headmaster_")
-                                    ? (data.headmaster?.[
-                                          field.name.replace(
-                                              "headmaster_",
-                                              "",
-                                          ) as keyof typeof data.headmaster
-                                      ] as
-                                          | string
-                                          | number
-                                          | readonly string[]
-                                          | boolean
-                                          | undefined)
-                                    : (data[
-                                          field.name as keyof SchoolProfile
-                                      ] as
-                                          | string
-                                          | number
-                                          | readonly string[]
-                                          | boolean
-                                          | undefined)
-                            }
+                            value={form[field.name] ?? ""}
+                            onChange={(val) => setData(field.name as any, val)}
                             error={errors[field.name]}
                         />
                     ))}
@@ -414,19 +389,13 @@ export function SchoolProfileMainForm({
                 description="Alamat lengkap dan informasi kontak yang dapat dihubungi publik"
                 icon={MapPin}
             >
-                <FormFieldWrapper cols={2}>
+                <FormFieldWrapper cols={3}>
                     {addressFields.map((field) => (
                         <FormField
                             key={field.name}
                             {...field}
-                            defaultValue={
-                                data[field.name as keyof SchoolProfile] as
-                                    | string
-                                    | number
-                                    | readonly string[]
-                                    | boolean
-                                    | undefined
-                            }
+                            value={form[field.name] ?? ""}
+                            onChange={(val) => setData(field.name as any, val)}
                             error={errors[field.name]}
                         />
                     ))}
@@ -437,14 +406,8 @@ export function SchoolProfileMainForm({
                         <FormField
                             key={field.name}
                             {...field}
-                            defaultValue={
-                                data[field.name as keyof SchoolProfile] as
-                                    | string
-                                    | number
-                                    | readonly string[]
-                                    | boolean
-                                    | undefined
-                            }
+                            value={form[field.name] ?? ""}
+                            onChange={(val) => setData(field.name as any, val)}
                             error={errors[field.name]}
                         />
                     ))}
@@ -462,22 +425,16 @@ export function SchoolProfileMainForm({
                         <FormField
                             key={field.name}
                             {...field}
-                            defaultValue={
-                                data[field.name as keyof SchoolProfile] as
-                                    | string
-                                    | number
-                                    | readonly string[]
-                                    | boolean
-                                    | undefined
-                            }
+                            value={form[field.name] ?? ""}
+                            onChange={(val) => setData(field.name as any, val)}
                             error={errors[field.name]}
                         />
                     ))}
                 </FormFieldWrapper>
-                {data.maps_embed_url && (
+                {form.maps_embed_url && (
                     <div className="mt-4 overflow-hidden rounded-lg border border-slate-200 dark:border-slate-700">
                         <iframe
-                            src={data.maps_embed_url}
+                            src={form.maps_embed_url}
                             width="100%"
                             height="300"
                             style={{ border: 0 }}
@@ -497,48 +454,66 @@ export function SchoolProfileMainForm({
                 icon={Users}
             >
                 <FormFieldWrapper cols={1}>
-                    {orgStructureFields.map((field) => (
-                        <FormField
-                            key={field.name}
-                            {...field}
-                            defaultValue={
-                                data[field.name as keyof SchoolProfile] as
-                                    | string
-                                    | number
-                                    | readonly string[]
-                                    | boolean
-                                    | undefined
-                            }
-                            error={errors[field.name]}
-                        />
-                    ))}
+                    <Card>
+                        <CardContent>
+                            <AspectRatio ratio={16 / 9}>
+                                {previewImage?.org_structure_image ||
+                                form.org_structure_image_link ? (
+                                    <img
+                                        src={
+                                            previewImage?.org_structure_image ??
+                                            (form.org_structure_image_link as string)
+                                        }
+                                        alt={
+                                            form.headmaster_name ??
+                                            "Kepala Sekolah"
+                                        }
+                                        className="h-full w-full object-cover"
+                                    />
+                                ) : (
+                                    <div className="flex h-full flex-col items-center justify-center gap-2 text-slate-400 dark:text-slate-500">
+                                        <ImageIcon className="size-8" />
+                                        <span className="text-sm">
+                                            Belum ada foto
+                                        </span>
+                                    </div>
+                                )}
+                            </AspectRatio>
+                        </CardContent>
+                    </Card>
+                    <FormField
+                        name="org_structure_image"
+                        label="Ganti Foto Kepala Sekolah"
+                        type="file"
+                        className="sm:col-span-2"
+                        onChange={(val) =>
+                            handleImageChange(
+                                "org_structure_image",
+                                val as File | null,
+                            )
+                        }
+                        error={errors.org_structure_image}
+                    />{" "}
                 </FormFieldWrapper>
             </SectionCard>
 
             {/* Sejarah */}
-            <SectionCard
-                title="Sejarah Madrasah"
-                description="Riwayat pendirian dan perkembangan madrasah dari masa ke masa"
-                icon={History}
-            >
-                <FormFieldWrapper cols={1}>
-                    {historyFields.map((field) => (
-                        <FormField
-                            key={field.name}
-                            {...field}
-                            defaultValue={
-                                data[field.name as keyof SchoolProfile] as
-                                    | string
-                                    | number
-                                    | readonly string[]
-                                    | boolean
-                                    | undefined
-                            }
-                            error={errors[field.name]}
-                        />
-                    ))}
-                </FormFieldWrapper>
-            </SectionCard>
+            <div id="richEditor">
+                <SectionCard
+                    title="Sejarah Madrasah"
+                    description="Riwayat pendirian dan perkembangan madrasah dari masa ke masa"
+                    icon={History}
+                >
+                    <RichEditor
+                        name="logo"
+                        label="Ganti Logo Sekolah"
+                        className="sm:col-span-2"
+                        value={form.history ?? ""}
+                        onChange={(val) => setData("history" as any, val)}
+                        error={errors.history}
+                    />
+                </SectionCard>
+            </div>
 
             {/* Media Sosial */}
             <SectionCard
@@ -547,11 +522,9 @@ export function SchoolProfileMainForm({
                 icon={Globe}
             >
                 <FormFieldWrapper cols={2}>
-                    {renderSocialFields(data, errors)}
+                    {renderSocialFields(form, errors)}
                 </FormFieldWrapper>
             </SectionCard>
         </div>
     );
 }
-
-export { logoFields };

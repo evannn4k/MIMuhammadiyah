@@ -13,7 +13,7 @@ export interface SocialLink {
 }
 
 export interface SchoolProfile {
-    id: string;
+    id: number;
     name: string;
     tagline: string | null;
     npsn: string | null;
@@ -21,14 +21,17 @@ export interface SchoolProfile {
     accreditation: string | null;
     accreditation_year: string | null;
     established_year: string | null;
-    logo: string | null;
+    logo: string | File | null;
+    logo_url: string | null;
     history: string | null;
     vision: string | null;
-    mission: string;
+    mission: string[];
     headmaster_name: string | null;
     headmaster_photo: string | null;
+    headmaster_photo_link: string | null;
     headmaster_greeting: string | null;
     org_structure_image: string | null;
+    org_structure_image_link: string | null;
     address: string;
     village: string | null;
     district: string | null;
@@ -38,9 +41,8 @@ export interface SchoolProfile {
     phone: string | null;
     whatsapp: string | null;
     email: string | null;
-    latitude: string | null;
-    longitude: string | null;
     maps_embed_url: string | null;
+    maps_url: string | null;
     social_links: SocialLink[];
     created_at: string;
     updated_at?: string;
