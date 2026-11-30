@@ -23,6 +23,7 @@ import {
     Camera,
     Upload,
     ImageIcon,
+    Plus,
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -31,9 +32,19 @@ import { Form } from "@inertiajs/react";
 import FormField from "@/components/form-field";
 import FormFieldWrapper from "@/components/form-field-wrapper";
 import type { ComponentProps } from "react";
-import type { SchoolProfile, SocialLink } from "@/types/school-profile";
+import type {
+    SchoolProfile,
+    SocialLink,
+    SocialMedia,
+} from "@/types/school-profile";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { RichEditor } from "@/components/rich-editor";
+import {
+    FacebookIcon,
+    InstagramIcon,
+    TiktokIcon,
+    YouTubeIcon,
+} from "@/components/icons/social-media";
 
 type FieldConfig = ComponentProps<typeof FormField>;
 
@@ -206,28 +217,32 @@ const historyFields: FieldConfig[] = [
 
 const socialFields: FieldConfig[] = [
     {
-        name: "social_facebook",
+        name: "facebook",
         label: "Facebook",
-        type: "text",
+        type: "group",
         placeholder: "https://facebook.com/...",
+        icon: <FacebookIcon />,
     },
     {
-        name: "social_instagram",
+        name: "instagram",
         label: "Instagram",
-        type: "text",
+        type: "group",
         placeholder: "https://instagram.com/...",
+        icon: <InstagramIcon />,
     },
     {
-        name: "social_youtube",
+        name: "youtube",
         label: "YouTube",
-        type: "text",
+        type: "group",
         placeholder: "https://youtube.com/...",
+        icon: <YouTubeIcon />,
     },
     {
-        name: "social_website",
-        label: "Website",
-        type: "text",
-        placeholder: "https://sekolah.sch.id",
+        name: "tiktok",
+        label: "Tiktok",
+        type: "group",
+        placeholder: "https://tiktok.com/...",
+        icon: <TiktokIcon />,
     },
 ];
 
@@ -292,13 +307,20 @@ function renderMissionFields(
 function renderSocialFields(
     form: SchoolProfile,
     errors: Record<string, string>,
+    socialMedia: SocialMedia,
+    setSocialMedia: React.Dispatch<React.SetStateAction<SocialMedia>>,
 ) {
     return socialFields.map((field) => (
         <FormField
             key={field.name}
             {...field}
-            value={form[field.name] ?? ""}
-            onChange={(val) => form.setData(field.name as any, val)}
+            value={socialMedia[field.name as keyof SocialMedia] ?? ""}
+            onChange={(val) => {
+                setSocialMedia((prev) => ({
+                    ...prev,
+                    [field.name as keyof SocialMedia]: String(val ?? ""),
+                }));
+            }}
             error={errors[field.name]}
         />
     ));
@@ -310,12 +332,16 @@ export function SchoolProfileMainForm({
     errors = {},
     previewImage,
     handleImageChange,
+    setSocialMedia,
+    socialMedia,
 }: {
     form: SchoolProfile;
     setData: (field: any, val: any) => void;
     errors?: Record<string, string>;
     previewImage: Record<string, string> | null;
     handleImageChange: (name: string, file: File | null) => void;
+    setSocialMedia: React.Dispatch<React.SetStateAction<SocialMedia>>;
+    socialMedia: SocialMedia;
 }) {
     return (
         <div className="flex flex-col gap-4">
@@ -522,7 +548,12 @@ export function SchoolProfileMainForm({
                 icon={Globe}
             >
                 <FormFieldWrapper cols={2}>
-                    {renderSocialFields(form, errors)}
+                    {renderSocialFields(
+                        form,
+                        errors,
+                        socialMedia,
+                        setSocialMedia,
+                    )}
                 </FormFieldWrapper>
             </SectionCard>
         </div>

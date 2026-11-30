@@ -20,7 +20,7 @@ class UpdateSchoolProfileController extends Controller
 
         try {
             $fileFields = ["logo", "headmaster_photo", "org_structure_image"];
-            
+
             foreach ($fileFields as $field) {
                 if ($request->hasFile($field)) {
                     ["file_path" => $pathName] = $this->fileService->save(

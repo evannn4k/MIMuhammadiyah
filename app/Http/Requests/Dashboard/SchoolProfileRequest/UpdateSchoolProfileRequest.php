@@ -54,6 +54,10 @@ class UpdateSchoolProfileRequest extends FormRequest
             "longitude" => "nullable|numeric|between:-180,180",
             "maps_embed_url" => "nullable|string",
             "social_links" => "nullable|array",
+            "social_links.facebook" => "nullable|url|max:255",
+            "social_links.instagram" => "nullable|url|max:255",
+            "social_links.youtube" => "nullable|url|max:255",
+            "social_links.tiktok" => "nullable|url|max:255",
         ];
     }
 

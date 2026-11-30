@@ -7,11 +7,12 @@ import { dashboard } from "@/routes";
 import dashboardRoutes from "@/routes/dashboard";
 import { SchoolProfileMainForm } from "./components/section-card";
 import SchoolProfileSidebar from "./components/sidebar";
-import type { SchoolProfile } from "@/types/school-profile";
+import type { SchoolProfile, SocialMedia } from "@/types/school-profile";
 import { Building2, Edit } from "lucide-react";
 import { Spinner } from "@/components/ui/spinner";
 import { useEffect, useState } from "react";
 import { update } from "@/routes/dashboard/school-profile";
+import { router } from "@inertiajs/react";
 
 interface SchoolProfilePageProps {
     data: SchoolProfile;
@@ -22,10 +23,21 @@ export default function SchoolProfilePage({ data }: SchoolProfilePageProps) {
         {},
     );
 
+    const initialSocialMedia = {
+        facebook: data.social_links.facebook ?? "",
+        instagram: data.social_links.instagram ?? "",
+        youtube: data.social_links.youtube ?? "",
+        tiktok: data.social_links.tiktok ?? "",
+    };
+
+    const [socialMedia, setSocialMedia] =
+        useState<SocialMedia>(initialSocialMedia);
+
     const {
         data: form,
         setData,
         put,
+        transform,
         processing,
         errors,
         clearErrors,
@@ -39,6 +51,11 @@ export default function SchoolProfilePage({ data }: SchoolProfilePageProps) {
         e.preventDefault();
         const actionUrl = update.url(data.id);
 
+        transform((data) => ({
+            ...data,
+            social_links: socialMedia,
+        }));
+
         put(actionUrl, {
             preserveScroll: true,
             preserveState: true,
@@ -48,10 +65,7 @@ export default function SchoolProfilePage({ data }: SchoolProfilePageProps) {
                         URL.revokeObjectURL(url as string);
                     });
                 }
-                console.log(form);
-
                 setPreviewImage({});
-                // window.location.reload()
             },
         });
     };
@@ -72,8 +86,6 @@ export default function SchoolProfilePage({ data }: SchoolProfilePageProps) {
             [name]: URL.createObjectURL(file),
         }));
     };
-
-    console.log(form)
 
     return (
         <>
@@ -131,6 +143,8 @@ export default function SchoolProfilePage({ data }: SchoolProfilePageProps) {
                                     errors={errors}
                                     previewImage={previewImage}
                                     handleImageChange={handleImageChange}
+                                    setSocialMedia={setSocialMedia}
+                                    socialMedia={socialMedia}
                                 />
                             </div>
 

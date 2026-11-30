@@ -16,6 +16,11 @@ import {
 import { Field, FieldError } from "./ui/field";
 import { Button } from "./ui/button";
 import { Upload } from "lucide-react";
+import {
+    InputGroup,
+    InputGroupAddon,
+    InputGroupInput,
+} from "@/components/ui/input-group";
 
 export interface FormFieldProps {
     name: string;
@@ -29,7 +34,8 @@ export interface FormFieldProps {
         | "textarea"
         | "select"
         | "date"
-        | "checkbox";
+        | "checkbox"
+        | "group";
     defaultValue?: string | number | readonly string[] | undefined | boolean;
     value?: string | number | readonly string[] | undefined | boolean;
     onChange?: (
@@ -43,6 +49,7 @@ export interface FormFieldProps {
     className?: string;
     required?: boolean;
     error?: string;
+    icon?: React.ReactNode;
 }
 
 export default function FormField({
@@ -60,6 +67,7 @@ export default function FormField({
     className,
     required,
     error,
+    icon,
 }: FormFieldProps) {
     const errorId = `${name}-error`;
     const invalid = Boolean(error);
@@ -184,6 +192,28 @@ export default function FormField({
                         </label>
                     </Button>
                 </>
+            ) : type === "group" ? (
+                <InputGroup>
+                    {icon && <InputGroupAddon>{icon}</InputGroupAddon>}
+                    <InputGroupInput
+                        id={name}
+                        name={name}
+                        value={isControlled ? (value as string) : undefined}
+                        defaultValue={
+                            !isControlled
+                                ? (defaultValue as
+                                      | string
+                                      | number
+                                      | readonly string[]
+                                      | undefined)
+                                : undefined
+                        }
+                        onChange={(e) => onChange?.(e.target.value)}
+                        placeholder={placeholder}
+                        disabled={disabled}
+                        {...ariaProps}
+                    />
+                </InputGroup>
             ) : (
                 <Input
                     id={name}
