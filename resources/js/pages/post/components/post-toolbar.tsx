@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { Search, Filter, ChevronDown, ChevronUp, X } from 'lucide-react';
+import { useState } from 'react';
+import { Search, X } from 'lucide-react';
 import {
     Select,
     SelectContent,
@@ -23,10 +23,13 @@ interface PostToolbarProps {
 
 const categories = [
     { value: 'all', label: 'Semua Kategori' },
-    { value: 'Akademik', label: 'Akademik' },
-    { value: 'Kesiswaan & Ekskul', label: 'Kesiswaan & Ekskul' },
-    { value: 'Pengumuman Resmi', label: 'Pengumuman Resmi' },
-    { value: 'Prestasi', label: 'Prestasi' },
+    { value: 'akademik', label: 'Akademik' },
+    { value: 'kesiswaan', label: 'Kesiswaan' },
+    { value: 'kegiatan', label: 'Kegiatan' },
+    { value: 'pengumuman', label: 'Pengumuman' },
+    { value: 'prestasi', label: 'Prestasi' },
+    { value: 'keagamaan', label: 'Keagamaan' },
+    { value: 'umum', label: 'Umum' },
 ];
 
 const statuses = [
@@ -44,21 +47,10 @@ export default function PostToolbar({
     const [search, setSearch] = useState(query.search ?? '');
     const [isStatusOpen, setIsStatusOpen] = useState(false);
 
-    useEffect(() => {
-        setSearch(query.search ?? '');
-    }, [query.search]);
-
-    useEffect(() => {
-        if (search === (query.search ?? '')) {
-            return;
-        }
-
-        const timer = setTimeout(() => {
-            updateQuery({ search: search || undefined, page: 1 });
-        }, 400);
-
-        return () => clearTimeout(timer);
-    }, [search, query.search, updateQuery]);
+    const handleSearchSubmit = (e: React.FormEvent) => {
+        e.preventDefault();
+        updateQuery({ search: search || undefined, page: 1 });
+    };
 
     const handleCategoryChange = (value: string) => {
         updateQuery({ category: value === 'all' ? undefined : value, page: 1 });
@@ -68,15 +60,17 @@ export default function PostToolbar({
         updateQuery({ status: value === 'all' ? undefined : value, page: 1 });
         setIsStatusOpen(false);
     };
-
+    
     return (
         <Card className="bg-muted/50 p-4">
             <CardContent className="flex flex-col gap-4 p-0 md:flex-row md:items-center md:justify-between">
-                <div className="flex flex-1 items-center gap-2">
+                <form onSubmit={handleSearchSubmit} className="flex items-center gap-2">
                     <div className="flex-1 md:max-w-sm">
                         <InputGroup className="max-w-xs">
                             <InputGroupAddon align="inline-start">
-                                <Search className="size-4 text-muted-foreground" />
+                                <button type="submit" className="text-muted-foreground hover:text-foreground">
+                                    <Search className="size-4" />
+                                </button>
                             </InputGroupAddon>
                             <InputGroupInput
                                 placeholder="Cari judul artikel, penulis, atau kata kunci..."
@@ -96,7 +90,7 @@ export default function PostToolbar({
                             )}
                         </InputGroup>
                     </div>
-                </div>
+                </form>
 
                 <div className="flex flex-wrap items-center gap-2">
                     <Select

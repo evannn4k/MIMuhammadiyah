@@ -1,4 +1,4 @@
-import { Trash2Icon } from 'lucide-react';
+import { Trash2Icon } from "lucide-react";
 
 import {
     AlertDialog,
@@ -10,8 +10,8 @@ import {
     AlertDialogHeader,
     AlertDialogMedia,
     AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
-import { useModalType } from '@/types/modal';
+} from "@/components/ui/alert-dialog";
+import { useModalType } from "@/types/modal";
 
 export function DeleteAlert({
     modal,
@@ -22,11 +22,11 @@ export function DeleteAlert({
     modal: useModalType;
     title: string;
     description: string;
-    handleDelete: (id: any) => void;
+    handleDelete: (item: Record<string, any>) => void;
 }) {
     return (
         <AlertDialog
-            open={modal.isOpen('delete')}
+            open={modal.isOpen("delete")}
             onOpenChange={() => modal.closeModal()}
         >
             <AlertDialogContent size="sm">

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Plus, Search, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
@@ -29,30 +29,21 @@ export default function UserToolbar({
 }: UserToolbarProps) {
     const [search, setSearch] = useState(query.search ?? '');
 
-    useEffect(() => {
-        setSearch(query.search ?? '');
-    }, [query.search]);
-
-    useEffect(() => {
-        if (search === (query.search ?? '')) {
-            return;
-        }
-
-        const timer = setTimeout(() => {
-            updateQuery({ search: search || undefined, page: 1 });
-        }, 400);
-
-        return () => clearTimeout(timer);
-    }, [search, query.search, updateQuery]);
+    const handleSearchSubmit = (e: React.FormEvent) => {
+        e.preventDefault();
+        updateQuery({ search: search || undefined, page: 1 });
+    };
 
     return (
         <Card className="bg-muted/50 p-4">
             <CardContent className="flex flex-col gap-3 p-0 md:flex-row md:items-center md:justify-between">
-                <div className="flex flex-1 flex-col gap-3 sm:flex-row sm:items-center">
+                <form onSubmit={handleSearchSubmit} className="flex items-center gap-2">
                     <div className="w-full sm:max-w-xs">
                         <InputGroup className="max-w-xs">
                             <InputGroupAddon align="inline-start">
-                                <Search className="size-4 text-muted-foreground" />
+                                <button type="submit" className="text-muted-foreground hover:text-foreground">
+                                    <Search className="size-4" />
+                                </button>
                             </InputGroupAddon>
                             <InputGroupInput
                                 type="search"
@@ -76,7 +67,8 @@ export default function UserToolbar({
                             )}
                         </InputGroup>
                     </div>
-                </div>
+                </form>
+
                 <div className="flex flex-wrap items-center gap-2">
                     <Select
                         value={query.status ?? 'all'}

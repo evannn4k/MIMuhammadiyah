@@ -1,4 +1,4 @@
-import { Head } from "@inertiajs/react";
+import { Head, router } from "@inertiajs/react";
 import { useForm } from "@inertiajs/react";
 import { Link } from "@inertiajs/react";
 import { Button } from "@/components/ui/button";
@@ -17,9 +17,9 @@ import {
     Calendar,
     ImageIcon,
     Camera,
-    Trash2,
     TagIcon,
     Edit,
+    Trash2,
 } from "lucide-react";
 import { useState } from "react";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
@@ -30,7 +30,9 @@ import { Info } from "lucide-react";
 import { RichEditor } from "@/components/rich-editor";
 import { Switch } from "@/components/ui/switch";
 import { Post, PostCategory } from "@/types/post";
-import { update } from "@/routes/dashboard/post";
+import { update, deleteMethod } from "@/routes/dashboard/post";
+import { useModal } from "@/hooks/use-modal";
+import { DeleteAlert } from "@/components/delete-alert";
 
 interface PostShowProps {
     data: Post;
@@ -61,6 +63,15 @@ export default function PostShow({ data }: PostShowProps) {
         errors,
         clearErrors,
     } = useForm<Post>(initialValues);
+
+    const modal = useModal();
+
+    const handleDelete = (item: Record<string, any>) => {
+        router.delete(deleteMethod.url(item.slug), {
+            preserveScroll: true,
+            preserveState: true,
+        });
+    };
 
     const handleImageChange = (file: File | null) => {
         if (!file) {
@@ -477,10 +488,47 @@ export default function PostShow({ data }: PostShowProps) {
                                     </div>
                                 </CardContent>
                             </Card>
+
+                            {/* Card Panel: Delete Post */}
+                            <Card className="bg-destructive/5 border-destructive/20">
+                                <CardHeader>
+                                    <CardTitle className="text-base flex items-center gap-2 text-destructive">
+                                        <Trash2 className="h-5 w-5" />
+                                        Hapus Berita
+                                    </CardTitle>
+                                </CardHeader>
+                                <CardContent className="space-y-4">
+                                    <p className="text-xs text-muted-foreground">
+                                        Tindakan ini akan menghapus artikel
+                                        berita secara permanen dari sistem.
+                                        Pastikan Anda benar-benar ingin
+                                        menghapusnya.
+                                    </p>
+                                    <Button
+                                        type="button"
+                                        variant="destructive"
+                                        className="w-full gap-2"
+                                        onClick={() =>
+                                            modal.openDelete({
+                                                slug: data.slug,
+                                            })
+                                        }
+                                    >
+                                        <Trash2 className="h-4 w-4" />
+                                        Hapus Berita Ini
+                                    </Button>
+                                </CardContent>
+                            </Card>
                         </aside>
                     </div>
                 </form>
             </div>
+            <DeleteAlert
+                modal={modal}
+                title="Hapus Berita"
+                description={`Anda yakin ingin menghapus berita "${post.title}"? Tindakan ini tidak dapat dibatalkan.`}
+                handleDelete={handleDelete}
+            />
         </>
     );
 }

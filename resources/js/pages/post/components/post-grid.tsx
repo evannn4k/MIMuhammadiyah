@@ -96,13 +96,10 @@ export default function PostGrid({
                             </Link>
                         ))
                     ) : (
-                        <>
-                            Lorem ipsum dolor sit amet consectetur adipisicing
-                            elit. Quis culpa voluptates quidem nihil
-                            exercitationem omnis totam quod! Delectus vel
-                            ratione dolor deleniti. Dolore saepe aperiam qui
-                            deleniti labore optio laboriosam!
-                        </>
+                        <div className="col-span-full flex flex-col items-center justify-center gap-2 py-12 text-muted-foreground">
+                            <FileText className="size-12 opacity-50" />
+                            <p className="text-sm">Belum ada berita yang ditampilkan.</p>
+                        </div>
                     )}
                 </div>
             </CardContent>
