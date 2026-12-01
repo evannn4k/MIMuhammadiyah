@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import { useForm } from "@inertiajs/react";
-import type { ComponentProps } from "react";
-import { Button } from "@/components/ui/button";
+import { useForm } from '@inertiajs/react';
+import type { ComponentProps } from 'react';
+import { Button } from '@/components/ui/button';
 import {
     Dialog,
     DialogContent,
@@ -10,13 +10,13 @@ import {
     DialogFooter,
     DialogHeader,
     DialogTitle,
-} from "@/components/ui/dialog";
-import FormField from "@/components/form-field";
-import FormFieldWrapper from "@/components/form-field-wrapper";
-import type { useModalType } from "@/types/modal";
-import type { User } from "@/types/user";
-import { RoleName } from "@/types/role";
-import { create, update } from "@/routes/dashboard/user";
+} from '@/components/ui/dialog';
+import FormField from '@/components/form-field';
+import FormFieldWrapper from '@/components/form-field-wrapper';
+import type { useModalType } from '@/types/modal';
+import type { User } from '@/types/user';
+import { RoleName } from '@/types/role';
+import { create, update } from '@/routes/dashboard/user';
 
 type FieldConfig = ComponentProps<typeof FormField>;
 
@@ -27,17 +27,17 @@ interface UserFormModalProps {
 
 export default function UserFormModal({ roles, modal }: UserFormModalProps) {
     const { isOpen, closeModal } = modal;
-    const isEdit = isOpen("edit");
+    const isEdit = isOpen('edit');
     const data = (modal.data ?? null) as User | null;
 
     const initialValues: Record<string, any> = {
-        name: data?.name ?? "",
-        email: data?.email ?? "",
-        position: data?.position ?? "",
+        name: data?.name ?? '',
+        email: data?.email ?? '',
+        position: data?.position ?? '',
         is_active: data?.is_active ?? false,
         role_id: data?.role_id,
-        password: "",
-        password_confirmation: "",
+        password: '',
+        password_confirmation: '',
     };
 
     const {
@@ -52,50 +52,50 @@ export default function UserFormModal({ roles, modal }: UserFormModalProps) {
 
     const fields: FieldConfig[] = [
         {
-            name: "name",
-            label: "Nama",
-            className: "sm:col-span-2",
-            placeholder: "Nama lengkap",
+            name: 'name',
+            label: 'Nama',
+            className: 'sm:col-span-2',
+            placeholder: 'Nama lengkap',
         },
         {
-            name: "email",
-            label: "Email",
-            type: "text",
-            placeholder: "nama@email.com",
+            name: 'email',
+            label: 'Email',
+            type: 'text',
+            placeholder: 'nama@email.com',
         },
         {
-            name: "position",
-            label: "Jabatan",
-            placeholder: "Contoh: Kepala Sekolah, Guru, Staff",
+            name: 'position',
+            label: 'Jabatan',
+            placeholder: 'Contoh: Kepala Sekolah, Guru, Staff',
         },
         {
-            name: "role_id",
-            label: "Role",
-            type: "select",
+            name: 'role_id',
+            label: 'Role',
+            type: 'select',
             options: roles.map((role) => ({
                 label: role.name,
                 value: role.id,
             })),
-            placeholder: "pilih role",
+            placeholder: 'pilih role',
         },
         {
-            name: "is_active",
-            label: "Status akun",
-            type: "checkbox",
+            name: 'is_active',
+            label: 'Status akun',
+            type: 'checkbox',
         },
         ...(!isEdit
             ? ([
                   {
-                      name: "password",
-                      label: "Password",
-                      type: "password",
-                      placeholder: "Masukkan kata sandi",
+                      name: 'password',
+                      label: 'Password',
+                      type: 'password',
+                      placeholder: 'Masukkan kata sandi',
                   },
                   {
-                      name: "password_confirmation",
-                      label: "Konfirmasi Password",
-                      type: "password",
-                      placeholder: "Masukkan konfirmasi kata sandi",
+                      name: 'password_confirmation',
+                      label: 'Konfirmasi Password',
+                      type: 'password',
+                      placeholder: 'Masukkan konfirmasi kata sandi',
                   },
               ] as FieldConfig[])
             : []),
@@ -127,8 +127,8 @@ export default function UserFormModal({ roles, modal }: UserFormModalProps) {
 
     return (
         <Dialog
-            key={data?.id ?? "create"}
-            open={isOpen("create") || isOpen("edit")}
+            key={data?.id ?? 'create'}
+            open={isOpen('create') || isOpen('edit')}
             onOpenChange={(status) => {
                 closeModal();
             }}
@@ -136,12 +136,12 @@ export default function UserFormModal({ roles, modal }: UserFormModalProps) {
             <DialogContent className="sm:max-w-md">
                 <DialogHeader>
                     <DialogTitle>
-                        {isEdit ? "Edit Pengguna" : "Tambah Pengguna"}
+                        {isEdit ? 'Edit Pengguna' : 'Tambah Pengguna'}
                     </DialogTitle>
                     <DialogDescription>
                         {isEdit
-                            ? "Perbarui data pengguna di bawah ini."
-                            : "Lengkapi data pengguna baru di bawah ini."}
+                            ? 'Perbarui data pengguna di bawah ini.'
+                            : 'Lengkapi data pengguna baru di bawah ini.'}
                     </DialogDescription>
                 </DialogHeader>
                 <form onSubmit={submit}>
@@ -169,10 +169,10 @@ export default function UserFormModal({ roles, modal }: UserFormModalProps) {
                         </Button>
                         <Button type="submit" disabled={processing}>
                             {processing
-                                ? "Menyimpan..."
+                                ? 'Menyimpan...'
                                 : isEdit
-                                  ? "Simpan"
-                                  : "Tambah"}
+                                  ? 'Simpan'
+                                  : 'Tambah'}
                         </Button>
                     </DialogFooter>
                 </form>

@@ -1,6 +1,14 @@
 import { useState } from 'react';
 import type { Message } from '@/types/contact-message';
-import { Mail, Phone, Printer, Trash2, Check, RefreshCw, Send } from 'lucide-react';
+import {
+    Mail,
+    Phone,
+    Printer,
+    Trash2,
+    Check,
+    RefreshCw,
+    Send,
+} from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -49,14 +57,18 @@ export default function ContactMessageDetail({
     };
 
     return (
-        <Card className="bg-muted/50 h-full flex flex-col space-y-4 p-4">
-            <CardContent className="p-0 space-y-4 flex-1 flex flex-col">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b gap-3">
+        <Card className="flex h-full flex-col space-y-4 bg-muted/50 p-4">
+            <CardContent className="flex flex-1 flex-col space-y-4 p-0">
+                <div className="flex flex-col justify-between gap-3 border-b pb-3 sm:flex-row sm:items-center">
                     <div className="flex items-center gap-3">
-                        <Mail className="text-primary size-6" />
+                        <Mail className="size-6 text-primary" />
                         <div>
-                            <h2 className="font-semibold text-base text-foreground">Detail Pesan Masuk</h2>
-                            <p className="text-xs text-muted-foreground">Diterima langsung dari formulir kontak web</p>
+                            <h2 className="text-base font-semibold text-foreground">
+                                Detail Pesan Masuk
+                            </h2>
+                            <p className="text-xs text-muted-foreground">
+                                Diterima langsung dari formulir kontak web
+                            </p>
                         </div>
                     </div>
                     <div className="flex items-center gap-2">
@@ -67,7 +79,7 @@ export default function ContactMessageDetail({
                         <Button
                             variant="outline"
                             size="sm"
-                            className="text-destructive border-destructive/30 hover:bg-destructive/10 gap-1.5"
+                            className="gap-1.5 border-destructive/30 text-destructive hover:bg-destructive/10"
                             onClick={() => onDelete(message.id)}
                         >
                             <Trash2 className="size-3.5" />
@@ -76,54 +88,77 @@ export default function ContactMessageDetail({
                     </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-background p-4 rounded-xl border">
+                <div className="grid grid-cols-1 gap-4 rounded-xl border bg-background p-4 md:grid-cols-2">
                     <div className="space-y-2">
                         <div>
-                            <span className="text-xs uppercase tracking-wider text-muted-foreground block font-semibold">Nama Pengirim</span>
-                            <span className="font-semibold text-foreground text-base">{message.sender_name}</span>
+                            <span className="block text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+                                Nama Pengirim
+                            </span>
+                            <span className="text-base font-semibold text-foreground">
+                                {message.sender_name}
+                            </span>
                         </div>
                         <div className="space-y-1">
-                            <span className="text-xs uppercase tracking-wider text-muted-foreground block font-semibold">Kontak Pengirim</span>
-                            <div className="flex items-center gap-2 text-foreground text-sm">
-                                <Mail className="text-muted-foreground size-4" />
-                                <a href={`mailto:${message.sender_email}`} className="text-primary hover:underline">
+                            <span className="block text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+                                Kontak Pengirim
+                            </span>
+                            <div className="flex items-center gap-2 text-sm text-foreground">
+                                <Mail className="size-4 text-muted-foreground" />
+                                <a
+                                    href={`mailto:${message.sender_email}`}
+                                    className="text-primary hover:underline"
+                                >
                                     {message.sender_email}
                                 </a>
                             </div>
-                            <div className="flex items-center gap-2 text-foreground text-sm">
-                                <Phone className="text-muted-foreground size-4" />
+                            <div className="flex items-center gap-2 text-sm text-foreground">
+                                <Phone className="size-4 text-muted-foreground" />
                                 <span>+62 812-3456-7890</span>
                             </div>
                         </div>
                     </div>
                     <div className="space-y-2">
                         <div>
-                            <span className="text-xs uppercase tracking-wider text-muted-foreground block font-semibold">Waktu Diterima</span>
-                            <span className="text-sm text-foreground">{message.created_at} (Hari ini, 08:30 WIB)</span>
+                            <span className="block text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+                                Waktu Diterima
+                            </span>
+                            <span className="text-sm text-foreground">
+                                {message.created_at} (Hari ini, 08:30 WIB)
+                            </span>
                         </div>
                         <div>
-                            <span className="text-xs uppercase tracking-wider text-muted-foreground block font-semibold">Subjek Pesan</span>
-                            <span className="text-sm font-medium text-foreground">{message.subject}</span>
+                            <span className="block text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+                                Subjek Pesan
+                            </span>
+                            <span className="text-sm font-medium text-foreground">
+                                {message.subject}
+                            </span>
                         </div>
                     </div>
                 </div>
 
-                <div className="bg-background p-4 rounded-xl border space-y-2 flex-1">
-                    <span className="text-xs uppercase tracking-wider text-muted-foreground block font-semibold">Isi Pesan / Pertanyaan</span>
-                    <p className="text-sm text-foreground leading-relaxed whitespace-pre-wrap">
+                <div className="flex-1 space-y-2 rounded-xl border bg-background p-4">
+                    <span className="block text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+                        Isi Pesan / Pertanyaan
+                    </span>
+                    <p className="text-sm leading-relaxed whitespace-pre-wrap text-foreground">
                         {message.message_body}
                     </p>
                 </div>
 
                 {/* Reply section */}
-                <div className="bg-background p-4 rounded-xl border space-y-3">
+                <div className="space-y-3 rounded-xl border bg-background p-4">
                     <div className="flex items-center justify-between">
-                        <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Balas Pesan</span>
-                        <div className="flex items-center gap-1 bg-muted p-1 rounded-lg">
+                        <span className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+                            Balas Pesan
+                        </span>
+                        <div className="flex items-center gap-1 rounded-lg bg-muted p-1">
                             <button
                                 type="button"
-                                className={`px-3 py-1 rounded text-xs font-semibold transition-colors ${
-                                    replyMode === 'email' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
+                                className={`rounded px-3 py-1 text-xs font-semibold transition-colors ${
+                                    replyMode === 'email'
+                                        ? 'bg-primary text-primary-foreground'
+                                        : 'text-muted-foreground hover:text-foreground'
                                 }`}
                                 onClick={() => setReplyMode('email')}
                             >
@@ -131,8 +166,10 @@ export default function ContactMessageDetail({
                             </button>
                             <button
                                 type="button"
-                                className={`px-3 py-1 rounded text-xs font-semibold transition-colors ${
-                                    replyMode === 'wa' ? 'bg-emerald-600 text-white' : 'text-muted-foreground hover:text-foreground'
+                                className={`rounded px-3 py-1 text-xs font-semibold transition-colors ${
+                                    replyMode === 'wa'
+                                        ? 'bg-emerald-600 text-white'
+                                        : 'text-muted-foreground hover:text-foreground'
                                 }`}
                                 onClick={() => setReplyMode('wa')}
                             >
@@ -142,20 +179,41 @@ export default function ContactMessageDetail({
                     </div>
 
                     <div className="flex flex-wrap gap-1.5">
-                        <span className="text-xs text-muted-foreground self-center mr-1">Canned:</span>
-                        <Button variant="outline" size="sm" onClick={() => handleCanned('mutasi')} className="text-xs h-7">
+                        <span className="mr-1 self-center text-xs text-muted-foreground">
+                            Canned:
+                        </span>
+                        <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => handleCanned('mutasi')}
+                            className="h-7 text-xs"
+                        >
                             Mutasi Siswa
                         </Button>
-                        <Button variant="outline" size="sm" onClick={() => handleCanned('ppdb')} className="text-xs h-7">
+                        <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => handleCanned('ppdb')}
+                            className="h-7 text-xs"
+                        >
                             Info PPDB
                         </Button>
-                        <Button variant="outline" size="sm" onClick={() => handleCanned('tu')} className="text-xs h-7">
+                        <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => handleCanned('tu')}
+                            className="h-7 text-xs"
+                        >
                             Jam Operasional TU
                         </Button>
                     </div>
 
                     <Textarea
-                        placeholder={replyMode === 'email' ? 'Tuliskan respon resmi via Email...' : 'Tuliskan pesan singkat WhatsApp...'}
+                        placeholder={
+                            replyMode === 'email'
+                                ? 'Tuliskan respon resmi via Email...'
+                                : 'Tuliskan pesan singkat WhatsApp...'
+                        }
                         value={replyText}
                         onChange={(e) => setReplyText(e.target.value)}
                         rows={4}

@@ -1,5 +1,5 @@
-import { Building2, CircleCheck, CircleX, Eye } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
+import { Building2, CircleCheck, CircleX, Eye } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/card';
 
 interface FacilityCardSummaryProps {
     summary: {
@@ -14,10 +14,10 @@ export default function FacilityCardSummary({
     summary,
 }: FacilityCardSummaryProps) {
     const items = [
-        { label: "Total Fasilitas", value: summary.total, icon: Building2 },
-        { label: "Kondisi Baik", value: summary.good, icon: CircleCheck },
-        { label: "Butuh Perbaikan", value: summary.repair, icon: CircleX },
-        { label: "Tampil di Web", value: summary.active_web, icon: Eye },
+        { label: 'Total Fasilitas', value: summary.total, icon: Building2 },
+        { label: 'Kondisi Baik', value: summary.good, icon: CircleCheck },
+        { label: 'Butuh Perbaikan', value: summary.repair, icon: CircleX },
+        { label: 'Tampil di Web', value: summary.active_web, icon: Eye },
     ];
 
     return (

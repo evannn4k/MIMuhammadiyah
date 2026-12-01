@@ -60,7 +60,15 @@ export default function AchievementFormModal({
     const isEdit = isOpen('edit');
     const data = (modal.data ?? null) as Achievement | null;
 
-    const { data: form, setData, post, put, processing, errors, reset } = useForm({
+    const {
+        data: form,
+        setData,
+        post,
+        put,
+        processing,
+        errors,
+        reset,
+    } = useForm({
         title: data?.title ?? '',
         slug: data?.slug ?? '',
         category: data?.category ?? '',
@@ -71,7 +79,9 @@ export default function AchievementFormModal({
         rank: data?.rank ?? '',
         organizer: data?.organizer ?? '',
         instituted_at: data?.instituted_at ?? '',
-        achievement_year: data?.achievement_year ? String(data.achievement_year) : '',
+        achievement_year: data?.achievement_year
+            ? String(data.achievement_year)
+            : '',
         image_url: data?.image_url ?? '',
         is_published: data?.is_published ?? false,
     });
@@ -204,7 +214,9 @@ export default function AchievementFormModal({
                                 key={field.name}
                                 {...field}
                                 value={form[field.name as keyof typeof form]}
-                                onChange={(val) => setData(field.name as any, val)}
+                                onChange={(val) =>
+                                    setData(field.name as any, val)
+                                }
                                 onCheckedChange={(checked) =>
                                     setData(field.name as any, checked)
                                 }

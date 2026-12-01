@@ -58,14 +58,16 @@ export default function UserToolbar({
                                 type="search"
                                 name="search"
                                 value={search}
-                                onChange={(event) => setSearch(event.target.value)}
+                                onChange={(event) =>
+                                    setSearch(event.target.value)
+                                }
                                 placeholder="Cari nama atau email..."
                             />
                             {search && (
                                 <InputGroupAddon align="inline-end">
                                     <button
                                         type="button"
-                                        className="text-muted-foreground hover:text-foreground transition-colors"
+                                        className="text-muted-foreground transition-colors hover:text-foreground"
                                         onClick={() => setSearch('')}
                                     >
                                         <X className="size-4" />

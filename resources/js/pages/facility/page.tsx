@@ -22,9 +22,7 @@ interface FacilityPageProps {
 export default function FacilityPage({ filters }: FacilityPageProps) {
     const modal = useModal();
 
-    const { query, updateQuery } = useQueryParams(
-        facilityRoutes.index.url(),
-    );
+    const { query, updateQuery } = useQueryParams(facilityRoutes.index.url());
 
     const LaravelPaginationData = {
         data: mockFacilities,
@@ -68,10 +66,7 @@ export default function FacilityPage({ filters }: FacilityPageProps) {
 
                 <FacilityCardSummary summary={mockFacilitySummary()} />
 
-                <FacilityToolbar
-                    query={query}
-                    updateQuery={updateQuery}
-                />
+                <FacilityToolbar query={query} updateQuery={updateQuery} />
 
                 <FacilityGrid
                     data={LaravelPaginationData}

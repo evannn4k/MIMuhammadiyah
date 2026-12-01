@@ -1,322 +1,485 @@
-import { Head } from '@inertiajs/react';
-import { Link } from '@inertiajs/react';
-import { mockPosts } from './mock';
-import type { Post } from '@/types/post';
+import { Head } from "@inertiajs/react";
+import { useForm } from "@inertiajs/react";
+import { Link } from "@inertiajs/react";
+import { Button } from "@/components/ui/button";
+import { dashboard } from "@/routes";
+import dashboardRoutes from "@/routes/dashboard";
+import FormField from "@/components/form-field";
+import FormFieldWrapper from "@/components/form-field-wrapper";
 import {
-    Calendar,
-    Clock,
-    Eye,
-    User,
     ArrowLeft,
-    Edit,
-    Trash2,
-    Tag,
     CheckCircle2,
+    Clock,
     Archive,
-    HelpCircle,
-} from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Separator } from '@/components/ui/separator';
-import { index as postIndex, show as postShow } from '@/routes/dashboard/post';
-import { dashboard } from '@/routes';
-import dashboardRoutes from '@/routes/dashboard';
+    Save,
+    FileText,
+    CalendarClock,
+    Calendar,
+    ImageIcon,
+    Camera,
+    Trash2,
+    TagIcon,
+    Edit,
+} from "lucide-react";
+import { useState } from "react";
+import { AspectRatio } from "@/components/ui/aspect-ratio";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
+import { Info } from "lucide-react";
+import { RichEditor } from "@/components/rich-editor";
+import { Switch } from "@/components/ui/switch";
+import { Post, PostCategory } from "@/types/post";
+import { update } from "@/routes/dashboard/post";
 
 interface PostShowProps {
-    id: string;
+    data: Post;
 }
 
-export default function PostShow({ id }: PostShowProps) {
-    const postId = Number(id);
-    const post = mockPosts.find((p) => p.id === postId);
+export default function PostShow({ data }: PostShowProps) {
+    const [previewImage, setPreviewImage] = useState<string | null>(null);
 
-    if (!post) {
-        return (
-            <div className="flex h-[50vh] items-center justify-center">
-                <div className="text-center">
-                    <h1 className="text-error mb-2 text-2xl font-bold">
-                        Artikel tidak ditemukan
-                    </h1>
-                    <p className="mb-4 text-muted-foreground">
-                        Artikel dengan ID {id} tidak ditemukan.
-                    </p>
-                    <Button asChild onClick={() => window.history.back()}>
-                        <ArrowLeft className="mr-2 h-4 w-4" />
-                        Kembali ke Daftar
-                    </Button>
-                </div>
-            </div>
-        );
-    }
+    const initialValues: Post = {
+        title: data.title ?? "",
+        excerpt: data.excerpt ?? "",
+        content: data.content ?? "",
+        image_path: "",
+        category: data.category ?? null,
+        published_at: data.published_at ?? null,
+        is_pinned: data.is_pinned ?? false,
+        author_id: data.author_id ?? undefined,
+        status: data.status ?? "draft",
+        created_at: data.created_at ?? "",
+        updated_at: data.updated_at ?? "",
+    };
 
-    const formatDate = (dateString: string) => {
-        return new Date(dateString).toLocaleDateString('id-ID', {
-            day: 'numeric',
-            month: 'long',
-            year: 'numeric',
-            hour: '2-digit',
-            minute: '2-digit',
+    const {
+        data: post,
+        setData,
+        put,
+        processing,
+        errors,
+        clearErrors,
+    } = useForm<Post>(initialValues);
+
+    const handleImageChange = (file: File | null) => {
+        if (!file) {
+            return;
+        }
+
+        if (previewImage) {
+            URL.revokeObjectURL(previewImage);
+        }
+
+        setData("image_path", file as any);
+        setPreviewImage(URL.createObjectURL(file));
+    };
+
+    const handleStatusChange = (status: "draft" | "published" | "archived") => {
+        setData("status", status);
+    };
+
+    const submit = (e: React.FormEvent) => {
+        e.preventDefault();
+        if (!data.slug) return;
+
+        const actionUrl = update.url(data.slug);
+
+        put(actionUrl, {
+            preserveScroll: true,
+            preserveState: true,
+            onSuccess: () => {
+                clearErrors();
+            },
         });
     };
 
-    const getStatusConfig = (status: string) => {
-        switch (status) {
-            case 'published':
-                return {
-                    label: 'Terbit',
-                    className:
-                        'bg-emerald-50 text-emerald-800 border-emerald-200',
-                    icon: <CheckCircle2 className="h-3 w-3" />,
-                };
-            case 'draft':
-                return {
-                    label: 'Draft',
-                    className: 'bg-amber-50 text-amber-800 border-amber-200',
-                    icon: <Clock className="h-3 w-3" />,
-                };
-            case 'archived':
-                return {
-                    label: 'Diarsipkan',
-                    className: 'bg-slate-100 text-slate-700 border-slate-200',
-                    icon: <Archive className="h-3 w-3" />,
-                };
-            default:
-                return {
-                    label: status,
-                    className: 'bg-gray-50 text-gray-800 border-gray-200',
-                    icon: <HelpCircle className="h-3 w-3" />,
-                };
-        }
-    };
-
-    const statusConfig = getStatusConfig(post.status);
+    const statusLabel =
+        post.status === "published"
+            ? "Terbit"
+            : post.status === "draft"
+              ? "Draft"
+              : "Diarsipkan";
 
     return (
         <>
             <Head title={`${post.title} - Detail Berita`} />
-            <div className="flex h-full flex-1 flex-col gap-6">
-                {/* Header */}
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                    <div>
-                        <Link
-                            href={postIndex.url({})}
-                            className="mb-2 flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
-                        >
-                            <ArrowLeft className="h-4 w-4" />
-                            Kembali ke Daftar
-                        </Link>
-                        <h1 className="font-headline-lg text-headline-lg text-on-surface tracking-tight">
-                            {post.title}
-                        </h1>
-                        <p className="font-body-md text-body-md text-on-surface-variant mt-1">
-                            {post.excerpt}
-                        </p>
-                    </div>
-                    <div className="flex items-center gap-2">
-                        <Button variant="outline" asChild>
-                            <Link href={postShow({ post: post.id }).url}>
-                                <Eye className="mr-2 h-4 w-4" />
-                                Pratinjau
-                            </Link>
-                        </Button>
-                        <Button
-                            variant="outline"
-                            onClick={() => console.log('Edit post')}
-                        >
-                            <Edit className="mr-2 h-4 w-4" />
-                            Edit
-                        </Button>
-                    </div>
-                </div>
-
-                <Separator />
-
-                {/* Main Content */}
-                <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-                    {/* Article Content */}
-                    <div className="space-y-6 lg:col-span-2">
-                        {/* Status & Meta */}
-                        <div className="flex flex-wrap items-center gap-3">
-                            <Badge variant="secondary" className="gap-1.5">
-                                {statusConfig.icon}
-                                {statusConfig.label}
-                            </Badge>
-                            <Badge variant="outline" className="gap-1.5">
-                                <Tag className="h-3 w-3" />
-                                {post.category}
-                            </Badge>
-                            <Badge variant="outline" className="gap-1.5">
-                                <Eye className="h-3 w-3" />
-                                {post.view_count.toLocaleString()} pembaca
-                            </Badge>
+            <div className="flex h-full flex-1 flex-col gap-6 p-4 md:p-6 pb-24">
+                <form onSubmit={submit}>
+                    <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                        <div className="flex flex-col gap-1">
+                            <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
+                                Detail & Edit Publikasi Berita
+                            </h1>
+                            <p className="text-sm text-muted-foreground">
+                                Kelola rincian konten artikel, metadata SEO,
+                                kategori, gambar sampul, serta status publikasi
+                                portal.
+                            </p>
                         </div>
-
-                        {/* Author & Date */}
-                        <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-                            <div className="flex items-center gap-2">
-                                <img
-                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTxuuCzqHfSJlwZQnr13Lh_aauZ5iZSILLunCC_NeEch8df3QUwswteg-dfBR_hizxxhT6I6Bb9EQhXa98EUPw0O5-osqHOpbVPfs_UxQfJ9c2cXGJojTbNu6k22ZPqK5fR5QTn8JkkU-uv54vfxq9d-tEeKfA5dSPXKe4-kATEFsT2N4r7bdzNZF2HM7eOni6CbWJKyIRrYTsq8MLzCwas6iVmBk2UuLoRsr1dRXY"
-                                    alt={post.author_name}
-                                    className="h-8 w-8 rounded-full object-cover"
-                                />
-                                <div>
-                                    <p className="font-medium text-foreground">
-                                        {post.author_name}
-                                    </p>
-                                    <p className="text-xs">Penulis</p>
-                                </div>
-                            </div>
-                            {post.published_at && (
-                                <div className="flex items-center gap-2">
-                                    <Calendar className="h-4 w-4" />
-                                    <span>
-                                        Dipublikasikan:{' '}
-                                        {formatDate(post.published_at)}
-                                    </span>
-                                </div>
-                            )}
-                            {post.scheduled_at && (
-                                <div className="flex items-center gap-2 text-secondary">
-                                    <Clock className="h-4 w-4" />
-                                    <span>
-                                        Dijadwalkan:{' '}
-                                        {formatDate(post.scheduled_at)}
-                                    </span>
-                                </div>
-                            )}
+                        <div className="flex flex-wrap items-center justify-end gap-2">
+                            <Button type="button" variant="outline" asChild>
+                                <Link href={dashboardRoutes.post.index().url}>
+                                    <ArrowLeft className="mr-2 h-4 w-4" />
+                                    Kembali
+                                </Link>
+                            </Button>
+                            <Button
+                                type="submit"
+                                disabled={processing}
+                                className="gap-2"
+                            >
+                                {processing ? (
+                                    <Save className="mr-2 h-4 w-4 animate-spin" />
+                                ) : (
+                                    <Save className="mr-2 h-4 w-4" />
+                                )}
+                                {processing ? "Menyimpan..." : "Simpan"}
+                            </Button>
                         </div>
-
-                        <Separator />
-
-                        {/* Article Body */}
-                        <article className="prose prose-lg max-w-none">
-                            <div
-                                dangerouslySetInnerHTML={{
-                                    __html: post.content,
-                                }}
-                            />
-                        </article>
-
-                        {/* Tags */}
-                        {post.tags && post.tags.length > 0 && (
-                            <div className="border-t pt-4">
-                                <h3 className="mb-2 font-medium text-foreground">
-                                    Tags:
-                                </h3>
-                                <div className="flex flex-wrap gap-2">
-                                    {post.tags.map((tag, index) => (
-                                        <Badge
-                                            key={index}
-                                            variant="outline"
-                                            className="gap-1.5"
-                                        >
-                                            <Tag className="h-3 w-3" />
-                                            {tag.replace('#', '')}
-                                        </Badge>
-                                    ))}
-                                </div>
-                            </div>
-                        )}
                     </div>
 
-                    {/* Sidebar */}
-                    <div className="space-y-6">
-                        <Card>
-                            <CardHeader>
-                                <CardTitle className="text-base">
-                                    Statistik Publikasi
-                                </CardTitle>
-                            </CardHeader>
-                            <CardContent className="space-y-4">
-                                <div className="flex items-center justify-between">
-                                    <span className="text-muted-foreground">
-                                        Total Pembaca
-                                    </span>
-                                    <span className="text-2xl font-bold text-foreground">
-                                        {post.view_count.toLocaleString()}
-                                    </span>
-                                </div>
-                                <div className="flex items-center justify-between">
-                                    <span className="text-muted-foreground">
-                                        Total Komentar
-                                    </span>
-                                    <span className="text-2xl font-bold text-foreground">
-                                        {post.comment_count}
-                                    </span>
-                                </div>
-                                <div className="flex items-center justify-between">
-                                    <span className="text-muted-foreground">
-                                        Status Moderasi
-                                    </span>
-                                    <Badge
-                                        variant="secondary"
-                                        className="text-primary"
-                                    >
-                                        {post.comment_count > 0
-                                            ? 'Perlu Review'
-                                            : 'Bersih'}
-                                    </Badge>
-                                </div>
-                            </CardContent>
-                        </Card>
+                    <Separator className="my-6" />
 
-                        <Card>
-                            <CardHeader>
-                                <CardTitle className="text-base">
-                                    URL Publikasi
-                                </CardTitle>
-                            </CardHeader>
-                            <CardContent className="space-y-2">
-                                <div className="flex items-center gap-2 rounded-lg bg-muted p-2">
-                                    <span className="flex-1 truncate text-sm text-muted-foreground">
-                                        https://sman1prestasi.sch.id/berita/
-                                    </span>
-                                    <span className="flex-1 truncate text-sm font-semibold text-foreground">
-                                        {post.slug}
-                                    </span>
-                                </div>
-                            </CardContent>
-                        </Card>
+                    {/* Main Content Workspace */}
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                        {/* LEFT COLUMN: Editorial Content (8 Cols) */}
+                        <div className="lg:col-span-8 flex flex-col gap-6">
+                            {/* Card 1: Primary Article Meta */}
+                            <Card className="bg-muted/50">
+                                <CardHeader>
+                                    <CardTitle className="text-base flex items-center gap-2">
+                                        <Edit className="h-5 w-5 text-primary" />
+                                        Informasi Pokok Berita
+                                    </CardTitle>
+                                </CardHeader>
+                                <CardContent className="space-y-4">
+                                    <FormFieldWrapper>
+                                        <FormField
+                                            name="title"
+                                            type="text"
+                                            label="Judul Artikel Berita"
+                                            value={post.title}
+                                            onChange={(v) =>
+                                                setData(
+                                                    "title",
+                                                    String(v ?? ""),
+                                                )
+                                            }
+                                            placeholder="Ketik judul berita yang menarik dan informatif..."
+                                            required={true}
+                                            error={errors.title}
+                                        />
+                                    </FormFieldWrapper>
 
-                        <Card>
-                            <CardHeader>
-                                <CardTitle className="text-base">
-                                    Informasi Penulis
-                                </CardTitle>
-                            </CardHeader>
-                            <CardContent className="space-y-3">
-                                <div className="flex items-center gap-3">
-                                    <img
-                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTxuuCzqHfSJlwZQnr13Lh_aauZ5iZSILLunCC_NeEch8df3QUwswteg-dfBR_hizxxhT6I6Bb9EQhXa98EUPw0O5-osqHOpbVPfs_UxQfJ9c2cXGJojTbNu6k22ZPqK5fR5QTn8JkkU-uv54vfxq9d-tEeKfA5dSPXKe4-kATEFsT2N4r7bdzNZF2HM7eOni6CbWJKyIRrYTsq8MLzCwas6iVmBk2UuLoRsr1dRXY"
-                                        alt={post.author_name}
-                                        className="h-12 w-12 rounded-full object-cover"
+                                    <FormField
+                                        name="excerpt"
+                                        type="textarea"
+                                        label="Ringkasan Singkat (Excerpt)"
+                                        value={post.excerpt ?? ""}
+                                        onChange={(v) =>
+                                            setData("excerpt", String(v ?? ""))
+                                        }
+                                        placeholder="Tulis ringkasan maksimal dua kalimat..."
+                                        error={errors.excerpt}
                                     />
-                                    <div>
-                                        <p className="font-medium text-foreground">
-                                            {post.author_name}
-                                        </p>
-                                        <p className="text-sm text-muted-foreground">
-                                            Super Administrator
-                                        </p>
-                                    </div>
-                                </div>
-                                <div className="border-t pt-3">
-                                    <p className="text-sm text-muted-foreground">
-                                        Dibuat pada:{' '}
-                                        {formatDate(post.created_at)}
+                                    <p className="text-xs text-muted-foreground">
+                                        Cuplikan ini akan menjadi lead paragraph
+                                        di aplikasi mobile dan kartu beranda
+                                        portal utama.
                                     </p>
-                                    {post.updated_at && (
-                                        <p className="mt-1 text-sm text-muted-foreground">
-                                            Diperbarui:{' '}
-                                            {formatDate(post.updated_at)}
-                                        </p>
-                                    )}
-                                </div>
-                            </CardContent>
-                        </Card>
+                                </CardContent>
+                            </Card>
+
+                            {/* Card 2: WYSIWYG Content Editor */}
+                            <Card className="bg-muted/50">
+                                <CardHeader>
+                                    <CardTitle className="text-base flex items-center gap-2">
+                                        <FileText className="h-5 w-5 text-primary" />
+                                        Badan Konten Artikel
+                                    </CardTitle>
+                                </CardHeader>
+                                <CardContent className="space-y-4">
+                                    <RichEditor
+                                        name="content"
+                                        label="Isi Artikel Lengkap"
+                                        value={post.content ?? ""}
+                                        onChange={(v) =>
+                                            setData("content", String(v ?? ""))
+                                        }
+                                        placeholder="Tulis konten artikel berita di sini..."
+                                        required={true}
+                                    />
+                                </CardContent>
+                            </Card>
+                        </div>
+
+                        {/* RIGHT COLUMN: Publishing Workflow, Featured Image, Taxonomy */}
+                        <aside className="lg:col-span-4 flex flex-col gap-6">
+                            {/* Card Panel: Publishing Workflow & Schedule */}
+                            <Card className="bg-muted/50">
+                                <CardHeader>
+                                    <CardTitle className="text-base flex items-center gap-2">
+                                        <CalendarClock className="h-5 w-5 text-primary" />
+                                        Status & Publikasi
+                                    </CardTitle>
+                                </CardHeader>
+                                <CardContent className="space-y-4">
+                                    <div className="p-3.5 rounded-xl border bg-card flex items-center justify-between">
+                                        <div className="flex flex-col">
+                                            <span className="text-sm font-semibold text-foreground">
+                                                Tayang di Web Publik
+                                            </span>
+                                            <span className="text-xs text-muted-foreground">
+                                                Dapat diakses seluruh pengunjung
+                                            </span>
+                                        </div>
+                                        <Switch
+                                            checked={
+                                                post.status === "published"
+                                            }
+                                            onCheckedChange={(checked) =>
+                                                setData(
+                                                    "status",
+                                                    checked
+                                                        ? "published"
+                                                        : "draft",
+                                                )
+                                            }
+                                        />
+                                    </div>
+
+                                    <div className="flex flex-col gap-2">
+                                        <span className="font-semibold text-sm">
+                                            Siklus Hidup Konten
+                                        </span>
+                                        <div className="grid grid-cols-3 gap-2 p-1 rounded-xl bg-muted/50">
+                                            <Button
+                                                variant={
+                                                    post.status === "published"
+                                                        ? "default"
+                                                        : "ghost"
+                                                }
+                                                size="sm"
+                                                className="flex flex-col h-auto py-2 gap-1"
+                                                type="button"
+                                                onClick={() =>
+                                                    handleStatusChange(
+                                                        "published",
+                                                    )
+                                                }
+                                            >
+                                                <CheckCircle2 className="h-4 w-4" />
+                                                <span className="text-xs font-semibold">
+                                                    Terbit
+                                                </span>
+                                            </Button>
+                                            <Button
+                                                variant={
+                                                    post.status === "draft"
+                                                        ? "default"
+                                                        : "ghost"
+                                                }
+                                                size="sm"
+                                                className="flex flex-col h-auto py-2 gap-1"
+                                                type="button"
+                                                onClick={() =>
+                                                    handleStatusChange("draft")
+                                                }
+                                            >
+                                                <Clock className="h-4 w-4" />
+                                                <span className="text-xs font-semibold">
+                                                    Draft
+                                                </span>
+                                            </Button>
+                                            <Button
+                                                variant={
+                                                    post.status === "archived"
+                                                        ? "default"
+                                                        : "ghost"
+                                                }
+                                                size="sm"
+                                                className="flex flex-col h-auto py-2 gap-1"
+                                                type="button"
+                                                onClick={() =>
+                                                    handleStatusChange(
+                                                        "archived",
+                                                    )
+                                                }
+                                            >
+                                                <Archive className="h-4 w-4" />
+                                                <span className="text-xs font-semibold">
+                                                    Arsip
+                                                </span>
+                                            </Button>
+                                        </div>
+                                    </div>
+
+                                    <div className="flex flex-col gap-2">
+                                        <span className="font-semibold text-sm">
+                                            Jadwal Tanggal Publikasi
+                                        </span>
+                                        <FormField
+                                            name="published_at"
+                                            type="date"
+                                            label=""
+                                            value={
+                                                post.published_at
+                                                    ? new Date(
+                                                          post.published_at,
+                                                      )
+                                                          .toISOString()
+                                                          .split("T")[0]
+                                                    : ""
+                                            }
+                                            onChange={(v) =>
+                                                setData(
+                                                    "published_at",
+                                                    String(v ?? ""),
+                                                )
+                                            }
+                                            className="border-0 bg-transparent p-0 h-auto focus-visible:ring-0 shadow-none text-sm font-medium"
+                                        />
+                                    </div>
+                                </CardContent>
+                            </Card>
+
+                            {/* Card Panel: Featured Image Cover */}
+                            <Card className="bg-muted/50">
+                                <CardHeader>
+                                    <CardTitle className="text-base flex items-center gap-2">
+                                        <ImageIcon className="h-5 w-5 text-primary" />
+                                        Gambar Sampul Utama
+                                    </CardTitle>
+                                </CardHeader>
+                                <CardContent className="space-y-4">
+                                    <Card className="p-2">
+                                        <CardContent className="p-0">
+                                            <AspectRatio ratio={16 / 9}>
+                                                {previewImage ||
+                                                data.image_url ? (
+                                                    <img
+                                                        src={
+                                                            previewImage ??
+                                                            (data.image_url as string)
+                                                        }
+                                                        alt={post.title}
+                                                        className="h-full w-full object-cover rounded-lg"
+                                                    />
+                                                ) : (
+                                                    <div className="flex h-full flex-col items-center justify-center gap-2 text-slate-400 dark:text-slate-500">
+                                                        <ImageIcon className="size-8" />
+                                                        <span className="text-sm">
+                                                            Belum ada gambar
+                                                            sampul
+                                                        </span>
+                                                    </div>
+                                                )}
+                                            </AspectRatio>
+                                        </CardContent>
+                                    </Card>
+
+                                    <FormField
+                                        name="image_path"
+                                        label="Ganti Gambar Sampul"
+                                        type="file"
+                                        className="sm:col-span-2"
+                                        onChange={(val) =>
+                                            handleImageChange(
+                                                val as File | null,
+                                            )
+                                        }
+                                        error={errors.image_path}
+                                    />
+
+                                    <div className="flex items-center gap-2 p-2.5 rounded-lg bg-muted/50 text-xs text-muted-foreground">
+                                        <Info className="h-4 w-4 text-primary shrink-0" />
+                                        <span>
+                                            Rekomendasi rasio 16:9 (1200x630px),
+                                            format JPG/WEBP maks 2MB.
+                                        </span>
+                                    </div>
+                                </CardContent>
+                            </Card>
+
+                            {/* Card Panel: Taxonomy & Placement */}
+                            <Card className="bg-muted/50">
+                                <CardHeader>
+                                    <CardTitle className="text-base flex items-center gap-2">
+                                        <TagIcon className="h-5 w-5 text-primary" />
+                                        Taksonomi & Posisi
+                                    </CardTitle>
+                                </CardHeader>
+                                <CardContent className="space-y-4">
+                                    <div className="flex flex-col gap-2">
+                                        <FormField
+                                            name="category"
+                                            type="select"
+                                            label="Kategori"
+                                            placeholder="Pilih kategori"
+                                            value={post.category ?? ""}
+                                            onChange={(v) =>
+                                                setData(
+                                                    "category",
+                                                    v as PostCategory,
+                                                )
+                                            }
+                                            options={[
+                                                {
+                                                    label: "Akademik",
+                                                    value: "akademik",
+                                                },
+                                                {
+                                                    label: "Kesiswaan",
+                                                    value: "kesiswaan",
+                                                },
+                                                {
+                                                    label: "Kegiatan",
+                                                    value: "kegiatan",
+                                                },
+                                                {
+                                                    label: "Pengumuman",
+                                                    value: "pengumuman",
+                                                },
+                                                {
+                                                    label: "Prestasi",
+                                                    value: "prestasi",
+                                                },
+                                                {
+                                                    label: "Keagamaan",
+                                                    value: "keagamaan",
+                                                },
+                                                {
+                                                    label: "Umum",
+                                                    value: "umum",
+                                                },
+                                            ]}
+                                            error={errors.category}
+                                        />
+                                    </div>
+
+                                    <div className="flex items-center justify-between pt-3 border-t">
+                                        <div className="flex flex-col pr-2">
+                                            <span className="text-sm font-semibold text-foreground">
+                                                Sematkan sebagai Berita Utama
+                                            </span>
+                                            <span className="text-xs text-muted-foreground">
+                                                Tampil di urutan teratas list
+                                                artikel
+                                            </span>
+                                        </div>
+                                        <Switch
+                                            checked={post.is_pinned ?? false}
+                                            onCheckedChange={(checked) =>
+                                                setData("is_pinned", checked)
+                                            }
+                                        />
+                                    </div>
+                                </CardContent>
+                            </Card>
+                        </aside>
                     </div>
-                </div>
+                </form>
             </div>
         </>
     );
@@ -325,15 +488,15 @@ export default function PostShow({ id }: PostShowProps) {
 PostShow.layout = {
     breadcrumbs: [
         {
-            title: 'Dashboard',
-            href: dashboard(),
+            title: "Dashboard",
+            href: dashboard().url,
         },
         {
-            title: 'Manajemen Berita & Informasi',
-            href: dashboardRoutes.post.index(),
+            title: "Manajemen Berita & Informasi",
+            href: dashboardRoutes.post.index().url,
         },
         {
-            title: 'Detail Berita',
+            title: "Detail Berita",
         },
     ],
 };

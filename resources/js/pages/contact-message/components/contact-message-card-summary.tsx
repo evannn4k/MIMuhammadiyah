@@ -7,10 +7,16 @@ interface ContactMessageCardSummaryProps {
     summary: ContactMessageSummary;
 }
 
-export default function ContactMessageCardSummary({ summary }: ContactMessageCardSummaryProps) {
+export default function ContactMessageCardSummary({
+    summary,
+}: ContactMessageCardSummaryProps) {
     const items = [
         { label: 'Total Pesan', value: summary.total_messages, icon: Mail },
-        { label: 'Belum Dibaca', value: summary.unread_count, icon: MessageSquare },
+        {
+            label: 'Belum Dibaca',
+            value: summary.unread_count,
+            icon: MessageSquare,
+        },
         { label: 'Sudah Dibaca', value: summary.read_count, icon: X },
     ];
 

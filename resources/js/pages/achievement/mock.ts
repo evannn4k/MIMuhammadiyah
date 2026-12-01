@@ -98,7 +98,9 @@ export const mockAchievements: Achievement[] = [
     },
 ];
 
-export function queryMock(filters: AchievementFilters): LaravelPagination<Achievement> {
+export function queryMock(
+    filters: AchievementFilters,
+): LaravelPagination<Achievement> {
     let data = [...mockAchievements];
 
     if (filters.search) {

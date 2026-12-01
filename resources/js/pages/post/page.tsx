@@ -1,55 +1,51 @@
-import { Head, router } from '@inertiajs/react';
-import { dashboard } from '@/routes';
-import dashboardRoutes from '@/routes/dashboard';
-import { useModal } from '@/hooks/use-modal';
-import { useQueryParams } from '@/hooks/use-query-params';
-import { queryMock, mockSummary } from './mock';
-import type { Post, PostFilters, PostSummary } from '@/types/post';
-import PostHeaderSection from './components/post-header-section';
-import PostCardSummary from './components/post-card-summary';
-import PostToolbar from './components/post-toolbar';
-import PostTable from './components/post-table';
-import PostFormModal from './components/post-form-modal';
-import PostDeleteModal from './components/post-delete-modal';
-import { index as postIndex, show as postShow } from '@/routes/dashboard/post';
+import { Head, router } from "@inertiajs/react";
+import { dashboard } from "@/routes";
+import dashboardRoutes from "@/routes/dashboard";
+import { useQueryParams } from "@/hooks/use-query-params";
+import { queryMock, mockSummary } from "./mock";
+import type { Post, PostFilters, PostSummary } from "@/types/post";
+import PostHeaderSection from "./components/post-header-section";
+import PostCardSummary from "./components/post-card-summary";
+import PostToolbar from "./components/post-toolbar";
+import PostGrid from "./components/post-grid";
+import { index as postIndex, show as postShow } from "@/routes/dashboard/post";
+import { create } from "@/routes/dashboard/post";
+import { useState } from "react";
+import { LaravelPagination } from "@/types/pagination";
 
 interface PostPageProps {
     filters: PostFilters;
-    posts: Post[];
+    data: LaravelPagination<Post>;
     summary: PostSummary;
 }
 
-export default function PostPage({ filters, posts, summary }: PostPageProps) {
-    const modal = useModal();
+export default function PostPage({ filters, data, summary }: PostPageProps) {
     const indexUrl = postIndex.url({});
     const { query, updateQuery } = useQueryParams(indexUrl, filters);
+    const [processing, setProcessing] = useState<boolean>(false);
 
-    const LaravelPaginationData = queryMock(query);
-
-    const handleEdit = (post: Post) => {
-        modal.openEdit(post);
-    };
-
-    const handleDelete = (post: Post) => {
-        modal.openDelete(post);
-    };
-
-    const handleView = (post: Post) => {
-        router.visit(postShow({ post: post.id }).url);
+    const handleCreate = () => {
+        router.post(
+            create.url(),
+            {},
+            {
+                onStart: () => {
+                    setProcessing(true);
+                },
+                onFinish: () => {
+                    setProcessing(false);
+                },
+            },
+        );
     };
 
     return (
         <>
             <Head title="Manajemen Berita & Informasi" />
-            <PostFormModal modal={modal} />
-            <PostDeleteModal modal={modal} />
-
             <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
                 <PostHeaderSection
-                    onCreatePost={modal.openCreate}
-                    onOpenCategoryManager={() =>
-                        console.log('Category manager')
-                    }
+                    processing={processing}
+                    onCreatePost={handleCreate}
                 />
 
                 <PostCardSummary summary={mockSummary()} />
@@ -57,17 +53,10 @@ export default function PostPage({ filters, posts, summary }: PostPageProps) {
                 <PostToolbar
                     query={query}
                     updateQuery={updateQuery}
-                    onCreate={modal.openCreate}
+                    onCreate={() => console.log("create")}
                 />
 
-                <PostTable
-                    data={LaravelPaginationData}
-                    query={query}
-                    updateQuery={updateQuery}
-                    onEdit={handleEdit}
-                    onDelete={handleDelete}
-                    onView={handleView}
-                />
+                <PostGrid data={data} query={query} updateQuery={updateQuery} />
             </div>
         </>
     );
@@ -76,11 +65,11 @@ export default function PostPage({ filters, posts, summary }: PostPageProps) {
 PostPage.layout = {
     breadcrumbs: [
         {
-            title: 'Dashboard',
+            title: "Dashboard",
             href: dashboard(),
         },
         {
-            title: 'Manajemen Berita & Informasi',
+            title: "Manajemen Berita & Informasi",
             href: dashboardRoutes.post.index(),
         },
     ],

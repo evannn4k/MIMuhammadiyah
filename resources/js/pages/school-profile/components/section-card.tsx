@@ -32,11 +32,7 @@ import { Form } from "@inertiajs/react";
 import FormField from "@/components/form-field";
 import FormFieldWrapper from "@/components/form-field-wrapper";
 import type { ComponentProps } from "react";
-import type {
-    SchoolProfile,
-    SocialLink,
-    SocialMedia,
-} from "@/types/school-profile";
+import type { SchoolProfile, SocialMedia } from "@/types/school-profile";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { RichEditor } from "@/components/rich-editor";
 import {
@@ -480,8 +476,8 @@ export function SchoolProfileMainForm({
                 icon={Users}
             >
                 <FormFieldWrapper cols={1}>
-                    <Card>
-                        <CardContent>
+                    <Card className="p-2">
+                        <CardContent className="p-0">
                             <AspectRatio ratio={16 / 9}>
                                 {previewImage?.org_structure_image ||
                                 form.org_structure_image_link ? (
@@ -494,7 +490,7 @@ export function SchoolProfileMainForm({
                                             form.headmaster_name ??
                                             "Kepala Sekolah"
                                         }
-                                        className="h-full w-full object-cover"
+                                        className="h-full w-full object-cover rounded-lg"
                                     />
                                 ) : (
                                     <div className="flex h-full flex-col items-center justify-center gap-2 text-slate-400 dark:text-slate-500">
@@ -531,8 +527,8 @@ export function SchoolProfileMainForm({
                     icon={History}
                 >
                     <RichEditor
-                        name="logo"
-                        label="Ganti Logo Sekolah"
+                        name="history"
+                        label="Sejarah Perjalanan"
                         className="sm:col-span-2"
                         value={form.history ?? ""}
                         onChange={(val) => setData("history" as any, val)}

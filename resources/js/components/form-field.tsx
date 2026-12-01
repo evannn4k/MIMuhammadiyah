@@ -127,9 +127,9 @@ export default function FormField({
                     <SelectTrigger id={name} className="w-full" {...ariaProps}>
                         <SelectValue placeholder={placeholder} />
                     </SelectTrigger>
-                    <SelectContent>
+                    <SelectContent position="item-aligned">
                         <SelectGroup>
-                            <SelectLabel>{name}</SelectLabel>
+                            <SelectLabel>{placeholder}</SelectLabel>
                             {options.map((opt) => (
                                 <SelectItem
                                     key={opt.value}

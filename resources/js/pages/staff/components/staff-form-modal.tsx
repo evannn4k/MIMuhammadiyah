@@ -72,10 +72,22 @@ export default function StaffFormModal({ modal }: StaffFormModalProps) {
             type: 'select',
             options: [
                 { label: 'Matematika', value: 'Matematika' },
-                { label: 'Informatika & Robotika', value: 'Informatika & Robotika' },
-                { label: 'Matematika Peminatan', value: 'Matematika Peminatan' },
-                { label: 'Pendidikan Agama & Budi Pekerti', value: 'Pendidikan Agama & Budi Pekerti' },
-                { label: 'Manajemen Pendidikan', value: 'Manajemen Pendidikan' },
+                {
+                    label: 'Informatika & Robotika',
+                    value: 'Informatika & Robotika',
+                },
+                {
+                    label: 'Matematika Peminatan',
+                    value: 'Matematika Peminatan',
+                },
+                {
+                    label: 'Pendidikan Agama & Budi Pekerti',
+                    value: 'Pendidikan Agama & Budi Pekerti',
+                },
+                {
+                    label: 'Manajemen Pendidikan',
+                    value: 'Manajemen Pendidikan',
+                },
             ],
             placeholder: 'Pilih bidang studi',
         },
@@ -103,11 +115,16 @@ export default function StaffFormModal({ modal }: StaffFormModalProps) {
     ];
 
     return (
-        <Dialog open={isOpen('create') || isOpen('edit')} onOpenChange={closeModal}>
+        <Dialog
+            open={isOpen('create') || isOpen('edit')}
+            onOpenChange={closeModal}
+        >
             <DialogContent className="sm:max-w-2xl">
                 <DialogHeader>
                     <DialogTitle>
-                        {isEdit ? 'Edit Data Pendidik / Staf' : 'Tambah Pendidik / Staf Baru'}
+                        {isEdit
+                            ? 'Edit Data Pendidik / Staf'
+                            : 'Tambah Pendidik / Staf Baru'}
                     </DialogTitle>
                     <DialogDescription>
                         {isEdit
@@ -135,13 +152,21 @@ export default function StaffFormModal({ modal }: StaffFormModalProps) {
                                         <FormField
                                             key={field.name}
                                             {...field}
-                                            defaultValue={data?.[field.name as keyof Staff]}
+                                            defaultValue={
+                                                data?.[
+                                                    field.name as keyof Staff
+                                                ]
+                                            }
                                             error={errors[field.name]}
                                         />
                                     ))}
                                 </FormFieldWrapper>
                                 <DialogFooter>
-                                    <Button type="button" variant="outline" onClick={closeModal}>
+                                    <Button
+                                        type="button"
+                                        variant="outline"
+                                        onClick={closeModal}
+                                    >
                                         Batal
                                     </Button>
                                     <Button type="submit" disabled={processing}>

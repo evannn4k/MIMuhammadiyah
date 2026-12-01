@@ -1,6 +1,6 @@
-import { Trophy, Plus, Download } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
+import { Trophy, Plus, Download } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 
 interface AchievementHeaderSectionProps {
     onCreateAchievement: () => void;
@@ -52,7 +52,7 @@ export default function AchievementHeaderSection({
                 </Button>
                 <Button onClick={onCreateAchievement} className="gap-2">
                     <Plus className="size-4" />
-                    <span>+ Tambah Prestasi Baru</span>
+                    <span>Tambah Prestasi Baru</span>
                 </Button>
             </div>
         </div>

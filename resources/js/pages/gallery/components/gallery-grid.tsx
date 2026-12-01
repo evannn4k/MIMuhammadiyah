@@ -1,4 +1,4 @@
-import { Link } from "@inertiajs/react";
+import { Link } from '@inertiajs/react';
 import {
     MoreHorizontal,
     Eye,
@@ -7,9 +7,9 @@ import {
     Trash2,
     Calendar,
     Image as ImageIcon,
-} from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+} from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -17,12 +17,12 @@ import {
     DropdownMenuLabel,
     DropdownMenuSeparator,
     DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Card, CardContent, CardFooter } from "@/components/ui/card";
-import type { LaravelPagination } from "@/types/pagination";
-import type { GalleryItem } from "@/types/gallery";
-import { PaginationPage } from "@/components/pagination-page";
-import { show as galleryShow } from "@/routes/dashboard/gallery";
+} from '@/components/ui/dropdown-menu';
+import { Card, CardContent, CardFooter } from '@/components/ui/card';
+import type { LaravelPagination } from '@/types/pagination';
+import type { GalleryItem } from '@/types/gallery';
+import { PaginationPage } from '@/components/pagination-page';
+import { show as galleryShow } from '@/routes/dashboard/gallery';
 
 interface GalleryGridProps {
     data: LaravelPagination<GalleryItem>;
@@ -33,37 +33,37 @@ interface GalleryGridProps {
     onView: (item: GalleryItem) => void;
 }
 
-function getStatusBadge(status: GalleryItem["status"]) {
+function getStatusBadge(status: GalleryItem['status']) {
     switch (status) {
-        case "Tampil Publik":
+        case 'Tampil Publik':
             return (
                 <Badge
                     variant="default"
-                    className="bg-green-50 text-green-700 rounded-full px-2 py-0.5"
+                    className="rounded-full bg-green-50 px-2 py-0.5 text-green-700"
                 >
                     <span className="flex items-center gap-1">
-                        <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-green-500" />
                         Tampil Publik
                     </span>
                 </Badge>
             );
-        case "Draft Lampiran":
+        case 'Draft Lampiran':
             return (
                 <Badge
                     variant="outline"
-                    className="bg-muted text-muted-foreground rounded-full px-2 py-0.5"
+                    className="rounded-full bg-muted px-2 py-0.5 text-muted-foreground"
                 >
                     <span className="flex items-center gap-1">
-                        <span className="w-1.5 h-1.5 rounded-full bg-border" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-border" />
                         Draft Lampiran
                     </span>
                 </Badge>
             );
-        case "Terarsip":
+        case 'Terarsip':
             return (
                 <Badge
                     variant="outline"
-                    className="bg-muted text-muted-foreground rounded-full px-2 py-0.5"
+                    className="rounded-full bg-muted px-2 py-0.5 text-muted-foreground"
                 >
                     Terarsip
                 </Badge>
@@ -75,20 +75,20 @@ function getStatusBadge(status: GalleryItem["status"]) {
 
 function getCategoryColor(category: string): string {
     switch (category) {
-        case "Seni & Budaya":
-            return "text-primary";
-        case "Ekstrakurikuler":
-            return "text-blue-600";
-        case "Upacara & Resmi":
-            return "text-green-600";
-        case "Kunjungan Edukasi":
-            return "text-orange-600";
-        case "Kepemimpinan":
-            return "text-purple-600";
-        case "Fasilitas Sekolah":
-            return "text-gray-600";
+        case 'Seni & Budaya':
+            return 'text-primary';
+        case 'Ekstrakurikuler':
+            return 'text-blue-600';
+        case 'Upacara & Resmi':
+            return 'text-green-600';
+        case 'Kunjungan Edukasi':
+            return 'text-orange-600';
+        case 'Kepemimpinan':
+            return 'text-purple-600';
+        case 'Fasilitas Sekolah':
+            return 'text-gray-600';
         default:
-            return "text-foreground";
+            return 'text-foreground';
     }
 }
 
@@ -103,29 +103,29 @@ export default function GalleryGrid({
     return (
         <Card className="overflow-hidden bg-muted/50 pb-0">
             <CardContent>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
                     {data.data && data.data.length > 0 ? (
                         data.data.map((item: GalleryItem) => (
                             <Card
                                 key={item.id}
-                                className="gap-0 flex flex-col overflow-hidden bg-muted/50 p-0 h-full"
+                                className="flex h-full flex-col gap-0 overflow-hidden bg-muted/50 p-0"
                             >
                                 {/* Image section - full width, larger */}
                                 <div className="relative aspect-video overflow-hidden bg-muted">
                                     {item.image_url ? (
                                         <img
-                                            className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+                                            className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
                                             alt={item.title}
                                             src={item.image_url}
                                         />
                                     ) : (
-                                        <div className="w-full h-full flex items-center justify-center">
+                                        <div className="flex h-full w-full items-center justify-center">
                                             <ImageIcon className="size-12 text-muted-foreground/50" />
                                         </div>
                                     )}
                                     {/* Format badge on image */}
-                                    <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/70 text-[10px] font-bold text-white uppercase">
-                                        {item.format.split(" ")[0]}
+                                    <span className="absolute right-2 bottom-2 rounded bg-black/70 px-2 py-0.5 text-[10px] font-bold text-white uppercase">
+                                        {item.format.split(' ')[0]}
                                     </span>
                                     {/* Status badge on image */}
                                     <div className="absolute top-2 left-2">
@@ -183,9 +183,9 @@ export default function GalleryGrid({
                                 </div>
 
                                 {/* Content section - below image */}
-                                <CardContent className="p-4 space-y-1 flex-1">
+                                <CardContent className="flex-1 space-y-1 p-4">
                                     <h3
-                                        className="font-medium text-foreground line-clamp-2 text-wrap"
+                                        className="line-clamp-2 font-medium text-wrap text-foreground"
                                         title={item.title}
                                     >
                                         {item.title}
@@ -260,7 +260,7 @@ export default function GalleryGrid({
                             </Card>
                         ))
                     ) : (
-                        <div className="col-span-full h-64 flex items-center justify-center">
+                        <div className="col-span-full flex h-64 items-center justify-center">
                             <p className="text-muted-foreground">
                                 Tidak ada data.
                             </p>

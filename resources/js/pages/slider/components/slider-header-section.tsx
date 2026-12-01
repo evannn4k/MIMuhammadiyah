@@ -6,7 +6,9 @@ interface SliderHeaderSectionProps {
     onCreateSlider: () => void;
 }
 
-export default function SliderHeaderSection({ onCreateSlider }: SliderHeaderSectionProps) {
+export default function SliderHeaderSection({
+    onCreateSlider,
+}: SliderHeaderSectionProps) {
     return (
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div className="flex max-w-3xl flex-col gap-1.5">
@@ -24,17 +26,20 @@ export default function SliderHeaderSection({ onCreateSlider }: SliderHeaderSect
                     Manajemen Slider & Banner Beranda
                 </h1>
                 <p className="text-sm leading-relaxed text-muted-foreground">
-                    Atur urutan banner slide utama, jadwal tayang, CTA tautan, dan visibilitas pada
-                    halaman beranda portal web sekolah SMA Negeri 1 Prestasi.
+                    Atur urutan banner slide utama, jadwal tayang, CTA tautan,
+                    dan visibilitas pada halaman beranda portal web sekolah SMA
+                    Negeri 1 Prestasi.
                 </p>
             </div>
             <div className="flex shrink-0 items-center gap-3">
-                <Button variant="outline" onClick={() => console.log('Preview web beranda')}>
+                <Button
+                    variant="outline"
+                    onClick={() => console.log('Preview web beranda')}
+                >
                     Pratinjau Web Beranda
                 </Button>
                 <Button onClick={onCreateSlider}>
-                    <Plus className="mr-2 h-4 w-4" />
-                    + Tambah Banner Slide
+                    <Plus className="mr-2 h-4 w-4" />+ Tambah Banner Slide
                 </Button>
             </div>
         </div>

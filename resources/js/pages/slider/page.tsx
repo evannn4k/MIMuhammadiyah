@@ -11,7 +11,10 @@ import SliderToolbar from './components/slider-toolbar';
 import SliderList from './components/slider-list';
 import SliderFormModal from './components/slider-form-modal';
 import SliderDeleteModal from './components/slider-delete-modal';
-import { index as sliderIndex, show as sliderShow } from '@/routes/dashboard/slider';
+import {
+    index as sliderIndex,
+    show as sliderShow,
+} from '@/routes/dashboard/slider';
 
 interface SliderPageProps {
     filters: SliderFilters;

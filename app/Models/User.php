@@ -26,8 +26,20 @@ use Spatie\Permission\Traits\HasRoles;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['name', 'email', 'password', 'position', 'is_active', 'last_login_at'])]
-#[Hidden(['password', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token'])]
+#[Fillable([
+    "name",
+    "email",
+    "password",
+    "position",
+    "is_active",
+    "last_login_at",
+])]
+#[Hidden([
+    "password",
+    "two_factor_secret",
+    "two_factor_recovery_codes",
+    "remember_token",
+])]
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
@@ -41,15 +53,20 @@ class User extends Authenticatable
     protected function casts(): array
     {
         return [
-            'email_verified_at' => 'datetime',
-            'last_login_at' => 'datetime',
-            'is_active' => 'boolean',
-            'password' => 'hashed',
+            "email_verified_at" => "datetime",
+            "last_login_at" => "datetime",
+            "is_active" => "boolean",
+            "password" => "hashed",
         ];
     }
 
     public function scopeIsActive(Builder $query)
     {
-        $query->where('is_active', true);
+        $query->where("is_active", true);
+    }
+
+    public function posts()
+    {
+        return $this->hasMany(Post::class, "author_id");
     }
 }

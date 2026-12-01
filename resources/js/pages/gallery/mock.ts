@@ -17,7 +17,8 @@ export const mockGalleryItems: GalleryItem[] = [
         period: 'TA 2024/2025',
         uploaded_at: '2024-11-10',
         uploaded_by: 'Tim Media',
-        image_url: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBxN8x9zPQlSxjx5H86z6bdmp3lLwCx43jnTKI4Ylte-fVfROBnSUy-YARHNhCmo3xtGO3g6OcrPMUMbucqplB2m6mT1ibYexMCtgYKUpvWWh92ZKZGe1HcCPTdzk9BTI__YIEIGmStRKx7dgUVRFPu9dpbsG_zHkee81iJ_e16bCBQUBj7Uw2FASlK6X8zo2M4L7iJ8VME_8Q9GRBqowPh9EL69hcCdv_M57GQMfBc',
+        image_url:
+            'https://lh3.googleusercontent.com/aida-public/AB6AXuBxN8x9zPQlSxjx5H86z6bdmp3lLwCx43jnTKI4Ylte-fVfROBnSUy-YARHNhCmo3xtGO3g6OcrPMUMbucqplB2m6mT1ibYexMCtgYKUpvWWh92ZKZGe1HcCPTdzk9BTI__YIEIGmStRKx7dgUVRFPu9dpbsG_zHkee81iJ_e16bCBQUBj7Uw2FASlK6X8zo2M4L7iJ8VME_8Q9GRBqowPh9EL69hcCdv_M57GQMfBc',
         is_published: true,
     },
     {
@@ -31,7 +32,8 @@ export const mockGalleryItems: GalleryItem[] = [
         period: 'TA 2024/2025',
         uploaded_at: '2024-10-18',
         uploaded_by: 'Pembina Olahraga',
-        image_url: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBcVhQi1izbXmlRhunzZfoYOkQSeGmm95_NbZGYeRtx18-UDULLt8y5njToPy4WrKMoSOGlLaiFwBiEFK2SLp6XhJmVvybKEVAvJgPVOzwnCKNMKklwVqPnFiSt-JfaAw0Tc9RV6jhx4hyqD23RBcW7AULJpH-Sf5zTfx-0P6I38iPaehbwNDGcyJX8nvQjefhE2IPasaKEcwO5Pquugo4OYf4vBwVWG-ggy5Udf5PB',
+        image_url:
+            'https://lh3.googleusercontent.com/aida-public/AB6AXuBcVhQi1izbXmlRhunzZfoYOkQSeGmm95_NbZGYeRtx18-UDULLt8y5njToPy4WrKMoSOGlLaiFwBiEFK2SLp6XhJmVvybKEVAvJgPVOzwnCKNMKklwVqPnFiSt-JfaAw0Tc9RV6jhx4hyqD23RBcW7AULJpH-Sf5zTfx-0P6I38iPaehbwNDGcyJX8nvQjefhE2IPasaKEcwO5Pquugo4OYf4vBwVWG-ggy5Udf5PB',
         is_published: true,
     },
     {
@@ -45,7 +47,8 @@ export const mockGalleryItems: GalleryItem[] = [
         period: 'TA 2023/2024',
         uploaded_at: '2024-05-25',
         uploaded_by: 'Kesiswaan',
-        image_url: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDjMzbw-L1rYHebE8H5f7aOQKe0VvNIPMHMEDUOdPpWGalqqZV3VlgQc70Tcd5Ux6USLO9ZCVPZ4eOPWIYLcqq2Ek6S1gMkGy0lDFEhb0yWvcz9NsIYVV3Su-gE0ifA2d5zL5W_izrq1L8uxyZOCbedu--ctYE7Ohc9h2ZIcU9PhabqdApwUxiz3fc_C40eqvwjZrQy53FGU9TbxWIXHY6Mta2x-oZrx59ya4FKeQ_u',
+        image_url:
+            'https://lh3.googleusercontent.com/aida-public/AB6AXuDjMzbw-L1rYHebE8H5f7aOQKe0VvNIPMHMEDUOdPpWGalqqZV3VlgQc70Tcd5Ux6USLO9ZCVPZ4eOPWIYLcqq2Ek6S1gMkGy0lDFEhb0yWvcz9NsIYVV3Su-gE0ifA2d5zL5W_izrq1L8uxyZOCbedu--ctYE7Ohc9h2ZIcU9PhabqdApwUxiz3fc_C40eqvwjZrQy53FGU9TbxWIXHY6Mta2x-oZrx59ya4FKeQ_u',
         is_published: true,
     },
     {
@@ -59,7 +62,8 @@ export const mockGalleryItems: GalleryItem[] = [
         period: 'TA 2024/2025',
         uploaded_at: '2024-09-12',
         uploaded_by: 'Guru Biologi',
-        image_url: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB7QpwCFsG3mE8HVX0p072xmZQtMIEwiyYYDPQfC9i3XaEBb0G2ed2m-6Ob70cn6LcdqkSf93hLFsWDU6XnCKqsWLUO-78orIM7Mx3nBLaElCexRhd2gDyWChXZs_noHe2BRxA58Scwn7-TbMUB2zqlAJ5Yj-5t0YQ9JE6qWlE8obHj5twgN0hXVv_oAY5dU_yXiK9Xo3WKP0rlRIt9TvWJ6IBxTctQKwnzaato3J2E',
+        image_url:
+            'https://lh3.googleusercontent.com/aida-public/AB6AXuB7QpwCFsG3mE8HVX0p072xmZQtMIEwiyYYDPQfC9i3XaEBb0G2ed2m-6Ob70cn6LcdqkSf93hLFsWDU6XnCKqsWLUO-78orIM7Mx3nBLaElCexRhd2gDyWChXZs_noHe2BRxA58Scwn7-TbMUB2zqlAJ5Yj-5t0YQ9JE6qWlE8obHj5twgN0hXVv_oAY5dU_yXiK9Xo3WKP0rlRIt9TvWJ6IBxTctQKwnzaato3J2E',
         is_published: false,
     },
     {
@@ -73,7 +77,8 @@ export const mockGalleryItems: GalleryItem[] = [
         period: 'TA 2024/2025',
         uploaded_at: '2024-08-28',
         uploaded_by: 'Pembina OSIS',
-        image_url: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBzZbFe5axC0FTwt3BunRt0-dG4LGhKQVZIjT_zdCMai586u8eSxcBSyxKmaQkfto48h0CFJnG0k5lXHZABdsW7py31hnDEGsEs-WH-qIMwCYUQ3GwUqTdbzbnf00E-l0NpruwzyaSmbCBAwx_x3z7H_OKToIqebsq4u-wSxWhpbElxjD0vTU70JahNU607JDy2p6KYaNdKa7vQCI93EPNeX6hA0bZi7dn8D3LFFdmj',
+        image_url:
+            'https://lh3.googleusercontent.com/aida-public/AB6AXuBzZbFe5axC0FTwt3BunRt0-dG4LGhKQVZIjT_zdCMai586u8eSxcBSyxKmaQkfto48h0CFJnG0k5lXHZABdsW7py31hnDEGsEs-WH-qIMwCYUQ3GwUqTdbzbnf00E-l0NpruwzyaSmbCBAwx_x3z7H_OKToIqebsq4u-wSxWhpbElxjD0vTU70JahNU607JDy2p6KYaNdKa7vQCI93EPNeX6hA0bZi7dn8D3LFFdmj',
         is_published: true,
     },
     {
@@ -87,14 +92,21 @@ export const mockGalleryItems: GalleryItem[] = [
         period: 'TA 2023/2024',
         uploaded_at: '2024-08-15',
         uploaded_by: 'Sarpras',
-        image_url: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBVqpvGQrTyfHkIjnQjw1DBrXgt0UKLVdHdc3N-cYGYU5sNaf_miftcRnRb2AVBxjlkFR-qF_32FieDZPqyv1WrqNClvt2e70YgqQDKjE3cY0MRqpZfsYM8Ii-v2zDryYtnwNtWGfMbdfX-LSqCue2SW1O6z-J37sevzo6qwMTn2VvQOoo3zIvixnUGt54IpOeCLBE9udrYndjDIMFF9JbR3aVtLAe4oXuBKv3Bx56V',
+        image_url:
+            'https://lh3.googleusercontent.com/aida-public/AB6AXuBVqpvGQrTyfHkIjnQjw1DBrXgt0UKLVdHdc3N-cYGYU5sNaf_miftcRnRb2AVBxjlkFR-qF_32FieDZPqyv1WrqNClvt2e70YgqQDKjE3cY0MRqpZfsYM8Ii-v2zDryYtnwNtWGfMbdfX-LSqCue2SW1O6z-J37sevzo6qwMTn2VvQOoo3zIvixnUGt54IpOeCLBE9udrYndjDIMFF9JbR3aVtLAe4oXuBKv3Bx56V',
         is_published: true,
     },
 ];
 
-const statusOptions: GalleryItem['status'][] = ['Tampil Publik', 'Draft Lampiran', 'Terarsip'];
+const statusOptions: GalleryItem['status'][] = [
+    'Tampil Publik',
+    'Draft Lampiran',
+    'Terarsip',
+];
 
-export function queryMock(filters: GalleryFilters): LaravelPagination<GalleryItem> {
+export function queryMock(
+    filters: GalleryFilters,
+): LaravelPagination<GalleryItem> {
     let data = [...mockGalleryItems];
 
     if (filters.search) {
@@ -154,14 +166,34 @@ export function queryMock(filters: GalleryFilters): LaravelPagination<GalleryIte
             from,
             last_page: lastPage,
             links: [
-                { url: `/dashboard/galeri?page=1`, label: '1', active: page === 1 },
+                {
+                    url: `/dashboard/galeri?page=1`,
+                    label: '1',
+                    active: page === 1,
+                },
                 ...(page > 1
-                    ? [{ url: `/dashboard/galeri?page=${page - 1}`, label: 'Previous', active: false }]
+                    ? [
+                          {
+                              url: `/dashboard/galeri?page=${page - 1}`,
+                              label: 'Previous',
+                              active: false,
+                          },
+                      ]
                     : []),
                 ...(page < lastPage
-                    ? [{ url: `/dashboard/galeri?page=${page + 1}`, label: 'Next', active: false }]
+                    ? [
+                          {
+                              url: `/dashboard/galeri?page=${page + 1}`,
+                              label: 'Next',
+                              active: false,
+                          },
+                      ]
                     : []),
-                { url: `/dashboard/galeri?page=${lastPage}`, label: String(lastPage), active: page === lastPage },
+                {
+                    url: `/dashboard/galeri?page=${lastPage}`,
+                    label: String(lastPage),
+                    active: page === lastPage,
+                },
             ],
             path: '/dashboard/galeri',
             per_page: perPage,
@@ -174,8 +206,10 @@ export function queryMock(filters: GalleryFilters): LaravelPagination<GalleryIte
 export function mockSummary(): GallerySummary {
     const total = mockGalleryItems.length;
     const active = mockGalleryItems.filter((i) => i.is_published).length;
-    const uploadedThisMonth = mockGalleryItems.filter((i) =>
-        i.uploaded_at.startsWith('2024-11') || i.uploaded_at.startsWith('2024-10'),
+    const uploadedThisMonth = mockGalleryItems.filter(
+        (i) =>
+            i.uploaded_at.startsWith('2024-11') ||
+            i.uploaded_at.startsWith('2024-10'),
     ).length;
 
     return {

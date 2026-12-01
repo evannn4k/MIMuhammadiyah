@@ -46,7 +46,15 @@ export default function SliderFormModal({ modal }: SliderFormModalProps) {
     const isEdit = isOpen('edit');
     const data = (modal.data ?? null) as Slider | null;
 
-    const { data: form, setData, post, put, processing, errors, reset } = useForm({
+    const {
+        data: form,
+        setData,
+        post,
+        put,
+        processing,
+        errors,
+        reset,
+    } = useForm({
         title: data?.title ?? '',
         subtitle: data?.subtitle ?? '',
         image_path: data?.image_path ?? '',
@@ -72,7 +80,8 @@ export default function SliderFormModal({ modal }: SliderFormModalProps) {
             type: 'textarea',
             className: 'sm:col-span-2',
             rows: 2,
-            placeholder: 'Tuliskan ringkasan singkat ajakan atau keterangan utama banner...',
+            placeholder:
+                'Tuliskan ringkasan singkat ajakan atau keterangan utama banner...',
         },
         {
             name: 'image_path',
@@ -155,10 +164,12 @@ export default function SliderFormModal({ modal }: SliderFormModalProps) {
             open={isOpen('create') || isOpen('edit')}
             onOpenChange={closeModal}
         >
-            <DialogContent className="sm:max-w-2xl max-h-[90vh]">
+            <DialogContent className="max-h-[90vh] sm:max-w-2xl">
                 <DialogHeader>
                     <DialogTitle>
-                        {isEdit ? 'Edit Banner Slider' : 'Tambah Banner Slider Beranda Baru'}
+                        {isEdit
+                            ? 'Edit Banner Slider'
+                            : 'Tambah Banner Slider Beranda Baru'}
                     </DialogTitle>
                     <DialogDescription>
                         {isEdit
@@ -173,8 +184,12 @@ export default function SliderFormModal({ modal }: SliderFormModalProps) {
                                 <FormField
                                     key={field.name}
                                     {...field}
-                                    value={form[field.name as keyof typeof form]}
-                                    onChange={(val) => setData(field.name as any, val)}
+                                    value={
+                                        form[field.name as keyof typeof form]
+                                    }
+                                    onChange={(val) =>
+                                        setData(field.name as any, val)
+                                    }
                                     onCheckedChange={(checked) =>
                                         setData(field.name as any, checked)
                                     }
@@ -184,25 +199,28 @@ export default function SliderFormModal({ modal }: SliderFormModalProps) {
                         </FormFieldWrapper>
 
                         <div className="sm:col-span-2">
-                            <label className="block text-sm font-medium text-foreground mb-2">
+                            <label className="mb-2 block text-sm font-medium text-foreground">
                                 Pratinjau Gambar
                             </label>
-                            <div className="relative aspect-video rounded-lg overflow-hidden bg-muted border border-border">
+                            <div className="relative aspect-video overflow-hidden rounded-lg border border-border bg-muted">
                                 {form.image_path ? (
                                     <img
                                         src={form.image_path}
                                         alt={form.title}
-                                        className="w-full h-full object-cover"
+                                        className="h-full w-full object-cover"
                                     />
                                 ) : (
-                                    <div className="flex items-center justify-center h-full text-muted-foreground">
+                                    <div className="flex h-full items-center justify-center text-muted-foreground">
                                         <ImageIcon className="size-8" />
-                                        <span className="ml-2">Belum ada gambar</span>
+                                        <span className="ml-2">
+                                            Belum ada gambar
+                                        </span>
                                     </div>
                                 )}
                             </div>
-                            <p className="text-xs text-muted-foreground mt-1">
-                                Resolusi disarankan: 1920 × 800 px (rasio 16:9), format WebP/JPG/PNG, maks. 2MB
+                            <p className="mt-1 text-xs text-muted-foreground">
+                                Resolusi disarankan: 1920 × 800 px (rasio 16:9),
+                                format WebP/JPG/PNG, maks. 2MB
                             </p>
                         </div>
                     </div>
@@ -219,8 +237,8 @@ export default function SliderFormModal({ modal }: SliderFormModalProps) {
                             {processing
                                 ? 'Menyimpan...'
                                 : isEdit
-                                ? 'Simpan'
-                                : 'Publikasikan'}
+                                  ? 'Simpan'
+                                  : 'Publikasikan'}
                         </Button>
                     </DialogFooter>
                 </form>

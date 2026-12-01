@@ -46,7 +46,7 @@ export default function ContactMessageToolbar({
     };
 
     return (
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
             <InputGroup className="max-w-xs">
                 <InputGroupAddon align="inline-start">
                     <Search className="h-4 w-4 text-muted-foreground" />

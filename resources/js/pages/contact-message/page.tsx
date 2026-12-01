@@ -3,7 +3,11 @@ import { useState } from 'react';
 import { dashboard } from '@/routes';
 import dashboardRoutes from '@/routes/dashboard';
 import { useModal } from '@/hooks/use-modal';
-import type { ContactMessageSummary, Message, ContactMessageFilters } from '@/types/contact-message';
+import type {
+    ContactMessageSummary,
+    Message,
+    ContactMessageFilters,
+} from '@/types/contact-message';
 import ContactMessageHeaderSection from './components/contact-message-header-section';
 import ContactMessageCardSummary from './components/contact-message-card-summary';
 import ContactMessageToolbar from './components/contact-message-toolbar';
@@ -25,7 +29,9 @@ export default function ContactMessagePage({
     summary,
 }: ContactMessagePageProps) {
     const modal = useModal();
-    const [selectedMessageId, setSelectedMessageId] = useState<number | null>(null);
+    const [selectedMessageId, setSelectedMessageId] = useState<number | null>(
+        null,
+    );
 
     const handleSelectMessage = (id: number) => {
         setSelectedMessageId(id);
@@ -66,13 +72,14 @@ export default function ContactMessagePage({
                 <ContactMessageCardSummary summary={summary} />
                 <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
                     <div className="xl:col-span-4">
-                        <Card className="bg-muted/50 h-full flex flex-col">
+                        <Card className="flex h-full flex-col bg-muted/50">
                             <CardHeader className="p-4 pb-2">
                                 <CardTitle className="flex items-center gap-2 text-lg">
-                                    <Mail className="text-primary" /> Kotak Masuk
+                                    <Mail className="text-primary" /> Kotak
+                                    Masuk
                                 </CardTitle>
                             </CardHeader>
-                            <CardContent className="p-0 flex-1 flex flex-col">
+                            <CardContent className="flex flex-1 flex-col p-0">
                                 <ContactMessageToolbar
                                     query={filters}
                                     updateQuery={(params) =>
@@ -106,9 +113,9 @@ export default function ContactMessagePage({
                                 onDelete={handleDelete}
                             />
                         ) : (
-                            <Card className="bg-muted/50 h-full flex items-center justify-center">
+                            <Card className="flex h-full items-center justify-center bg-muted/50">
                                 <CardContent className="text-center">
-                                    <MessageSquare className="size-12 text-muted-foreground mx-auto mb-4" />
+                                    <MessageSquare className="mx-auto mb-4 size-12 text-muted-foreground" />
                                     <p className="text-muted-foreground">
                                         Pilih pesan untuk melihat detail
                                     </p>

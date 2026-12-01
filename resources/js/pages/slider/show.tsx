@@ -23,7 +23,10 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
-import { index as sliderIndex, show as sliderShow } from '@/routes/dashboard/slider';
+import {
+    index as sliderIndex,
+    show as sliderShow,
+} from '@/routes/dashboard/slider';
 import { dashboard } from '@/routes';
 import dashboardRoutes from '@/routes/dashboard';
 import { formatDate } from '@/lib/utils';
@@ -40,7 +43,7 @@ export default function SliderShow({ id }: SliderShowProps) {
         return (
             <div className="flex h-[50vh] items-center justify-center">
                 <div className="text-center">
-                    <h1 className="text-destructive mb-2 text-2xl font-bold">
+                    <h1 className="mb-2 text-2xl font-bold text-destructive">
                         Slider tidak ditemukan
                     </h1>
                     <p className="mb-4 text-muted-foreground">
@@ -150,17 +153,21 @@ export default function SliderShow({ id }: SliderShowProps) {
 
                 <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
                     <div className="space-y-6 lg:col-span-2">
-                        <div className="relative aspect-video rounded-xl overflow-hidden shadow-lg bg-muted">
+                        <div className="relative aspect-video overflow-hidden rounded-xl bg-muted shadow-lg">
                             <img
                                 src={slider.image_path}
                                 alt={slider.title}
-                                className="w-full h-full object-cover"
+                                className="h-full w-full object-cover"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                            <div className="absolute bottom-4 left-4 right-4 text-white">
-                                <h2 className="text-xl font-bold">{slider.title}</h2>
+                            <div className="absolute right-4 bottom-4 left-4 text-white">
+                                <h2 className="text-xl font-bold">
+                                    {slider.title}
+                                </h2>
                                 {slider.subtitle && (
-                                    <p className="mt-1 opacity-90">{slider.subtitle}</p>
+                                    <p className="mt-1 opacity-90">
+                                        {slider.subtitle}
+                                    </p>
                                 )}
                             </div>
                         </div>
@@ -170,15 +177,25 @@ export default function SliderShow({ id }: SliderShowProps) {
                                 {statusConfig.icon}
                                 {statusConfig.label}
                             </Badge>
-                            <Badge variant="outline" className="gap-1.5 flex items-center">
+                            <Badge
+                                variant="outline"
+                                className="flex items-center gap-1.5"
+                            >
                                 <ImageIcon className="h-3 w-3" />
                                 Slider Banner
                             </Badge>
-                            <Badge variant="outline" className="gap-1.5 flex items-center">
+                            <Badge
+                                variant="outline"
+                                className="flex items-center gap-1.5"
+                            >
                                 {getDeviceIcon(slider.target_device)}
-                                {deviceLabels[slider.target_device] || 'Semua Perangkat'}
+                                {deviceLabels[slider.target_device] ||
+                                    'Semua Perangkat'}
                             </Badge>
-                            <Badge variant="outline" className="gap-1.5 text-primary border-primary">
+                            <Badge
+                                variant="outline"
+                                className="gap-1.5 border-primary text-primary"
+                            >
                                 <MousePointerClick className="h-3 w-3" />
                                 CTR: 14.2% (estimasi)
                             </Badge>
@@ -192,26 +209,36 @@ export default function SliderShow({ id }: SliderShowProps) {
 
                         {slider.cta_text && slider.cta_url && (
                             <div className="space-y-2">
-                                <h3 className="font-medium text-foreground">Call to Action</h3>
-                                <div className="flex items-center gap-2 rounded-lg bg-primary/10 p-3 border border-primary/20">
-                                    <MousePointerClick className="size-5 text-primary flex-shrink-0" />
+                                <h3 className="font-medium text-foreground">
+                                    Call to Action
+                                </h3>
+                                <div className="flex items-center gap-2 rounded-lg border border-primary/20 bg-primary/10 p-3">
+                                    <MousePointerClick className="size-5 flex-shrink-0 text-primary" />
                                     <div>
-                                        <p className="font-semibold text-foreground">{slider.cta_text}</p>
-                                        <p className="text-sm text-muted-foreground truncate">{slider.cta_url}</p>
+                                        <p className="font-semibold text-foreground">
+                                            {slider.cta_text}
+                                        </p>
+                                        <p className="truncate text-sm text-muted-foreground">
+                                            {slider.cta_url}
+                                        </p>
                                     </div>
                                 </div>
                             </div>
                         )}
 
                         <div className="border-t pt-4">
-                            <h3 className="font-medium text-foreground mb-3">Jadwal Tayang</h3>
+                            <h3 className="mb-3 font-medium text-foreground">
+                                Jadwal Tayang
+                            </h3>
                             <div className="grid gap-3 sm:grid-cols-2">
-                                <div className="flex items-center gap-3 p-3 rounded-lg bg-muted/50">
-                                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary flex-shrink-0">
+                                <div className="flex items-center gap-3 rounded-lg bg-muted/50 p-3">
+                                    <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
                                         <Calendar className="size-5" />
                                     </div>
                                     <div>
-                                        <p className="text-sm text-muted-foreground">Mulai Tayang</p>
+                                        <p className="text-sm text-muted-foreground">
+                                            Mulai Tayang
+                                        </p>
                                         <p className="font-medium">
                                             {slider.starts_at
                                                 ? formatDate(slider.starts_at)
@@ -219,12 +246,14 @@ export default function SliderShow({ id }: SliderShowProps) {
                                         </p>
                                     </div>
                                 </div>
-                                <div className="flex items-center gap-3 p-3 rounded-lg bg-muted/50">
-                                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary flex-shrink-0">
+                                <div className="flex items-center gap-3 rounded-lg bg-muted/50 p-3">
+                                    <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
                                         <Clock className="size-5" />
                                     </div>
                                     <div>
-                                        <p className="text-sm text-muted-foreground">Selesai Tayang</p>
+                                        <p className="text-sm text-muted-foreground">
+                                            Selesai Tayang
+                                        </p>
                                         <p className="font-medium">
                                             {slider.ends_at
                                                 ? formatDate(slider.ends_at)
@@ -241,8 +270,12 @@ export default function SliderShow({ id }: SliderShowProps) {
                             <Card className="bg-muted/50">
                                 <CardContent className="flex items-center justify-between">
                                     <div className="flex flex-col gap-1">
-                                        <span className="text-sm text-muted-foreground">Total Tayangan</span>
-                                        <span className="text-2xl font-semibold">42.8K</span>
+                                        <span className="text-sm text-muted-foreground">
+                                            Total Tayangan
+                                        </span>
+                                        <span className="text-2xl font-semibold">
+                                            42.8K
+                                        </span>
                                     </div>
                                     <Eye className="size-8 text-muted-foreground" />
                                 </CardContent>
@@ -250,8 +283,12 @@ export default function SliderShow({ id }: SliderShowProps) {
                             <Card className="bg-muted/50">
                                 <CardContent className="flex items-center justify-between">
                                     <div className="flex flex-col gap-1">
-                                        <span className="text-sm text-muted-foreground">Total Klik</span>
-                                        <span className="text-2xl font-semibold">6,072</span>
+                                        <span className="text-sm text-muted-foreground">
+                                            Total Klik
+                                        </span>
+                                        <span className="text-2xl font-semibold">
+                                            6,072
+                                        </span>
                                     </div>
                                     <MousePointerClick className="size-8 text-muted-foreground" />
                                 </CardContent>
@@ -259,8 +296,12 @@ export default function SliderShow({ id }: SliderShowProps) {
                             <Card className="bg-muted/50">
                                 <CardContent className="flex items-center justify-between">
                                     <div className="flex flex-col gap-1">
-                                        <span className="text-sm text-muted-foreground">Rata-Rata CTR</span>
-                                        <span className="text-2xl font-semibold text-primary">14.2%</span>
+                                        <span className="text-sm text-muted-foreground">
+                                            Rata-Rata CTR
+                                        </span>
+                                        <span className="text-2xl font-semibold text-primary">
+                                            14.2%
+                                        </span>
                                     </div>
                                     <TrendingUp className="size-8 text-primary" />
                                 </CardContent>
@@ -271,59 +312,95 @@ export default function SliderShow({ id }: SliderShowProps) {
                     <div className="space-y-6">
                         <Card>
                             <CardHeader>
-                                <CardTitle className="text-base">Konfigurasi Carousel</CardTitle>
+                                <CardTitle className="text-base">
+                                    Konfigurasi Carousel
+                                </CardTitle>
                             </CardHeader>
                             <CardContent className="space-y-4">
                                 <div className="flex items-center justify-between">
-                                    <span className="text-muted-foreground">Auto-play</span>
-                                    <Badge variant="secondary">Aktif (5 detik/slide)</Badge>
+                                    <span className="text-muted-foreground">
+                                        Auto-play
+                                    </span>
+                                    <Badge variant="secondary">
+                                        Aktif (5 detik/slide)
+                                    </Badge>
                                 </div>
                                 <div className="flex items-center justify-between">
-                                    <span className="text-muted-foreground">Efek Transisi</span>
-                                    <Badge variant="outline">Slide Smooth</Badge>
+                                    <span className="text-muted-foreground">
+                                        Efek Transisi
+                                    </span>
+                                    <Badge variant="outline">
+                                        Slide Smooth
+                                    </Badge>
                                 </div>
                                 <div className="flex items-center justify-between">
-                                    <span className="text-muted-foreground">Navigasi Panah</span>
+                                    <span className="text-muted-foreground">
+                                        Navigasi Panah
+                                    </span>
                                     <Badge variant="secondary">Tampil</Badge>
                                 </div>
                                 <div className="flex items-center justify-between">
-                                    <span className="text-muted-foreground">Indikator Dots</span>
+                                    <span className="text-muted-foreground">
+                                        Indikator Dots
+                                    </span>
                                     <Badge variant="secondary">Tampil</Badge>
                                 </div>
                                 <div className="flex items-center justify-between">
-                                    <span className="text-muted-foreground">Max Slot</span>
-                                    <span className="font-semibold">7 Slot</span>
+                                    <span className="text-muted-foreground">
+                                        Max Slot
+                                    </span>
+                                    <span className="font-semibold">
+                                        7 Slot
+                                    </span>
                                 </div>
                                 <div className="flex items-center justify-between">
-                                    <span className="text-muted-foreground">Slot Terpakai</span>
-                                    <span className="font-semibold">5 Slot</span>
+                                    <span className="text-muted-foreground">
+                                        Slot Terpakai
+                                    </span>
+                                    <span className="font-semibold">
+                                        5 Slot
+                                    </span>
                                 </div>
                             </CardContent>
                         </Card>
 
                         <Card>
                             <CardHeader>
-                                <CardTitle className="text-base">Informasi Sistem</CardTitle>
+                                <CardTitle className="text-base">
+                                    Informasi Sistem
+                                </CardTitle>
                             </CardHeader>
                             <CardContent className="space-y-3">
                                 <div className="flex items-center gap-3">
-                                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary flex-shrink-0">
+                                    <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
                                         <LayoutDashboard className="size-5" />
                                     </div>
                                     <div>
-                                        <p className="font-medium text-foreground">Slider Banner</p>
-                                        <p className="text-sm text-muted-foreground">Manajemen Beranda</p>
+                                        <p className="font-medium text-foreground">
+                                            Slider Banner
+                                        </p>
+                                        <p className="text-sm text-muted-foreground">
+                                            Manajemen Beranda
+                                        </p>
                                     </div>
                                 </div>
-                                <div className="border-t pt-3 space-y-1">
+                                <div className="space-y-1 border-t pt-3">
                                     <div className="flex justify-between text-sm">
-                                        <span className="text-muted-foreground">Dibuat pada</span>
-                                        <span className="font-medium">{formatDate(slider.created_at)}</span>
+                                        <span className="text-muted-foreground">
+                                            Dibuat pada
+                                        </span>
+                                        <span className="font-medium">
+                                            {formatDate(slider.created_at)}
+                                        </span>
                                     </div>
                                     {slider.updated_at && (
                                         <div className="flex justify-between text-sm">
-                                            <span className="text-muted-foreground">Diperbarui</span>
-                                            <span className="font-medium">{formatDate(slider.updated_at)}</span>
+                                            <span className="text-muted-foreground">
+                                                Diperbarui
+                                            </span>
+                                            <span className="font-medium">
+                                                {formatDate(slider.updated_at)}
+                                            </span>
                                         </div>
                                     )}
                                 </div>
@@ -332,11 +409,14 @@ export default function SliderShow({ id }: SliderShowProps) {
 
                         <Card className="border-destructive">
                             <CardHeader>
-                                <CardTitle className="text-base text-destructive">Zona Bahaya</CardTitle>
+                                <CardTitle className="text-base text-destructive">
+                                    Zona Bahaya
+                                </CardTitle>
                             </CardHeader>
                             <CardContent className="space-y-2">
                                 <p className="text-sm text-muted-foreground">
-                                    Menghapus slider akan menghapus permanen data dan tidak dapat dikembalikan.
+                                    Menghapus slider akan menghapus permanen
+                                    data dan tidak dapat dikembalikan.
                                 </p>
                                 <Button
                                     variant="destructive"

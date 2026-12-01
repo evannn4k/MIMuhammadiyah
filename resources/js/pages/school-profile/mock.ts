@@ -1,7 +1,4 @@
-import type {
-    SchoolProfile,
-    SocialLink,
-} from '@/types/school-profile';
+import type { SchoolProfile, SocialLink } from '@/types/school-profile';
 
 const mockSocialLinks: SocialLink[] = [
     {

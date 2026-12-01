@@ -16,9 +16,7 @@ interface GalleryDeleteModalProps {
     modal: useModalType;
 }
 
-export default function GalleryDeleteModal({
-    modal,
-}: GalleryDeleteModalProps) {
+export default function GalleryDeleteModal({ modal }: GalleryDeleteModalProps) {
     const item = modal.data as { id: number; title: string } | null;
     const isOpen = modal.isOpen('delete');
 
@@ -38,15 +36,15 @@ export default function GalleryDeleteModal({
                         Hapus Lampiran Foto?
                     </AlertDialogTitle>
                     <AlertDialogDescription className="text-center">
-                        Anda akan menghapus <strong>"{item.title}"</strong>. Tindakan ini
-                        tidak dapat dibatalkan dan data akan dihapus permanen
-                        dari sistem.
+                        Anda akan menghapus <strong>"{item.title}"</strong>.
+                        Tindakan ini tidak dapat dibatalkan dan data akan
+                        dihapus permanen dari sistem.
                     </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter className="flex-col gap-3">
                     <AlertDialogCancel
                         onClick={modal.closeModal}
-                        className="bg-muted hover:bg-muted/80 text-foreground h-10 w-full rounded-lg px-4 transition-colors"
+                        className="h-10 w-full rounded-lg bg-muted px-4 text-foreground transition-colors hover:bg-muted/80"
                     >
                         Batal
                     </AlertDialogCancel>

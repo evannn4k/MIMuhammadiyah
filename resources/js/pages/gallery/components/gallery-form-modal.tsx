@@ -50,14 +50,20 @@ interface GalleryFormModalProps {
     modal: useModalType;
 }
 
-export default function GalleryFormModal({
-    modal,
-}: GalleryFormModalProps) {
+export default function GalleryFormModal({ modal }: GalleryFormModalProps) {
     const { isOpen, closeModal } = modal;
     const isEdit = isOpen('edit');
     const data = (modal.data ?? null) as GalleryItem | null;
 
-    const { data: form, setData, post, put, processing, errors, reset } = useForm({
+    const {
+        data: form,
+        setData,
+        post,
+        put,
+        processing,
+        errors,
+        reset,
+    } = useForm({
         title: data?.title ?? '',
         category: data?.category ?? '',
         format: data?.format ?? '',
@@ -173,7 +179,9 @@ export default function GalleryFormModal({
             <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
                 <DialogHeader>
                     <DialogTitle>
-                        {isEdit ? 'Edit Lampiran Foto' : 'Tambah Lampiran Foto Baru'}
+                        {isEdit
+                            ? 'Edit Lampiran Foto'
+                            : 'Tambah Lampiran Foto Baru'}
                     </DialogTitle>
                     <DialogDescription>
                         {isEdit
@@ -188,7 +196,9 @@ export default function GalleryFormModal({
                                 key={field.name}
                                 {...field}
                                 value={form[field.name as keyof typeof form]}
-                                onChange={(val) => setData(field.name as any, val)}
+                                onChange={(val) =>
+                                    setData(field.name as any, val)
+                                }
                                 onCheckedChange={(checked) =>
                                     setData(field.name as any, checked)
                                 }

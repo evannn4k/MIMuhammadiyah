@@ -32,3 +32,9 @@ export interface UserSummary {
     inactive: number;
     admin: number;
 }
+
+export interface UserProfile {
+    id: number;
+    name: string;
+    position?: string;
+}

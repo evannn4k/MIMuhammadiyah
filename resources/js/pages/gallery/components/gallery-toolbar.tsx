@@ -63,9 +63,9 @@ export default function GalleryToolbar({
         (query.status && query.status !== 'all');
 
     return (
-        <Card className="bg-card space-y-4 rounded-xl p-4 bg-muted/50">
+        <Card className="space-y-4 rounded-xl bg-card bg-muted/50 p-4">
             {/* Search and primary filter row */}
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+            <div className="grid grid-cols-1 items-center gap-3 md:grid-cols-12">
                 <div className="md:col-span-4">
                     <InputGroup className="max-w-xs">
                         <InputGroupAddon align="inline-start">
@@ -87,8 +87,13 @@ export default function GalleryToolbar({
                             <InputGroupAddon align="inline-end">
                                 <button
                                     type="button"
-                                    className="text-muted-foreground hover:text-foreground transition-colors"
-                                    onClick={() => updateQuery({ search: undefined, page: 1 })}
+                                    className="text-muted-foreground transition-colors hover:text-foreground"
+                                    onClick={() =>
+                                        updateQuery({
+                                            search: undefined,
+                                            page: 1,
+                                        })
+                                    }
                                 >
                                     <X className="size-4" />
                                 </button>
@@ -106,7 +111,10 @@ export default function GalleryToolbar({
                             })
                         }
                     >
-                        <SelectTrigger id="filter-category" className="h-10 w-full">
+                        <SelectTrigger
+                            id="filter-category"
+                            className="h-10 w-full"
+                        >
                             <SelectValue placeholder="Semua Kategori" />
                         </SelectTrigger>
                         <SelectContent>
@@ -128,7 +136,10 @@ export default function GalleryToolbar({
                             })
                         }
                     >
-                        <SelectTrigger id="filter-format" className="h-10 w-full">
+                        <SelectTrigger
+                            id="filter-format"
+                            className="h-10 w-full"
+                        >
                             <SelectValue placeholder="Semua Format" />
                         </SelectTrigger>
                         <SelectContent>
@@ -150,7 +161,10 @@ export default function GalleryToolbar({
                             })
                         }
                     >
-                        <SelectTrigger id="filter-period" className="h-10 w-full">
+                        <SelectTrigger
+                            id="filter-period"
+                            className="h-10 w-full"
+                        >
                             <SelectValue placeholder="Semua Periode" />
                         </SelectTrigger>
                         <SelectContent>
@@ -172,7 +186,10 @@ export default function GalleryToolbar({
                             })
                         }
                     >
-                        <SelectTrigger id="filter-status" className="h-10 w-full">
+                        <SelectTrigger
+                            id="filter-status"
+                            className="h-10 w-full"
+                        >
                             <SelectValue placeholder="Semua Status" />
                         </SelectTrigger>
                         <SelectContent>
@@ -189,38 +206,66 @@ export default function GalleryToolbar({
             {/* Status filter pills */}
             <div className="flex items-center justify-between pt-2">
                 <div className="flex items-center gap-2 overflow-x-auto py-1">
-                    <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider mr-1 hidden sm:inline">
+                    <span className="mr-1 hidden text-xs font-medium tracking-wider text-muted-foreground uppercase sm:inline">
                         Berkas:
                     </span>
                     <Button
-                        variant={!query.status || query.status === 'all' ? 'default' : 'outline'}
+                        variant={
+                            !query.status || query.status === 'all'
+                                ? 'default'
+                                : 'outline'
+                        }
                         size="sm"
-                        className="rounded-full px-3 py-1 h-8 whitespace-nowrap"
-                        onClick={() => updateQuery({ status: undefined, page: 1 })}
+                        className="h-8 rounded-full px-3 py-1 whitespace-nowrap"
+                        onClick={() =>
+                            updateQuery({ status: undefined, page: 1 })
+                        }
                     >
                         Semua ({query.meta?.total ?? 1280})
                     </Button>
                     <Button
-                        variant={query.status === 'Tampil Publik' ? 'default' : 'outline'}
+                        variant={
+                            query.status === 'Tampil Publik'
+                                ? 'default'
+                                : 'outline'
+                        }
                         size="sm"
-                        className="rounded-full px-3 py-1 h-8 whitespace-nowrap"
-                        onClick={() => updateQuery({ status: 'Tampil Publik', page: 1 })}
+                        className="h-8 rounded-full px-3 py-1 whitespace-nowrap"
+                        onClick={() =>
+                            updateQuery({ status: 'Tampil Publik', page: 1 })
+                        }
                     >
-                        Tampil Publik ({query.data?.filter((d: any) => d.is_published).length ?? 1150})
+                        Tampil Publik (
+                        {query.data?.filter((d: any) => d.is_published)
+                            .length ?? 1150}
+                        )
                     </Button>
                     <Button
-                        variant={query.status === 'Draft Lampiran' ? 'default' : 'outline'}
+                        variant={
+                            query.status === 'Draft Lampiran'
+                                ? 'default'
+                                : 'outline'
+                        }
                         size="sm"
-                        className="rounded-full px-3 py-1 h-8 whitespace-nowrap"
-                        onClick={() => updateQuery({ status: 'Draft Lampiran', page: 1 })}
+                        className="h-8 rounded-full px-3 py-1 whitespace-nowrap"
+                        onClick={() =>
+                            updateQuery({ status: 'Draft Lampiran', page: 1 })
+                        }
                     >
-                        Draft ({query.data?.filter((d: any) => !d.is_published).length ?? 86})
+                        Draft (
+                        {query.data?.filter((d: any) => !d.is_published)
+                            .length ?? 86}
+                        )
                     </Button>
                     <Button
-                        variant={query.status === 'Terarsip' ? 'default' : 'outline'}
+                        variant={
+                            query.status === 'Terarsip' ? 'default' : 'outline'
+                        }
                         size="sm"
-                        className="rounded-full px-3 py-1 h-8 whitespace-nowrap"
-                        onClick={() => updateQuery({ status: 'Terarsip', page: 1 })}
+                        className="h-8 rounded-full px-3 py-1 whitespace-nowrap"
+                        onClick={() =>
+                            updateQuery({ status: 'Terarsip', page: 1 })
+                        }
                     >
                         Arsip (44)
                     </Button>

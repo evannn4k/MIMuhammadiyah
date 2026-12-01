@@ -36,14 +36,23 @@ export default function RoleFormModal({ modal }: RoleFormModalProps) {
     const isEdit = isOpen('edit');
     const data = (modal.data ?? null) as Role | null;
 
-    const { data: form, setData, post, put, processing, errors, reset } = useForm({
+    const {
+        data: form,
+        setData,
+        post,
+        put,
+        processing,
+        errors,
+        reset,
+    } = useForm({
         name: data?.name ?? '',
         description: data?.description ?? '',
     });
 
     const submit = (e: React.FormEvent) => {
         e.preventDefault();
-        const actionUrl = isEdit && data ? `/dashboard/role/${data.id}` : '/dashboard/role';
+        const actionUrl =
+            isEdit && data ? `/dashboard/role/${data.id}` : '/dashboard/role';
 
         if (isEdit) {
             put(actionUrl, {
@@ -87,7 +96,9 @@ export default function RoleFormModal({ modal }: RoleFormModalProps) {
                                 key={field.name}
                                 {...field}
                                 value={form[field.name as keyof typeof form]}
-                                onChange={(val) => setData(field.name as any, val)}
+                                onChange={(val) =>
+                                    setData(field.name as any, val)
+                                }
                                 error={(errors as any)[field.name]}
                             />
                         ))}

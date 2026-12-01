@@ -1,18 +1,18 @@
-"use client";
+'use client';
 
-import { Head } from "@inertiajs/react";
-import { useForm } from "@inertiajs/react";
-import { Button } from "@/components/ui/button";
-import { dashboard } from "@/routes";
-import dashboardRoutes from "@/routes/dashboard";
-import { SchoolProfileMainForm } from "./components/section-card";
-import SchoolProfileSidebar from "./components/sidebar";
-import type { SchoolProfile, SocialMedia } from "@/types/school-profile";
-import { Building2, Edit } from "lucide-react";
-import { Spinner } from "@/components/ui/spinner";
-import { useEffect, useState } from "react";
-import { update } from "@/routes/dashboard/school-profile";
-import { router } from "@inertiajs/react";
+import { Head } from '@inertiajs/react';
+import { useForm } from '@inertiajs/react';
+import { Button } from '@/components/ui/button';
+import { dashboard } from '@/routes';
+import dashboardRoutes from '@/routes/dashboard';
+import { SchoolProfileMainForm } from './components/section-card';
+import SchoolProfileSidebar from './components/sidebar';
+import type { SchoolProfile, SocialMedia } from '@/types/school-profile';
+import { Building2, Edit } from 'lucide-react';
+import { Spinner } from '@/components/ui/spinner';
+import { useEffect, useState } from 'react';
+import { update } from '@/routes/dashboard/school-profile';
+import { router } from '@inertiajs/react';
 
 interface SchoolProfilePageProps {
     data: SchoolProfile;
@@ -24,10 +24,10 @@ export default function SchoolProfilePage({ data }: SchoolProfilePageProps) {
     );
 
     const initialSocialMedia = {
-        facebook: data.social_links.facebook ?? "",
-        instagram: data.social_links.instagram ?? "",
-        youtube: data.social_links.youtube ?? "",
-        tiktok: data.social_links.tiktok ?? "",
+        facebook: data.social_links.facebook ?? '',
+        instagram: data.social_links.instagram ?? '',
+        youtube: data.social_links.youtube ?? '',
+        tiktok: data.social_links.tiktok ?? '',
     };
 
     const [socialMedia, setSocialMedia] =
@@ -82,7 +82,7 @@ export default function SchoolProfilePage({ data }: SchoolProfilePageProps) {
         setData(name, file);
 
         setPreviewImage((prev) => ({
-            ...(prev || {}),
+            ...prev,
             [name]: URL.createObjectURL(file),
         }));
     };
@@ -127,8 +127,8 @@ export default function SchoolProfilePage({ data }: SchoolProfilePageProps) {
                                         <Edit className="size-4" />
                                     )}
                                     {processing
-                                        ? "Menyimpan..."
-                                        : "Simpan Perubahan"}
+                                        ? 'Menyimpan...'
+                                        : 'Simpan Perubahan'}
                                 </Button>
                             </div>
                         </div>
@@ -169,11 +169,11 @@ export default function SchoolProfilePage({ data }: SchoolProfilePageProps) {
 SchoolProfilePage.layout = {
     breadcrumbs: [
         {
-            title: "Dashboard",
+            title: 'Dashboard',
             href: dashboard(),
         },
         {
-            title: "Profil Sekolah",
+            title: 'Profil Sekolah',
             href: dashboardRoutes.schoolProfile.index(),
         },
     ],

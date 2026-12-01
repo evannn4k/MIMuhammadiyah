@@ -1,7 +1,7 @@
-import { Trophy, Users, Globe, TrendingUp, Award } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import type { AchievementSummary } from "@/types/achievement";
+import { Trophy, Users, Globe, TrendingUp, Award } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import type { AchievementSummary } from '@/types/achievement';
 
 interface AchievementCardSummaryProps {
     summary: AchievementSummary;
@@ -14,7 +14,7 @@ export default function AchievementCardSummary({
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {/* KPI 1: Total Prestasi Terdata */}
             <Card className="bg-muted/50">
-                <CardContent className="flex flex-col justify-between h-full">
+                <CardContent className="flex h-full flex-col justify-between">
                     <div className="flex items-center justify-between">
                         <span className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
                             Total Prestasi Terdata
@@ -42,7 +42,7 @@ export default function AchievementCardSummary({
 
             {/* KPI 2: Nasional & Internasional */}
             <Card className="bg-muted/50">
-                <CardContent className="flex flex-col justify-between h-full">
+                <CardContent className="flex h-full flex-col justify-between">
                     <div className="flex items-center justify-between">
                         <span className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
                             Nasional & Internasional
@@ -53,7 +53,7 @@ export default function AchievementCardSummary({
                     </div>
                     <div className="mt-4">
                         <div className="text-4xl leading-none font-bold text-foreground">
-                            {summary.national_international}{" "}
+                            {summary.national_international}{' '}
                             <span className="text-lg font-normal text-muted-foreground">
                                 Gelar
                             </span>
@@ -73,8 +73,8 @@ export default function AchievementCardSummary({
 
             {/* KPI 3: Distribusi Penerima */}
             <Card className="bg-muted/50">
-                <CardContent className="flex flex-col justify-between h-full">
-                    {" "}
+                <CardContent className="flex h-full flex-col justify-between">
+                    {' '}
                     <div className="flex items-center justify-between">
                         <span className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
                             Distribusi Penerima
@@ -132,8 +132,8 @@ export default function AchievementCardSummary({
 
             {/* KPI 4: Publikasi Portal Web */}
             <Card className="bg-muted/50">
-                <CardContent className="flex flex-col justify-between h-full">
-                    {" "}
+                <CardContent className="flex h-full flex-col justify-between">
+                    {' '}
                     <div className="flex items-center justify-between">
                         <span className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
                             Publikasi Portal Web

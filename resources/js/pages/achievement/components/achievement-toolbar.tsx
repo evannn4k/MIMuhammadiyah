@@ -75,7 +75,7 @@ export default function AchievementToolbar({
         (query.is_published && query.is_published !== 'all');
 
     return (
-        <Card className="bg-muted/50 space-y-4 rounded-xl p-4">
+        <Card className="space-y-4 rounded-xl bg-muted/50 p-4">
             {/* Search and primary filter row */}
             <div className="flex flex-col items-stretch justify-between gap-3 lg:flex-row lg:items-center">
                 {/* Search bar */}
@@ -100,8 +100,13 @@ export default function AchievementToolbar({
                             <InputGroupAddon align="inline-end">
                                 <button
                                     type="button"
-                                    className="text-muted-foreground hover:text-foreground transition-colors"
-                                    onClick={() => updateQuery({ search: undefined, page: 1 })}
+                                    className="text-muted-foreground transition-colors hover:text-foreground"
+                                    onClick={() =>
+                                        updateQuery({
+                                            search: undefined,
+                                            page: 1,
+                                        })
+                                    }
                                 >
                                     <X className="size-4" />
                                 </button>

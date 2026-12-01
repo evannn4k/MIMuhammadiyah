@@ -43,8 +43,6 @@ class SchoolProfileSeeder extends Seeder
                 'phone' => '(024) 6920000',
                 'whatsapp' => '6281234567890',
                 'email' => 'info@sekolah.sch.id',
-                'latitude' => -7.1398,
-                'longitude' => 110.4051,
                 'maps_embed_url' => 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1000!2d110.4051!3d-7.1398',
                 'social_links' => json_encode([
                     'instagram' => 'https://instagram.com/sekolah_official',

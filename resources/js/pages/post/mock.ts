@@ -16,7 +16,8 @@ export const mockPosts: Post[] = [
         author_id: 1,
         author_name: 'Drs. H. Mulyadi, M.Pd.',
         author_position: 'Kepala Sekolah',
-        media_url: 'https://lh3.googleusercontent.com/aida-public/AB6AXuA0OuW6jcoh3pq-1_zORVcjZWku-asrgkk576UW7QkY9hTU-eFuq1qWfbCt6FPpFSPUI2A_Al1X1KKZeJNTPdHV8ZeI0ccvGL_7oPfM2UxvfrN_R8ke06o-o5xwKH7XoJDus8lOvW0ooGmWN0-Ip-vCPRqfTf_t7F9iZ_D1h46vzp1cwper82xYlAglEwZ2X-q_7nWAXJQ3Z1_jydtEP3EI0KN9jT7pmpageHLjgWLp',
+        media_url:
+            'https://lh3.googleusercontent.com/aida-public/AB6AXuA0OuW6jcoh3pq-1_zORVcjZWku-asrgkk576UW7QkY9hTU-eFuq1qWfbCt6FPpFSPUI2A_Al1X1KKZeJNTPdHV8ZeI0ccvGL_7oPfM2UxvfrN_R8ke06o-o5xwKH7XoJDus8lOvW0ooGmWN0-Ip-vCPRqfTf_t7F9iZ_D1h46vzp1cwper82xYlAglEwZ2X-q_7nWAXJQ3Z1_jydtEP3EI0KN9jT7pmpageHLjgWLp',
         published_at: '2026-11-14T08:00:00Z',
         view_count: 12543,
         comment_count: 28,
@@ -37,7 +38,8 @@ export const mockPosts: Post[] = [
         author_id: 1,
         author_name: 'Drs. H. Mulyadi, M.Pd.',
         author_position: 'Kepala Sekolah',
-        media_url: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBfcx1gmS7Kz4kWV0zHhtXPCu6rkmMb5JBO4_5ef_BESJMur4kHBo0Wx2aGv9dC3w2eYluY-mi1nCKo4GTPVgZa3q6ar2m0feMYa4eP0-McRFwDVuovaX4-TaLPRd5HBEotqiQV5s4haXc-QyslH_HRIcMkndx6YfnYgpth6cltGWkZRmnwgXxhqn98pzdfLDkYLLXbdqHhGXgRYjaCXeBWgXcfXwifOf29IyXvMScl',
+        media_url:
+            'https://lh3.googleusercontent.com/aida-public/AB6AXuBfcx1gmS7Kz4kWV0zHhtXPCu6rkmMb5JBO4_5ef_BESJMur4kHBo0Wx2aGv9dC3w2eYluY-mi1nCKo4GTPVgZa3q6ar2m0feMYa4eP0-McRFwDVuovaX4-TaLPRd5HBEotqiQV5s4haXc-QyslH_HRIcMkndx6YfnYgpth6cltGWkZRmnwgXxhqn98pzdfLDkYLLXbdqHhGXgRYjaCXeBWgXcfXwifOf29IyXvMScl',
         published_at: '2026-11-10T14:00:00Z',
         view_count: 8420,
         comment_count: 45,
@@ -58,7 +60,8 @@ export const mockPosts: Post[] = [
         author_id: 2,
         author_name: 'Budi Santoso, S.Pd.',
         author_position: 'Wakil Kepala Kurikulum',
-        media_url: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCL4iEJ1WlUJE7Fg69WoUfqMAJkr2C4c67QLN68Gh0rvgJxts92fLSq9FljrwGqVh4gRN1ZZA55fkSL_Jx6UCDKirom1c69_2ZbaSTfK5aCncU7OiF1U_EDan2mHZmF-Z90lwtOoF54NeaZQV-BmdeeQIakAFdYeNhWnFXOUlz0zRG9BBg7pcPvmwpnYdpns10YSaXBi_EAUmwoGN3aOMGFv5AslSofwfUgrZHQ2YUH',
+        media_url:
+            'https://lh3.googleusercontent.com/aida-public/AB6AXuCL4iEJ1WlUJE7Fg69WoUfqMAJkr2C4c67QLN68Gh0rvgJxts92fLSq9FljrwGqVh4gRN1ZZA55fkSL_Jx6UCDKirom1c69_2ZbaSTfK5aCncU7OiF1U_EDan2mHZmF-Z90lwtOoF54NeaZQV-BmdeeQIakAFdYeNhWnFXOUlz0zRG9BBg7pcPvmwpnYdpns10YSaXBi_EAUmwoGN3aOMGFv5AslSofwfUgrZHQ2YUH',
         scheduled_at: '2026-11-15T12:00:00Z',
         view_count: 0,
         comment_count: 0,
@@ -79,7 +82,8 @@ export const mockPosts: Post[] = [
         author_id: 3,
         author_name: 'Dewi Lestari, S.Pd.',
         author_position: 'Pembina OSIS & Ekskul',
-        media_url: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAc52SKQ38776hOJQ2ZeywmbQjQdU4xmZUG32KVFr3SzV5L70HwQ-blWVzlGKDL3vehJhtyGgadW5rqdvAxQ6RHiZ4gjNSMY-Is5soyhr2lEjj_UzZvtazvE0LeTuP1afcIeJ8rr2T-5vHPiyjQLv-kAKXEy9ihjmUb0YqZ9qa7ieMXHI5bhBogmjHM2a-zByQ15-9HePhLPibqcN0kZzf-brzGlmmSjwmylFp7r4eL',
+        media_url:
+            'https://lh3.googleusercontent.com/aida-public/AB6AXuAc52SKQ38776hOJQ2ZeywmbQjQdU4xmZUG32KVFr3SzV5L70HwQ-blWVzlGKDL3vehJhtyGgadW5rqdvAxQ6RHiZ4gjNSMY-Is5soyhr2lEjj_UzZvtazvE0LeTuP1afcIeJ8rr2T-5vHPiyjQLv-kAKXEy9ihjmUb0YqZ9qa7ieMXHI5bhBogmjHM2a-zByQ15-9HePhLPibqcN0kZzf-brzGlmmSjwmylFp7r4eL',
         published_at: '2026-11-06T09:15:00Z',
         view_count: 5620,
         comment_count: 32,
@@ -99,7 +103,8 @@ export const mockPosts: Post[] = [
         author_id: 4,
         author_name: 'Ahmad Fauzi, ST.',
         author_position: 'Kaprodi Teknik',
-        media_url: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBIbadusXA5bCzNpjo9lsML3hMTr_lhZ_suGKWmqwIEZqXvPvY7LNs6IOHvUzUcvo1vneMWaSUX6Ci67rtBhUgCs5rDZkQFz4yewh0UIvX4mbMsJK2QbWZrURKR6tLr76Hg93oLpwdCQXz_jI18kQLXud7wYHJQzW3bnovuQsbvn3XljlKC1bfMTl7rcrLjTYlBi6XMCxHnzsIP2SHF_YTRthmm6rYg-Awfmx2niJhg',
+        media_url:
+            'https://lh3.googleusercontent.com/aida-public/AB6AXuBIbadusXA5bCzNpjo9lsML3hMTr_lhZ_suGKWmqwIEZqXvPvY7LNs6IOHvUzUcvo1vneMWaSUX6Ci67rtBhUgCs5rDZkQFz4yewh0UIvX4mbMsJK2QbWZrURKR6tLr76Hg93oLpwdCQXz_jI18kQLXud7wYHJQzW3bnovuQsbvn3XljlKC1bfMTl7rcrLjTYlBi6XMCxHnzsIP2SHF_YTRthmm6rYg-Awfmx2niJhg',
         published_at: '2026-09-15T10:00:00Z',
         view_count: 3240,
         comment_count: 12,
@@ -121,7 +126,8 @@ export const mockPosts: Post[] = [
         author_id: 5,
         author_name: 'Rahma Amin, S.Kom.',
         author_position: 'Guru IT & AI',
-        media_url: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCTxuuCzqHfSJlwZQnr13Lh_aauZ5iZSILLunCC_NeEch8df3QUwswteg-dfBR_hizxxhT6I6Bb9EQhXa98EUPw0O5-osqHOpbVPfs_UxQfJ9c2cXGJojTbNu6k22ZPqK5fR5QTn8JkkU-uv54vfxq9d-tEeKfA5dSPXKe4-kATEFsT2N4r7bdzNZF2HM7eOni6CbWJKyIRrYTsq8MLzCwas6iVmBk2UuLoRsr1dRXY',
+        media_url:
+            'https://lh3.googleusercontent.com/aida-public/AB6AXuCTxuuCzqHfSJlwZQnr13Lh_aauZ5iZSILLunCC_NeEch8df3QUwswteg-dfBR_hizxxhT6I6Bb9EQhXa98EUPw0O5-osqHOpbVPfs_UxQfJ9c2cXGJojTbNu6k22ZPqK5fR5QTn8JkkU-uv54vfxq9d-tEeKfA5dSPXKe4-kATEFsT2N4r7bdzNZF2HM7eOni6CbWJKyIRrYTsq8MLzCwas6iVmBk2UuLoRsr1dRXY',
         scheduled_at: '2026-11-16T11:00:00Z',
         view_count: 0,
         comment_count: 0,

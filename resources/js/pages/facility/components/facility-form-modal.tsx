@@ -27,7 +27,15 @@ export default function FacilityFormModal({ modal }: FacilityFormModalProps) {
     const data = (modal.data ?? null) as Facility | null;
     const isEdit = isOpen('edit');
 
-    const { data: form, setData, post, put, processing, errors, reset } = useForm({
+    const {
+        data: form,
+        setData,
+        post,
+        put,
+        processing,
+        errors,
+        reset,
+    } = useForm({
         name: data?.name ?? '',
         slug: data?.slug ?? '',
         description: data?.description ?? '',
@@ -102,7 +110,8 @@ export default function FacilityFormModal({ modal }: FacilityFormModalProps) {
     ];
 
     const createAction = '/dashboard/profil-sekolah/fasilitas';
-    const updateAction = (id: number) => `/dashboard/profil-sekolah/fasilitas/${id}`;
+    const updateAction = (id: number) =>
+        `/dashboard/profil-sekolah/fasilitas/${id}`;
 
     const submit = (e: React.FormEvent) => {
         e.preventDefault();
@@ -135,7 +144,9 @@ export default function FacilityFormModal({ modal }: FacilityFormModalProps) {
             <DialogContent className="sm:max-w-2xl">
                 <DialogHeader>
                     <DialogTitle>
-                        {isEdit ? 'Edit Data Fasilitas' : 'Tambah Fasilitas Baru'}
+                        {isEdit
+                            ? 'Edit Data Fasilitas'
+                            : 'Tambah Fasilitas Baru'}
                     </DialogTitle>
                     <DialogDescription>
                         {isEdit
@@ -150,7 +161,9 @@ export default function FacilityFormModal({ modal }: FacilityFormModalProps) {
                                 key={field.name}
                                 {...field}
                                 value={form[field.name as keyof typeof form]}
-                                onChange={(val) => setData(field.name as any, val)}
+                                onChange={(val) =>
+                                    setData(field.name as any, val)
+                                }
                                 onCheckedChange={(checked) =>
                                     setData(field.name as any, checked)
                                 }

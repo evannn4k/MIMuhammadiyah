@@ -11,9 +11,9 @@ import {
     List,
     ListOrdered,
     Strikethrough,
-} from "lucide-react";
-import { Toggle } from "./ui/toggle";
-import { Editor, useEditorState } from "@tiptap/react";
+} from 'lucide-react';
+import { Toggle } from './ui/toggle';
+import { Editor, useEditorState } from '@tiptap/react';
 
 export function MenuBar({ editor }: { editor: Editor }) {
     const editorState = useEditorState({
@@ -38,18 +38,18 @@ export function MenuBar({ editor }: { editor: Editor }) {
             }
 
             return {
-                isBold: current.isActive("bold"),
-                isItalic: current.isActive("italic"),
-                isStrike: current.isActive("strike"),
-                isHighlight: current.isActive("highlight"),
-                isAlignLeft: current.isActive({ textAlign: "left" }),
-                isAlignCenter: current.isActive({ textAlign: "center" }),
-                isAlignRight: current.isActive({ textAlign: "right" }),
-                isBulletList: current.isActive("bulletList"),
-                isOrderedList: current.isActive("orderedList"),
-                isHeading1: current.isActive("heading", { level: 1 }),
-                isHeading2: current.isActive("heading", { level: 2 }),
-                isHeading3: current.isActive("heading", { level: 3 }),
+                isBold: current.isActive('bold'),
+                isItalic: current.isActive('italic'),
+                isStrike: current.isActive('strike'),
+                isHighlight: current.isActive('highlight'),
+                isAlignLeft: current.isActive({ textAlign: 'left' }),
+                isAlignCenter: current.isActive({ textAlign: 'center' }),
+                isAlignRight: current.isActive({ textAlign: 'right' }),
+                isBulletList: current.isActive('bulletList'),
+                isOrderedList: current.isActive('orderedList'),
+                isHeading1: current.isActive('heading', { level: 1 }),
+                isHeading2: current.isActive('heading', { level: 2 }),
+                isHeading3: current.isActive('heading', { level: 3 }),
             };
         },
     });
@@ -94,17 +94,17 @@ export function MenuBar({ editor }: { editor: Editor }) {
         },
         {
             icon: <AlignLeft className="size-4" />,
-            onClick: () => editor.chain().focus().setTextAlign("left").run(),
+            onClick: () => editor.chain().focus().setTextAlign('left').run(),
             pressed: editorState.isAlignLeft,
         },
         {
             icon: <AlignCenter className="size-4" />,
-            onClick: () => editor.chain().focus().setTextAlign("center").run(),
+            onClick: () => editor.chain().focus().setTextAlign('center').run(),
             pressed: editorState.isAlignCenter,
         },
         {
             icon: <AlignRight className="size-4" />,
-            onClick: () => editor.chain().focus().setTextAlign("right").run(),
+            onClick: () => editor.chain().focus().setTextAlign('right').run(),
             pressed: editorState.isAlignRight,
         },
         {
@@ -125,7 +125,7 @@ export function MenuBar({ editor }: { editor: Editor }) {
     ];
 
     return (
-        <div className="flex gap-2 flex-wrap">
+        <div className="flex flex-wrap gap-2">
             {Options.map((option, i) => (
                 <Toggle
                     key={i}

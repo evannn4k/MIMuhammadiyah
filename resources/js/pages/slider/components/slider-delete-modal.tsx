@@ -31,7 +31,7 @@ export default function SliderDeleteModal({ modal }: SliderDeleteModalProps) {
         <AlertDialog open={isOpen} onOpenChange={modal.closeModal}>
             <AlertDialogContent className="max-w-md">
                 <AlertDialogHeader>
-                    <AlertTriangle className="text-destructive mx-auto mb-4 h-12 w-12" />
+                    <AlertTriangle className="mx-auto mb-4 h-12 w-12 text-destructive" />
                     <AlertDialogTitle className="text-center">
                         Hapus Banner Slider?
                     </AlertDialogTitle>
@@ -44,13 +44,13 @@ export default function SliderDeleteModal({ modal }: SliderDeleteModalProps) {
                 <AlertDialogFooter className="flex-col gap-3">
                     <AlertDialogCancel
                         onClick={modal.closeModal}
-                        className="bg-muted hover:bg-muted/80 text-foreground h-10 w-full rounded-lg px-4 transition-colors"
+                        className="h-10 w-full rounded-lg bg-muted px-4 text-foreground transition-colors hover:bg-muted/80"
                     >
                         Batal
                     </AlertDialogCancel>
                     <AlertDialogAction
                         onClick={handleConfirm}
-                        className="bg-destructive hover:bg-destructive/90 text-destructive-foreground flex h-10 w-full items-center justify-center gap-2 rounded-lg px-4 font-semibold transition-colors"
+                        className="flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-destructive px-4 font-semibold text-destructive-foreground transition-colors hover:bg-destructive/90"
                     >
                         <Trash2 className="h-4 w-4" />
                         Hapus Permanen

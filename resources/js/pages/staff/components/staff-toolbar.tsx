@@ -66,12 +66,20 @@ export default function StaffToolbar({
     };
 
     const handleFilterChange = (key: string, value: string) => {
-        const params = { ...query, [key]: value === 'all' ? undefined : value, page: 1 };
+        const params = {
+            ...query,
+            [key]: value === 'all' ? undefined : value,
+            page: 1,
+        };
         updateQuery(params);
     };
 
     const handlePerPageChange = (value: string) => {
-        const params = { ...query, per_page: value === '10' ? undefined : value, page: 1 };
+        const params = {
+            ...query,
+            per_page: value === '10' ? undefined : value,
+            page: 1,
+        };
         updateQuery(params);
     };
 
@@ -89,24 +97,31 @@ export default function StaffToolbar({
     };
 
     return (
-        <div className="bg-card p-4 rounded-xl shadow-sm border space-y-4">
-            <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
-                <div className="relative flex-1 min-w-[280px]">
-                    <Search className="absolute left-3 top-2.5 size-5 text-muted-foreground" />
+        <div className="space-y-4 rounded-xl border bg-card p-4 shadow-sm">
+            <div className="flex flex-col items-stretch justify-between gap-3 lg:flex-row lg:items-center">
+                <div className="relative min-w-[280px] flex-1">
+                    <Search className="absolute top-2.5 left-3 size-5 text-muted-foreground" />
                     <Input
                         placeholder="Cari nama lengkap, gelar, NIP, atau mata pelajaran..."
                         value={searchValue}
                         onChange={(e) => handleSearchChange(e.target.value)}
-                        className="h-10 pl-10 pr-10 bg-muted"
+                        className="h-10 bg-muted pr-10 pl-10"
                     />
-                    <Button variant="ghost" size="icon" className="absolute right-2.5 top-1.5">
+                    <Button
+                        variant="ghost"
+                        size="icon"
+                        className="absolute top-1.5 right-2.5"
+                    >
                         <Filter className="size-4 text-muted-foreground" />
                     </Button>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
-                    <Select value={query.group ?? 'all'} onValueChange={(v) => handleFilterChange('group', v)}>
-                        <SelectTrigger className="w-[180px] h-10 bg-muted">
+                    <Select
+                        value={query.group ?? 'all'}
+                        onValueChange={(v) => handleFilterChange('group', v)}
+                    >
+                        <SelectTrigger className="h-10 w-[180px] bg-muted">
                             <SelectValue placeholder="Semua Kelompok" />
                         </SelectTrigger>
                         <SelectContent>
@@ -118,8 +133,11 @@ export default function StaffToolbar({
                         </SelectContent>
                     </Select>
 
-                    <Select value={query.subject ?? 'all'} onValueChange={(v) => handleFilterChange('subject', v)}>
-                        <SelectTrigger className="w-[200px] h-10 bg-muted">
+                    <Select
+                        value={query.subject ?? 'all'}
+                        onValueChange={(v) => handleFilterChange('subject', v)}
+                    >
+                        <SelectTrigger className="h-10 w-[200px] bg-muted">
                             <SelectValue placeholder="Bidang Studi / Mapel" />
                         </SelectTrigger>
                         <SelectContent>
@@ -131,8 +149,11 @@ export default function StaffToolbar({
                         </SelectContent>
                     </Select>
 
-                    <Select value={query.status ?? 'all'} onValueChange={(v) => handleFilterChange('status', v)}>
-                        <SelectTrigger className="w-[160px] h-10 bg-muted">
+                    <Select
+                        value={query.status ?? 'all'}
+                        onValueChange={(v) => handleFilterChange('status', v)}
+                    >
+                        <SelectTrigger className="h-10 w-[160px] bg-muted">
                             <SelectValue placeholder="Semua Status" />
                         </SelectTrigger>
                         <SelectContent>
@@ -144,9 +165,11 @@ export default function StaffToolbar({
                         </SelectContent>
                     </Select>
 
-                    <div className="flex items-center p-1 bg-muted rounded-lg">
+                    <div className="flex items-center rounded-lg bg-muted p-1">
                         <Button
-                            variant={query.view === 'grid' ? 'ghost' : 'default'}
+                            variant={
+                                query.view === 'grid' ? 'ghost' : 'default'
+                            }
                             size="sm"
                             className="gap-1.5"
                             onClick={() => handleSortChange('view_table')}
@@ -155,7 +178,9 @@ export default function StaffToolbar({
                             <span className="hidden md:inline">Tabel</span>
                         </Button>
                         <Button
-                            variant={query.view === 'grid' ? 'default' : 'ghost'}
+                            variant={
+                                query.view === 'grid' ? 'default' : 'ghost'
+                            }
                             size="sm"
                             className="gap-1.5"
                             onClick={() => handleSortChange('view_grid')}
@@ -168,21 +193,27 @@ export default function StaffToolbar({
             </div>
 
             <div className="flex flex-wrap items-center gap-2 pt-1">
-                <span className="text-xs text-muted-foreground uppercase tracking-wider">
+                <span className="text-xs tracking-wider text-muted-foreground uppercase">
                     Filter Cepat:
                 </span>
                 {quickFilters.map((filter) => (
                     <Button
                         key={filter.value}
-                        variant={query.quick_filter === filter.value ? 'default' : 'outline'}
+                        variant={
+                            query.quick_filter === filter.value
+                                ? 'default'
+                                : 'outline'
+                        }
                         size="sm"
                         className="rounded-full"
-                        onClick={() => handleFilterChange('quick_filter', filter.value)}
+                        onClick={() =>
+                            handleFilterChange('quick_filter', filter.value)
+                        }
                     >
                         {filter.label}
                     </Button>
                 ))}
-                <span className="text-muted-foreground text-xs mx-1">|</span>
+                <span className="mx-1 text-xs text-muted-foreground">|</span>
                 <Button
                     variant="ghost"
                     size="sm"
@@ -197,7 +228,7 @@ export default function StaffToolbar({
                         updateQuery(params);
                     }}
                 >
-                    <ChevronDown className="size-3 mr-1" />
+                    <ChevronDown className="mr-1 size-3" />
                     Reset Filter
                 </Button>
             </div>

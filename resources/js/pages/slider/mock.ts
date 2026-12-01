@@ -5,8 +5,10 @@ export const mockSliders: Slider[] = [
     {
         id: 1,
         title: 'Penerimaan Peserta Didik Baru (PPDB) TA 2025/2026 Gelombang I Telah Dibuka',
-        subtitle: 'Daftarkan putra-putri Anda dan raih beasiswa prestasi akademik & non-akademik di SMA 1 Prestasi unggulan.',
-        image_path: 'https://lh3.googleusercontent.com/aida-public/AB6AXuA0OuW6jcoh3pq-1_zORVcjZWku-asrgkk576UW7QkY9hTU-eFuq1qWfbCt6FPpFSPUI2A_Al1X1KKZeJNTPdHV8ZeI0ccvGL_7oPfM2UxvfrN_R8ke06o-o5xwKH7XoJDus8lOvW0ooGmWN0-Ip-vCPRqfTf_t7F9iZ_D1h46vzp1cwper82xYlAglEwZ2X-q_7nWAXJQ3Z1_jydtEP3EI0KN9jT7pmpageHLjgWLp',
+        subtitle:
+            'Daftarkan putra-putri Anda dan raih beasiswa prestasi akademik & non-akademik di SMA 1 Prestasi unggulan.',
+        image_path:
+            'https://lh3.googleusercontent.com/aida-public/AB6AXuA0OuW6jcoh3pq-1_zORVcjZWku-asrgkk576UW7QkY9hTU-eFuq1qWfbCt6FPpFSPUI2A_Al1X1KKZeJNTPdHV8ZeI0ccvGL_7oPfM2UxvfrN_R8ke06o-o5xwKH7XoJDus8lOvW0ooGmWN0-Ip-vCPRqfTf_t7F9iZ_D1h46vzp1cwper82xYlAglEwZ2X-q_7nWAXJQ3Z1_jydtEP3EI0KN9jT7pmpageHLjgWLp',
         cta_text: 'Daftar Sekarang',
         cta_url: '/ppdb-2025',
         sort_order: 1,
@@ -20,8 +22,10 @@ export const mockSliders: Slider[] = [
     {
         id: 2,
         title: 'Juara Umum Olimpiade Sains Nasional (OSN) 2024 Tingkat Nasional',
-        subtitle: 'Selamat kepada kontingen siswa SMA 1 Prestasi yang berhasil menyabet 3 Medali Emas dan 2 Perak.',
-        image_path: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBfcx1gmS7Kz4kWV0zHhtXPCu6rkmMb5JBO4_5ef_BESJMur4kHBo0Wx2aGv9dC3w2eYluY-mi1nCKo4GTPVgZa3q6ar2m0feMYa4eP0-McRFwDVuovaX4-TaLPRd5HBEotqiQV5s4haXc-QyslH_HRIcMkndx6YfnYgpth6cltGWkZRmnwgXxhqn98pzdfLDkYLLXbdqHhGXgRYjaCXeBWgXcfXwifOf29IyXvMScl',
+        subtitle:
+            'Selamat kepada kontingen siswa SMA 1 Prestasi yang berhasil menyabet 3 Medali Emas dan 2 Perak.',
+        image_path:
+            'https://lh3.googleusercontent.com/aida-public/AB6AXuBfcx1gmS7Kz4kWV0zHhtXPCu6rkmMb5JBO4_5ef_BESJMur4kHBo0Wx2aGv9dC3w2eYluY-mi1nCKo4GTPVgZa3q6ar2m0feMYa4eP0-McRFwDVuovaX4-TaLPRd5HBEotqiQV5s4haXc-QyslH_HRIcMkndx6YfnYgpth6cltGWkZRmnwgXxhqn98pzdfLDkYLLXbdqHhGXgRYjaCXeBWgXcfXwifOf29IyXvMScl',
         cta_text: 'Lihat Rekam Jejak',
         cta_url: '/prestasi/osn-2024',
         sort_order: 2,
@@ -34,8 +38,10 @@ export const mockSliders: Slider[] = [
     {
         id: 3,
         title: 'Transformasi Pembelajaran Berbasis AI & Laboratorium Digital Terpadu',
-        subtitle: 'Menyiapkan talenta masa depan yang adaptif teknologi, berkarakter luhur, dan berdaya saing global.',
-        image_path: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCL4iEJ1WlUJE7Fg69WoUfqMAJkr2C4c67QLN68Gh0rvgJxts92fLSq9FljrwGqVh4gRN1ZZA55fkSL_Jx6UCDKirom1c69_2ZbaSTfK5aCncU7OiF1U_EDan2mHZmF-Z90lwtOoF54NeaZQV-BmdeeQIakAFdYeNhWnFXOUlz0zRG9BBg7pcPvmwpnYdpns10YSaXBi_EAUmwoGN3aOMGFv5AslSofwfUgrZHQ2YUH',
+        subtitle:
+            'Menyiapkan talenta masa depan yang adaptif teknologi, berkarakter luhur, dan berdaya saing global.',
+        image_path:
+            'https://lh3.googleusercontent.com/aida-public/AB6AXuCL4iEJ1WlUJE7Fg69WoUfqMAJkr2C4c67QLN68Gh0rvgJxts92fLSq9FljrwGqVh4gRN1ZZA55fkSL_Jx6UCDKirom1c69_2ZbaSTfK5aCncU7OiF1U_EDan2mHZmF-Z90lwtOoF54NeaZQV-BmdeeQIakAFdYeNhWnFXOUlz0zRG9BBg7pcPvmwpnYdpns10YSaXBi_EAUmwoGN3aOMGFv5AslSofwfUgrZHQ2YUH',
         cta_text: 'Jelajahi Fasilitas',
         cta_url: '/profil/fasilitas',
         sort_order: 3,
@@ -48,8 +54,10 @@ export const mockSliders: Slider[] = [
     {
         id: 4,
         title: 'Malam Puncak Peringatan HUT SMA Negeri 1 Prestasi ke-42: Gelora Inovasi',
-        subtitle: 'Rangkaian perlombaan seni budaya, pameran karya ilmiah siswa, dan temu kangen alumni lintas angkatan.',
-        image_path: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAc52SKQ38776hOJQ2ZeywmbQjQdU4xmZUG32KVFr3SzV5L70HwQ-blWVzlGKDL3vehJhtyGgadW5rqdvAxQ6RHiZ4gjNSMY-Is5soyhr2lEjj_UzZvtazvE0LeTuP1afcIeJ8rr2T-5vHPiyjQLv-kAKXEy9ihjmUb0YqZ9qa7ieMXHI5bhBogmjHM2a-zByQ15-9HePhLPibqcN0kZzf-brzGlmmSjwmylFp7r4eL',
+        subtitle:
+            'Rangkaian perlombaan seni budaya, pameran karya ilmiah siswa, dan temu kangen alumni lintas angkatan.',
+        image_path:
+            'https://lh3.googleusercontent.com/aida-public/AB6AXuAc52SKQ38776hOJQ2ZeywmbQjQdU4xmZUG32KVFr3SzV5L70HwQ-blWVzlGKDL3vehJhtyGgadW5rqdvAxQ6RHiZ4gjNSMY-Is5soyhr2lEjj_UzZvtazvE0LeTuP1afcIeJ8rr2T-5vHPiyjQLv-kAKXEy9ihjmUb0YqZ9qa7ieMXHI5bhBogmjHM2a-zByQ15-9HePhLPibqcN0kZzf-brzGlmmSjwmylFp7r4eL',
         cta_text: 'Beli Tiket & Jadwal',
         cta_url: '/agenda/hut-42',
         sort_order: 4,
@@ -62,8 +70,10 @@ export const mockSliders: Slider[] = [
     {
         id: 5,
         title: 'Klub Robotika & STEM: Perekrutan Anggota Baru Angkatan 2025',
-        subtitle: 'Bangun robot impianmu dan ikuti kompetisi internasional mewakili sekolah ke Tokyo dan Seoul.',
-        image_path: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBIbadusXA5bCzNpjo9lsML3hMTr_lhZ_suGKWmqwIEZqXvPvY7LNs6IOHvUzUcvo1vneMWaSUX6Ci67rtBhUgCs5rDZkQFz4yewh0UIvX4mbMsJK2QbWZrURKR6tLr76Hg93oLpwdCQXz_jI18kQLXud7wYHJQzW3bnovuQsbvn3XljlKC1bfMTl7rcrLjTYlBi6XMCxHnzsIP2SHF_YTRthmm6rYg-Awfmx2niJhg',
+        subtitle:
+            'Bangun robot impianmu dan ikuti kompetisi internasional mewakili sekolah ke Tokyo dan Seoul.',
+        image_path:
+            'https://lh3.googleusercontent.com/aida-public/AB6AXuBIbadusXA5bCzNpjo9lsML3hMTr_lhZ_suGKWmqwIEZqXvPvY7LNs6IOHvUzUcvo1vneMWaSUX6Ci67rtBhUgCs5rDZkQFz4yewh0UIvX4mbMsJK2QbWZrURKR6tLr76Hg93oLpwdCQXz_jI18kQLXud7wYHJQzW3bnovuQsbvn3XljlKC1bfMTl7rcrLjTYlBi6XMCxHnzsIP2SHF_YTRthmm6rYg-Awfmx2niJhg',
         cta_text: 'Gabung Sekarang',
         cta_url: '/ekskul/robotik',
         sort_order: 5,

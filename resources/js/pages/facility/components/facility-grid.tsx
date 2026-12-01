@@ -48,55 +48,53 @@ export default function FacilityGrid({
     onView,
 }: FacilityGridProps) {
     return (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {data.data && data.data.length > 0 ? (
                 data.data.map((facility: Facility) => (
                     <Card
                         key={facility.id}
-                        className="gap-0 flex flex-col overflow-hidden bg-muted/50 p-0 h-full border rounded-xl"
+                        className="flex h-full flex-col gap-0 overflow-hidden rounded-xl border bg-muted/50 p-0"
                     >
                         {/* Image section */}
-                        <div className="relative aspect-[4/3] overflow-hidden bg-surface-container">
+                        <div className="bg-surface-container relative aspect-[4/3] overflow-hidden">
                             <img
                                 src={facility.image_url}
                                 alt={facility.name}
-                                className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+                                className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
                             />
                             {/* Status badge */}
                             <Badge
-                                className={`absolute top-2 left-2 px-2 py-0.5 rounded text-[10px] font-bold ${conditionBadgeClass[facility.condition]}`}
+                                className={`absolute top-2 left-2 rounded px-2 py-0.5 text-[10px] font-bold ${conditionBadgeClass[facility.condition]}`}
                             >
                                 {facility.condition}
                             </Badge>
                             {/* Publication status */}
-                            <Badge
-                                className="absolute top-2 right-2 px-2 py-0.5 rounded text-[10px] font-bold bg-secondary/20 text-secondary"
-                            >
+                            <Badge className="absolute top-2 right-2 rounded bg-secondary/20 px-2 py-0.5 text-[10px] font-bold text-secondary">
                                 {facility.published ? 'Tampil' : 'Draft'}
                             </Badge>
                         </div>
 
                         {/* Content area */}
-                        <CardContent className="p-4 flex-1 flex flex-col space-y-2">
-                            <h3
-                                className="font-medium text-foreground line-clamp-2 text-sm truncate"
-                            >
+                        <CardContent className="flex flex-1 flex-col space-y-2 p-4">
+                            <h3 className="line-clamp-2 truncate text-sm font-medium text-foreground">
                                 {facility.name}
                             </h3>
 
                             <div className="flex items-center gap-1 text-xs text-muted-foreground">
-                                <span className="font-medium">{facility.capacity_label}</span>
+                                <span className="font-medium">
+                                    {facility.capacity_label}
+                                </span>
                                 <span>•</span>
                                 <span>{facility.condition}</span>
                             </div>
 
-                            <p className="font-sm text-muted-foreground line-clamp-2">
+                            <p className="font-sm line-clamp-2 text-muted-foreground">
                                 {facility.description}
                             </p>
                         </CardContent>
 
                         {/* Action footer */}
-                        <CardFooter className="flex items-center justify-between gap-2 p-3 border-t">
+                        <CardFooter className="flex items-center justify-between gap-2 border-t p-3">
                             <div className="flex items-center gap-1.5">
                                 <Button
                                     variant="ghost"
@@ -119,11 +117,19 @@ export default function FacilityGrid({
                                         </Button>
                                     </DropdownMenuTrigger>
                                     <DropdownMenuContent align="end">
-                                        <DropdownMenuLabel>Aksi</DropdownMenuLabel>
+                                        <DropdownMenuLabel>
+                                            Aksi
+                                        </DropdownMenuLabel>
                                         <DropdownMenuSeparator />
                                         <DropdownMenuItem asChild>
-                                            <Link href={facilityShow({ facility: facility.id }).url}>
-                                                <Edit className="size-3.5 mr-1" />
+                                            <Link
+                                                href={
+                                                    facilityShow({
+                                                        facility: facility.id,
+                                                    }).url
+                                                }
+                                            >
+                                                <Edit className="mr-1 size-3.5" />
                                                 Edit
                                             </Link>
                                         </DropdownMenuItem>
@@ -131,7 +137,7 @@ export default function FacilityGrid({
                                             variant="destructive"
                                             onClick={() => onDelete(facility)}
                                         >
-                                            <Trash2 className="size-3.5 mr-1" />
+                                            <Trash2 className="mr-1 size-3.5" />
                                             Hapus
                                         </DropdownMenuItem>
                                     </DropdownMenuContent>
@@ -142,12 +148,12 @@ export default function FacilityGrid({
                             <div className="flex items-center gap-1 text-xs text-muted-foreground">
                                 {facility.published ? (
                                     <span>
-                                        <span className="w-1 h-1 rounded-full bg-emerald-500 inline-block" />
+                                        <span className="inline-block h-1 w-1 rounded-full bg-emerald-500" />
                                         Publik
                                     </span>
                                 ) : (
                                     <span>
-                                        <span className="w-1 h-1 rounded-full bg-muted inline-block" />
+                                        <span className="inline-block h-1 w-1 rounded-full bg-muted" />
                                         Draft
                                     </span>
                                 )}
@@ -156,7 +162,7 @@ export default function FacilityGrid({
                     </Card>
                 ))
             ) : (
-                <div className="col-span-full h-64 flex items-center justify-center">
+                <div className="col-span-full flex h-64 items-center justify-center">
                     <p className="text-muted-foreground">Tidak ada data.</p>
                 </div>
             )}

@@ -54,8 +54,8 @@ export default function SchoolProfileSidebar({
                     </div>
                 </CardHeader>
                 <CardContent className="space-y-4 pt-2">
-                    <Card>
-                        <CardContent>
+                    <Card className="p-2">
+                        <CardContent className="p-0">
                             <AspectRatio ratio={1 / 1}>
                                 {previewImage?.logo || form.logo_link ? (
                                     <img
@@ -64,7 +64,7 @@ export default function SchoolProfileSidebar({
                                             (form.logo_link as string)
                                         }
                                         alt={`${form.name} Logo`}
-                                        className="h-full w-full object-cover"
+                                        className="h-full w-full object-cover rounded-lg"
                                     />
                                 ) : (
                                     <div className="flex h-full flex-col items-center justify-center gap-2 text-slate-400 dark:text-slate-500">
@@ -109,8 +109,8 @@ export default function SchoolProfileSidebar({
                     </div>
                 </CardHeader>
                 <CardContent className="space-y-4 pt-2">
-                    <Card>
-                        <CardContent>
+                    <Card className="p-2">
+                        <CardContent className="p-0">
                             <AspectRatio ratio={3 / 4}>
                                 {previewImage?.headmaster_photo ||
                                 form.headmaster_photo_link ? (
@@ -123,7 +123,7 @@ export default function SchoolProfileSidebar({
                                             form.headmaster_name ??
                                             "Kepala Sekolah"
                                         }
-                                        className="h-full w-full object-cover"
+                                        className="h-full w-full object-cover rounded-lg"
                                     />
                                 ) : (
                                     <div className="flex h-full flex-col items-center justify-center gap-2 text-slate-400 dark:text-slate-500">

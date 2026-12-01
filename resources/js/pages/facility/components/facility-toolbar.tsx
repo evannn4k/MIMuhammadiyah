@@ -69,7 +69,11 @@ export default function FacilityToolbar({
     };
 
     const handleFilterChange = (key: string, value: string) => {
-        const params = { ...query, [key]: value === 'all' ? undefined : value, page: 1 };
+        const params = {
+            ...query,
+            [key]: value === 'all' ? undefined : value,
+            page: 1,
+        };
         updateQuery(params);
     };
 
@@ -86,14 +90,16 @@ export default function FacilityToolbar({
                                 type="search"
                                 name="search"
                                 value={searchValue}
-                                onChange={(e) => handleSearchChange(e.target.value)}
+                                onChange={(e) =>
+                                    handleSearchChange(e.target.value)
+                                }
                                 placeholder="Cari nama fasilitas, slug, atau deskripsi..."
                             />
                             {searchValue && (
                                 <InputGroupAddon align="inline-end">
                                     <button
                                         type="button"
-                                        className="text-muted-foreground hover:text-foreground transition-colors"
+                                        className="text-muted-foreground transition-colors hover:text-foreground"
                                         onClick={() => setSearchValue('')}
                                     >
                                         <X className="size-4" />
@@ -107,7 +113,9 @@ export default function FacilityToolbar({
                 <div className="flex flex-wrap items-center gap-2">
                     <Select
                         value={query.condition ?? 'all'}
-                        onValueChange={(v) => handleFilterChange('condition', v)}
+                        onValueChange={(v) =>
+                            handleFilterChange('condition', v)
+                        }
                     >
                         <SelectTrigger className="w-[180px]">
                             <SelectValue placeholder="Semua Kondisi" />
@@ -152,7 +160,7 @@ export default function FacilityToolbar({
                             ))}
                         </SelectContent>
                     </Select>
-                </div >
+                </div>
             </CardContent>
         </Card>
     );

@@ -23,9 +23,7 @@ interface GalleryPageProps {
     filters: GalleryFilters;
 }
 
-export default function GalleryPage({
-    filters,
-}: GalleryPageProps) {
+export default function GalleryPage({ filters }: GalleryPageProps) {
     const modal = useModal();
     const indexUrl = galleryIndex.url({});
     const { query, updateQuery } = useQueryParams(indexUrl, filters);

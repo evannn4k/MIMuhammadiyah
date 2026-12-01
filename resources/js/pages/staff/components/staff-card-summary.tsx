@@ -15,14 +15,14 @@ interface StaffCardSummaryProps {
 export default function StaffCardSummary({ summary }: StaffCardSummaryProps) {
     // TODO(backend): replace with real data from props
     return (
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {/* KPI 1 */}
-            <div className="bg-card p-4 rounded-xl shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow border">
+            <div className="flex flex-col justify-between rounded-xl border bg-card p-4 shadow-sm transition-shadow hover:shadow-md">
                 <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">
+                    <span className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
                         Total Guru & Staf
                     </span>
-                    <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
                         <Users className="size-4" />
                     </div>
                 </div>
@@ -35,7 +35,7 @@ export default function StaffCardSummary({ summary }: StaffCardSummaryProps) {
                     </div>
                 </div>
                 <div className="flex items-center gap-2 pt-1 text-xs">
-                    <span className="inline-flex items-center gap-1 font-medium px-2 py-0.5 rounded-full bg-primary/10 text-primary">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 font-medium text-primary">
                         {summary?.active_teachers ?? 0} Guru Aktif
                     </span>
                     <span className="text-muted-foreground">
@@ -45,12 +45,12 @@ export default function StaffCardSummary({ summary }: StaffCardSummaryProps) {
             </div>
 
             {/* KPI 2 */}
-            <div className="bg-card p-4 rounded-xl shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow border">
+            <div className="flex flex-col justify-between rounded-xl border bg-card p-4 shadow-sm transition-shadow hover:shadow-md">
                 <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">
+                    <span className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
                         Tenaga Pendidik (Teacher)
                     </span>
-                    <div className="w-8 h-8 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-secondary/10 text-secondary">
                         <GraduationCap className="size-4" />
                     </div>
                 </div>
@@ -63,8 +63,8 @@ export default function StaffCardSummary({ summary }: StaffCardSummaryProps) {
                     </div>
                 </div>
                 <div className="flex items-center gap-1.5 pt-1 text-xs">
-                    <span className="inline-flex items-center gap-1 font-medium px-2 py-0.5 rounded-full bg-muted text-foreground">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 font-medium text-foreground">
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-600"></span>
                         100% Tersertifikasi
                     </span>
                     <span className="text-muted-foreground">PPG & Sergur</span>
@@ -72,12 +72,12 @@ export default function StaffCardSummary({ summary }: StaffCardSummaryProps) {
             </div>
 
             {/* KPI 3 */}
-            <div className="bg-card p-4 rounded-xl shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow border">
+            <div className="flex flex-col justify-between rounded-xl border bg-card p-4 shadow-sm transition-shadow hover:shadow-md">
                 <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">
+                    <span className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
                         Pimpinan (Leadership)
                     </span>
-                    <div className="w-8 h-8 rounded-lg bg-muted flex items-center justify-center text-primary">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-muted text-primary">
                         <BadgeCheck className="size-4" />
                     </div>
                 </div>
@@ -101,12 +101,12 @@ export default function StaffCardSummary({ summary }: StaffCardSummaryProps) {
             </div>
 
             {/* KPI 4 */}
-            <div className="bg-card p-4 rounded-xl shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow border">
+            <div className="flex flex-col justify-between rounded-xl border bg-card p-4 shadow-sm transition-shadow hover:shadow-md">
                 <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">
+                    <span className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
                         Status Aktif Publik
                     </span>
-                    <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-600">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600">
                         <Eye className="size-4" />
                     </div>
                 </div>
@@ -119,7 +119,7 @@ export default function StaffCardSummary({ summary }: StaffCardSummaryProps) {
                     </div>
                 </div>
                 <div className="flex items-center gap-2 pt-1 text-xs">
-                    <span className="inline-flex items-center gap-1 font-medium px-2 py-0.5 rounded-full bg-destructive/10 text-destructive">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-destructive/10 px-2 py-0.5 font-medium text-destructive">
                         {summary?.hidden_count ?? 0} Disembunyikan
                     </span>
                     <span className="text-muted-foreground">Cuti / Mutasi</span>

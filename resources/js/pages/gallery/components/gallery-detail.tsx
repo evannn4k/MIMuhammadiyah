@@ -25,13 +25,19 @@ function getStatusBadge(status: GalleryItem['status']) {
             );
         case 'Draft Lampiran':
             return (
-                <Badge variant="outline" className="bg-muted text-muted-foreground">
+                <Badge
+                    variant="outline"
+                    className="bg-muted text-muted-foreground"
+                >
                     Draft Arsip
                 </Badge>
             );
         case 'Terarsip':
             return (
-                <Badge variant="outline" className="bg-muted text-muted-foreground">
+                <Badge
+                    variant="outline"
+                    className="bg-muted text-muted-foreground"
+                >
                     Terarsip
                 </Badge>
             );
@@ -100,10 +106,16 @@ export default function GalleryDetail({ id }: GalleryDetailProps) {
 
                     <div className="space-y-4">
                         <div className="flex flex-wrap items-center gap-3">
-                            <Badge variant="outline" className={getCategoryColor(item.category)}>
+                            <Badge
+                                variant="outline"
+                                className={getCategoryColor(item.category)}
+                            >
                                 {item.category}
                             </Badge>
-                            <Badge variant="outline" className="bg-muted text-muted-foreground">
+                            <Badge
+                                variant="outline"
+                                className="bg-muted text-muted-foreground"
+                            >
                                 {item.format}
                             </Badge>
                             {getStatusBadge(item.status)}
@@ -153,7 +165,9 @@ export default function GalleryDetail({ id }: GalleryDetailProps) {
                             </div>
                             <div>
                                 <p className="font-medium">{item.category}</p>
-                                <p className="text-xs text-muted-foreground">Kategori lampiran</p>
+                                <p className="text-xs text-muted-foreground">
+                                    Kategori lampiran
+                                </p>
                             </div>
                         </div>
                         <div className="flex items-center gap-2">
@@ -162,7 +176,9 @@ export default function GalleryDetail({ id }: GalleryDetailProps) {
                             </div>
                             <div>
                                 <p className="font-medium">{item.format}</p>
-                                <p className="text-xs text-muted-foreground">Format file</p>
+                                <p className="text-xs text-muted-foreground">
+                                    Format file
+                                </p>
                             </div>
                         </div>
                         <div className="flex items-center gap-2">
@@ -171,7 +187,9 @@ export default function GalleryDetail({ id }: GalleryDetailProps) {
                             </div>
                             <div>
                                 <p className="font-medium">{item.period}</p>
-                                <p className="text-xs text-muted-foreground">Periode akademik</p>
+                                <p className="text-xs text-muted-foreground">
+                                    Periode akademik
+                                </p>
                             </div>
                         </div>
                     </CardContent>
@@ -185,11 +203,15 @@ export default function GalleryDetail({ id }: GalleryDetailProps) {
                     </CardHeader>
                     <CardContent className="space-y-2">
                         <div>
-                            <p className="text-xs text-muted-foreground">Ukuran File</p>
+                            <p className="text-xs text-muted-foreground">
+                                Ukuran File
+                            </p>
                             <p className="font-medium">{item.file_size}</p>
                         </div>
                         <div>
-                            <p className="text-xs text-muted-foreground">Dimensi</p>
+                            <p className="text-xs text-muted-foreground">
+                                Dimensi
+                            </p>
                             <p className="font-medium">{item.dimensions}</p>
                         </div>
                     </CardContent>
@@ -203,18 +225,30 @@ export default function GalleryDetail({ id }: GalleryDetailProps) {
                     </CardHeader>
                     <CardContent className="space-y-2">
                         <div>
-                            <p className="text-xs text-muted-foreground">Status</p>
-                            <p className="font-medium">{getStatusBadge(item.status)}</p>
+                            <p className="text-xs text-muted-foreground">
+                                Status
+                            </p>
+                            <p className="font-medium">
+                                {getStatusBadge(item.status)}
+                            </p>
                         </div>
                         <div>
-                            <p className="text-xs text-muted-foreground">Visibilitas Web</p>
+                            <p className="text-xs text-muted-foreground">
+                                Visibilitas Web
+                            </p>
                             <p className="font-medium">
                                 {item.is_published ? (
-                                    <Badge variant="default" className="bg-green-50 text-green-700">
+                                    <Badge
+                                        variant="default"
+                                        className="bg-green-50 text-green-700"
+                                    >
                                         Tayang Live
                                     </Badge>
                                 ) : (
-                                    <Badge variant="outline" className="bg-muted text-muted-foreground">
+                                    <Badge
+                                        variant="outline"
+                                        className="bg-muted text-muted-foreground"
+                                    >
                                         Tidak Tampil
                                     </Badge>
                                 )}
@@ -231,11 +265,15 @@ export default function GalleryDetail({ id }: GalleryDetailProps) {
                     </CardHeader>
                     <CardContent className="space-y-2">
                         <div>
-                            <p className="text-xs text-muted-foreground">Diunggah Oleh</p>
+                            <p className="text-xs text-muted-foreground">
+                                Diunggah Oleh
+                            </p>
                             <p className="font-medium">{item.uploaded_by}</p>
                         </div>
                         <div>
-                            <p className="text-xs text-muted-foreground">Tanggal Unggah</p>
+                            <p className="text-xs text-muted-foreground">
+                                Tanggal Unggah
+                            </p>
                             <p className="flex items-center gap-1 font-medium">
                                 <Calendar className="size-3 text-muted-foreground" />
                                 {item.uploaded_at}
