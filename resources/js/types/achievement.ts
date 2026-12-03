@@ -1,15 +1,17 @@
 export interface Achievement {
     id: number;
     title: string;
+    description: string | null;
     category: AchievementCategory;
     level: AchievementLevel;
     recipient_type: RecipientType;
     recipient_name: string;
     recipient_class?: string;
     rank: string;
-    instituted_at: string;
+    event_date: string;
     organizer: string;
     image_url: string | null;
+    image_path: string | null;
     slug: string;
     is_published: boolean;
     achievement_year: number;
@@ -18,21 +20,17 @@ export interface Achievement {
 }
 
 export type AchievementCategory =
-    | 'Akademik'
-    | 'Non-Akademik'
-    | 'Olahraga'
-    | 'Seni & Budaya'
-    | 'Keagamaan';
+    "Akademik" | "Non-Akademik" | "Olahraga" | "Seni & Budaya" | "Keagamaan";
 
 export type AchievementLevel =
-    | 'Sekolah'
-    | 'Kecamatan'
-    | 'Kabupaten / Kota'
-    | 'Provinsi'
-    | 'Nasional'
-    | 'Internasional';
+    | "Sekolah"
+    | "Kecamatan"
+    | "Kabupaten / Kota"
+    | "Provinsi"
+    | "Nasional"
+    | "Internasional";
 
-export type RecipientType = 'student' | 'teacher' | 'school';
+export type RecipientType = "student" | "teacher" | "school";
 
 export interface AchievementFilters {
     search?: string;
@@ -42,7 +40,7 @@ export interface AchievementFilters {
     achievement_year?: string;
     is_published?: string;
     sort?: string;
-    direction?: 'asc' | 'desc';
+    direction?: "asc" | "desc";
     page?: string;
     per_page?: string;
 }
