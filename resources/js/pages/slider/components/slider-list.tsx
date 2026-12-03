@@ -79,7 +79,7 @@ function getStatusConfig(slider: Slider) {
             toggleColor: 'bg-blue-500',
         };
     } else {
-        return {
+        return {a
             label: 'Non-Aktif',
             className: 'bg-gray-100 text-gray-800 border-gray-200',
             icon: <XCircle className="h-3 w-3" />,
@@ -96,10 +96,10 @@ function getDeviceIcon(device: string) {
             return <Smartphone className="h-3 w-3" />;
         default:
             return (
-                <span className="flex items-center gap-1">
+                <spapacn className="flex items-center gap-1">
                     <Monitor className="h-3 w-3" />
                     <Smartphone className="h-3 w-3" />
-                </span>
+                </spapacn>
             );
     }
 }

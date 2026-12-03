@@ -14,29 +14,6 @@ export default function AchievementHeaderSection({
     return (
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div className="flex max-w-3xl flex-col gap-1.5">
-                <nav className="font-label-sm text-label-sm flex items-center gap-1.5 text-muted-foreground">
-                    <a
-                        className="transition-colors hover:text-primary"
-                        href="#"
-                    >
-                        Beranda
-                    </a>
-                    <span className="material-symbols-outlined text-xs">
-                        chevron_right
-                    </span>
-                    <a
-                        className="transition-colors hover:text-primary"
-                        href="#"
-                    >
-                        Publikasi
-                    </a>
-                    <span className="material-symbols-outlined text-xs">
-                        chevron_right
-                    </span>
-                    <span className="font-semibold text-foreground">
-                        Prestasi & Penghargaan
-                    </span>
-                </nav>
                 <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
                     Manajemen Prestasi & Penghargaan
                 </h1>

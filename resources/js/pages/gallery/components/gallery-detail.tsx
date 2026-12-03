@@ -15,28 +15,26 @@ interface GalleryDetailProps {
     id: string | number;
 }
 
-function getStatusBadge(status: GalleryItem['status']) {
+function getStatusBadge(status: GalleryItem["status"]) {
     switch (status) {
-        case 'Tampil Publik':
+        case "Tampil Publik":
             return (
-                <Badge variant="default" className="bg-green-50 text-green-700">
+                <Badge variant="success">
                     Tayang Live
                 </Badge>
             );
-        case 'Draft Lampiran':
+        case "Draft Lampiran":
             return (
                 <Badge
-                    variant="outline"
-                    className="bg-muted text-muted-foreground"
+                    variant="muted"
                 >
                     Draft Arsip
                 </Badge>
             );
-        case 'Terarsip':
+        case "Terarsip":
             return (
                 <Badge
-                    variant="outline"
-                    className="bg-muted text-muted-foreground"
+                    variant="muted"
                 >
                     Terarsip
                 </Badge>

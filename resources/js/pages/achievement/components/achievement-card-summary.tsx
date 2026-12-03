@@ -28,7 +28,7 @@ export default function AchievementCardSummary({
                             {summary.total}
                         </div>
                         <div className="mt-2 flex items-center gap-1.5">
-                            <Badge className="gap-0.5 rounded-full bg-green-50 px-2 py-0.5 text-xs font-medium text-green-700">
+                            <Badge variant="success">
                                 <TrendingUp className="size-3" />
                                 +18
                             </Badge>

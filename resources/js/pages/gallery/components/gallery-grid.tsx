@@ -38,11 +38,11 @@ function getStatusBadge(status: GalleryItem['status']) {
         case 'Tampil Publik':
             return (
                 <Badge
-                    variant="default"
-                    className="rounded-full bg-green-50 px-2 py-0.5 text-green-700"
+                    variant="success"
+                    className="rounded-full px-2.5 py-0.5"
                 >
                     <span className="flex items-center gap-1">
-                        <span className="h-1.5 w-1.5 rounded-full bg-green-500" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                         Tampil Publik
                     </span>
                 </Badge>
@@ -50,11 +50,11 @@ function getStatusBadge(status: GalleryItem['status']) {
         case 'Draft Lampiran':
             return (
                 <Badge
-                    variant="outline"
-                    className="rounded-full bg-muted px-2 py-0.5 text-muted-foreground"
+                    variant="muted"
+                    className="rounded-full px-2.5 py-0.5"
                 >
                     <span className="flex items-center gap-1">
-                        <span className="h-1.5 w-1.5 rounded-full bg-border" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-muted-foreground/50" />
                         Draft Lampiran
                     </span>
                 </Badge>
@@ -62,8 +62,8 @@ function getStatusBadge(status: GalleryItem['status']) {
         case 'Terarsip':
             return (
                 <Badge
-                    variant="outline"
-                    className="rounded-full bg-muted px-2 py-0.5 text-muted-foreground"
+                    variant="muted"
+                    className="rounded-full px-2.5 py-0.5"
                 >
                     Terarsip
                 </Badge>

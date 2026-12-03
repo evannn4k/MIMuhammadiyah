@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+import { Link } from "@inertiajs/react";
 import {
     MoreHorizontal,
     Trophy,
@@ -13,9 +13,9 @@ import {
     Eye,
     SquarePen,
     Trash2,
-} from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
+} from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -23,14 +23,14 @@ import {
     DropdownMenuLabel,
     DropdownMenuSeparator,
     DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+} from "@/components/ui/dropdown-menu";
 import {
     Select,
     SelectContent,
     SelectItem,
     SelectTrigger,
     SelectValue,
-} from '@/components/ui/select';
+} from "@/components/ui/select";
 import {
     Table,
     TableBody,
@@ -38,11 +38,11 @@ import {
     TableHead,
     TableHeader,
     TableRow,
-} from '@/components/ui/table';
-import type { LaravelPagination } from '@/types/pagination';
-import type { Achievement } from '@/types/achievement';
-import { PaginationPage } from '@/components/pagination-page';
-import { show as achievementShow } from '@/routes/dashboard/achievement';
+} from "@/components/ui/table";
+import type { LaravelPagination } from "@/types/pagination";
+import type { Achievement } from "@/types/achievement";
+import { PaginationPage } from "@/components/pagination-page";
+import { show as achievementShow } from "@/routes/dashboard/achievement";
 
 interface AchievementTableProps {
     data: LaravelPagination<Achievement>;
@@ -54,96 +54,93 @@ interface AchievementTableProps {
 
 function getCategoryIcon(category: string) {
     switch (category) {
-        case 'Akademik':
+        case "Akademik":
             return <Trophy className="size-3" />;
-        case 'Non-Akademik':
+        case "Non-Akademik":
             return <Award className="size-3" />;
-        case 'Olahraga':
+        case "Olahraga":
             return <Medal className="size-3" />;
-        case 'Seni & Budaya':
+        case "Seni & Budaya":
             return <Star className="size-3" />;
-        case 'Keagamaan':
+        case "Keagamaan":
             return <ShieldCheck className="size-3" />;
         default:
             return <Trophy className="size-3" />;
     }
 }
 
-function getCategoryColor(category: string): string {
+function getCategoryVariant(
+    category: string,
+): "info" | "muted" | "warning" | "default" {
     switch (category) {
-        case 'Akademik':
-            return 'bg-blue-50 text-blue-700';
-        case 'Non-Akademik':
-            return 'bg-gray-100 text-gray-700';
-        case 'Olahraga':
-            return 'bg-orange-50 text-orange-700';
-        case 'Seni & Budaya':
-            return 'bg-purple-50 text-purple-700';
-        case 'Keagamaan':
-            return 'bg-green-50 text-green-700';
+        case "Akademik":
+            return "info";
+        case "Non-Akademik":
+            return "muted";
+        case "Olahraga":
+            return "warning";
+        case "Seni & Budaya":
+            return "default";
+        case "Keagamaan":
+            return "success";
         default:
-            return 'bg-gray-50 text-gray-700';
+            return "muted";
     }
 }
 
 function getLevelIcon(level: string) {
     switch (level) {
-        case 'Internasional':
+        case "Internasional":
             return <Globe className="size-3" />;
-        case 'Nasional':
+        case "Nasional":
             return <Flag className="size-3" />;
-        case 'Provinsi':
+        case "Provinsi":
             return <MapPin className="size-3" />;
-        case 'Kabupaten / Kota':
+        case "Kabupaten / Kota":
             return <MapPin className="size-3" />;
-        case 'Kecamatan':
+        case "Kecamatan":
             return <MapPin className="size-3" />;
-        case 'Sekolah':
+        case "Sekolah":
             return <Award className="size-3" />;
         default:
             return <Award className="size-3" />;
     }
 }
 
-function getLevelColor(level: string): string {
+function getLevelVariant(level: string): "info" | "muted" {
     switch (level) {
-        case 'Internasional':
-            return 'bg-blue-50 text-blue-700';
-        case 'Nasional':
-            return 'bg-blue-50 text-blue-700';
-        case 'Provinsi':
-            return 'bg-gray-100 text-gray-700';
-        case 'Kabupaten / Kota':
-            return 'bg-gray-100 text-gray-700';
-        case 'Kecamatan':
-            return 'bg-gray-100 text-gray-700';
-        case 'Sekolah':
-            return 'bg-gray-100 text-gray-700';
+        case "Internasional":
+        case "Nasional":
+            return "info";
+        case "Provinsi":
+        case "Kabupaten / Kota":
+        case "Kecamatan":
+        case "Sekolah":
         default:
-            return 'bg-gray-50 text-gray-700';
+            return "muted";
     }
 }
 
 function getRecipientColor(type: string): string {
     switch (type) {
-        case 'student':
-            return 'bg-blue-100 text-blue-700';
-        case 'teacher':
-            return 'bg-blue-500/10 text-blue-700';
-        case 'school':
-            return 'bg-green-50 text-green-700';
+        case "student":
+            return "bg-blue-100 text-blue-700";
+        case "teacher":
+            return "bg-blue-500/10 text-blue-700";
+        case "school":
+            return "bg-green-50 text-green-700";
         default:
-            return 'bg-gray-100 text-gray-700';
+            return "bg-gray-100 text-gray-700";
     }
 }
 
 function getRecipientIcon(type: string) {
     switch (type) {
-        case 'student':
+        case "student":
             return <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />;
-        case 'teacher':
+        case "teacher":
             return <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />;
-        case 'school':
+        case "school":
             return <span className="h-1.5 w-1.5 rounded-full bg-green-600" />;
         default:
             return <span className="h-1.5 w-1.5 rounded-full bg-gray-600" />;
@@ -153,24 +150,24 @@ function getRecipientIcon(type: string) {
 function getRankIcon(rank: string) {
     const lowerRank = rank.toLowerCase();
     if (
-        lowerRank.includes('emas') ||
-        lowerRank.includes('gold') ||
-        lowerRank.includes('juara 1') ||
-        lowerRank.includes('champion')
+        lowerRank.includes("emas") ||
+        lowerRank.includes("gold") ||
+        lowerRank.includes("juara 1") ||
+        lowerRank.includes("champion")
     ) {
         return <Medal className="size-4 text-amber-500" />;
     }
     if (
-        lowerRank.includes('perak') ||
-        lowerRank.includes('silver') ||
-        lowerRank.includes('juara 2')
+        lowerRank.includes("perak") ||
+        lowerRank.includes("silver") ||
+        lowerRank.includes("juara 2")
     ) {
         return <Medal className="size-4 text-gray-400" />;
     }
     if (
-        lowerRank.includes('perunggu') ||
-        lowerRank.includes('bronze') ||
-        lowerRank.includes('juara 3')
+        lowerRank.includes("perunggu") ||
+        lowerRank.includes("bronze") ||
+        lowerRank.includes("juara 3")
     ) {
         return <Medal className="size-4 text-amber-700" />;
     }
@@ -241,8 +238,7 @@ export default function AchievementTable({
                                     <TableCell className="px-4 py-3">
                                         <div className="flex flex-col items-start gap-1.5">
                                             <Badge
-                                                variant="outline"
-                                                className={getCategoryColor(
+                                                variant={getCategoryVariant(
                                                     achievement.category,
                                                 )}
                                             >
@@ -254,8 +250,7 @@ export default function AchievementTable({
                                                 </span>
                                             </Badge>
                                             <Badge
-                                                variant="outline"
-                                                className={getLevelColor(
+                                                variant={getLevelVariant(
                                                     achievement.level,
                                                 )}
                                             >
@@ -277,16 +272,16 @@ export default function AchievementTable({
                                                         getRecipientColor(
                                                             achievement.recipient_type,
                                                         )
-                                                            .split(' ')[0]
+                                                            .split(" ")[0]
                                                             .replace(
-                                                                'bg-',
-                                                                '',
-                                                            ) + '10',
+                                                                "bg-",
+                                                                "",
+                                                            ) + "10",
                                                     color: getRecipientColor(
                                                         achievement.recipient_type,
                                                     )
-                                                        .split(' ')[1]
-                                                        .replace('text-', ''),
+                                                        .split(" ")[1]
+                                                        .replace("text-", ""),
                                                 }}
                                             >
                                                 {achievement.recipient_name.charAt(
@@ -302,7 +297,7 @@ export default function AchievementTable({
                                                         achievement.recipient_type,
                                                     )}
                                                     {achievement.recipient_class ??
-                                                        '—'}
+                                                        "—"}
                                                 </span>
                                             </div>
                                         </div>
@@ -316,14 +311,14 @@ export default function AchievementTable({
                                             <span className="font-body-sm text-body-sm mt-0.5 text-muted-foreground">
                                                 {new Date(
                                                     achievement.instituted_at,
-                                                ).toLocaleDateString('id-ID', {
-                                                    day: 'numeric',
-                                                    month: 'long',
-                                                    year: 'numeric',
+                                                ).toLocaleDateString("id-ID", {
+                                                    day: "numeric",
+                                                    month: "long",
+                                                    year: "numeric",
                                                 })}
                                             </span>
                                             <span className="font-label-sm text-label-sm text-muted-foreground">
-                                                Tahun{' '}
+                                                Tahun{" "}
                                                 {achievement.achievement_year}
                                             </span>
                                         </div>
@@ -365,7 +360,7 @@ export default function AchievementTable({
                                                 onClick={() =>
                                                     window.open(
                                                         `/prestasi/${achievement.slug}`,
-                                                        '_blank',
+                                                        "_blank",
                                                     )
                                                 }
                                             >

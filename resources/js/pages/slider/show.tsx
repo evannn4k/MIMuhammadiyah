@@ -65,25 +65,28 @@ export default function SliderShow({ id }: SliderShowProps) {
     const isExpired = end && end < now;
     const isActive = slider.is_active && !isScheduled && !isExpired;
 
-    const getStatusConfig = () => {
+    const getStatusBadge = () => {
         if (isActive) {
-            return {
-                label: 'Aktif',
-                className: 'bg-emerald-100 text-emerald-800 border-emerald-200',
-                icon: <CheckCircle className="h-3 w-3" />,
-            };
+            return (
+                <Badge variant="success">
+                    <CheckCircle className="size-3" />
+                    Aktif
+                </Badge>
+            );
         } else if (isScheduled) {
-            return {
-                label: 'Terjadwal',
-                className: 'bg-blue-100 text-blue-800 border-blue-200',
-                icon: <Clock className="h-3 w-3" />,
-            };
+            return (
+                <Badge variant="info">
+                    <Clock className="size-3" />
+                    Terjadwal
+                </Badge>
+            );
         } else {
-            return {
-                label: 'Non-Aktif',
-                className: 'bg-gray-100 text-gray-800 border-gray-200',
-                icon: <XCircle className="h-3 w-3" />,
-            };
+            return (
+                <Badge variant="muted">
+                    <XCircle className="size-3" />
+                    Non-Aktif
+                </Badge>
+            );
         }
     };
 
@@ -173,10 +176,7 @@ export default function SliderShow({ id }: SliderShowProps) {
                         </div>
 
                         <div className="flex flex-wrap items-center gap-3">
-                            <Badge variant="secondary" className="gap-1.5">
-                                {statusConfig.icon}
-                                {statusConfig.label}
-                            </Badge>
+                            {getStatusBadge()}
                             <Badge
                                 variant="outline"
                                 className="flex items-center gap-1.5"
@@ -193,13 +193,13 @@ export default function SliderShow({ id }: SliderShowProps) {
                                     'Semua Perangkat'}
                             </Badge>
                             <Badge
-                                variant="outline"
-                                className="gap-1.5 border-primary text-primary"
+                                variant="success"
+                                className="gap-1.5"
                             >
                                 <MousePointerClick className="h-3 w-3" />
                                 CTR: 14.2% (estimasi)
                             </Badge>
-                            <Badge variant="outline" className="gap-1.5">
+                            <Badge variant="muted" className="gap-1.5">
                                 <LayoutDashboard className="h-3 w-3" />
                                 Posisi #{slider.sort_order}
                             </Badge>

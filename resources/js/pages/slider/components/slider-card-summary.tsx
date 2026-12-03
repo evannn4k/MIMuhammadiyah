@@ -33,7 +33,7 @@ export default function SliderCardSummary({ summary }: SliderCardSummaryProps) {
                         </div>
                     </div>
                     <div className="flex items-center gap-1.5 border-t border-border/20 pt-1">
-                        <Badge className="gap-0.5 rounded-full bg-green-50 px-2 py-0.5 text-xs font-medium text-green-700">
+                        <Badge variant="success">
                             <CheckCircle className="size-3" />
                             Kapasitas optimal
                         </Badge>

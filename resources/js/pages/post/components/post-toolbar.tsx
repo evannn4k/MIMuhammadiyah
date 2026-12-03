@@ -1,19 +1,18 @@
-import { useState } from 'react';
-import { Search, X } from 'lucide-react';
+import { useState } from "react";
+import { Search, X } from "lucide-react";
 import {
     Select,
     SelectContent,
     SelectItem,
     SelectTrigger,
     SelectValue,
-} from '@/components/ui/select';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+} from "@/components/ui/select";
+import { Card, CardContent } from "@/components/ui/card";
 import {
     InputGroup,
     InputGroupAddon,
     InputGroupInput,
-} from '@/components/ui/input-group';
+} from "@/components/ui/input-group";
 
 interface PostToolbarProps {
     query: Record<string, any>;
@@ -22,21 +21,21 @@ interface PostToolbarProps {
 }
 
 const categories = [
-    { value: 'all', label: 'Semua Kategori' },
-    { value: 'akademik', label: 'Akademik' },
-    { value: 'kesiswaan', label: 'Kesiswaan' },
-    { value: 'kegiatan', label: 'Kegiatan' },
-    { value: 'pengumuman', label: 'Pengumuman' },
-    { value: 'prestasi', label: 'Prestasi' },
-    { value: 'keagamaan', label: 'Keagamaan' },
-    { value: 'umum', label: 'Umum' },
+    { value: "all", label: "Semua Kategori" },
+    { value: "akademik", label: "Akademik" },
+    { value: "kesiswaan", label: "Kesiswaan" },
+    { value: "kegiatan", label: "Kegiatan" },
+    { value: "pengumuman", label: "Pengumuman" },
+    { value: "prestasi", label: "Prestasi" },
+    { value: "keagamaan", label: "Keagamaan" },
+    { value: "umum", label: "Umum" },
 ];
 
 const statuses = [
-    { value: 'all', label: 'Semua Status' },
-    { value: 'published', label: 'Hanya Terbit' },
-    { value: 'draft', label: 'Hanya Draft' },
-    { value: 'archived', label: 'Hanya Arsip' },
+    { value: "all", label: "Semua Status" },
+    { value: "published", label: "Hanya Terbit" },
+    { value: "draft", label: "Hanya Draft" },
+    { value: "archived", label: "Hanya Arsip" },
 ];
 
 export default function PostToolbar({
@@ -44,8 +43,7 @@ export default function PostToolbar({
     updateQuery,
     onCreate,
 }: PostToolbarProps) {
-    const [search, setSearch] = useState(query.search ?? '');
-    const [isStatusOpen, setIsStatusOpen] = useState(false);
+    const [search, setSearch] = useState(query.search ?? "");
 
     const handleSearchSubmit = (e: React.FormEvent) => {
         e.preventDefault();
@@ -53,22 +51,27 @@ export default function PostToolbar({
     };
 
     const handleCategoryChange = (value: string) => {
-        updateQuery({ category: value === 'all' ? undefined : value, page: 1 });
+        updateQuery({ category: value === "all" ? undefined : value, page: 1 });
     };
 
     const handleStatusChange = (value: string) => {
-        updateQuery({ status: value === 'all' ? undefined : value, page: 1 });
-        setIsStatusOpen(false);
+        updateQuery({ status: value === "all" ? undefined : value, page: 1 });
     };
-    
+
     return (
         <Card className="bg-muted/50 p-4">
             <CardContent className="flex flex-col gap-4 p-0 md:flex-row md:items-center md:justify-between">
-                <form onSubmit={handleSearchSubmit} className="flex items-center gap-2">
+                <form
+                    onSubmit={handleSearchSubmit}
+                    className="flex items-center gap-2"
+                >
                     <div className="flex-1 md:max-w-sm">
                         <InputGroup className="max-w-xs">
                             <InputGroupAddon align="inline-start">
-                                <button type="submit" className="text-muted-foreground hover:text-foreground">
+                                <button
+                                    type="submit"
+                                    className="text-muted-foreground hover:text-foreground"
+                                >
                                     <Search className="size-4" />
                                 </button>
                             </InputGroupAddon>
@@ -82,7 +85,7 @@ export default function PostToolbar({
                                     <button
                                         type="button"
                                         className="text-muted-foreground transition-colors hover:text-foreground"
-                                        onClick={() => setSearch('')}
+                                        onClick={() => setSearch("")}
                                     >
                                         <X className="size-4" />
                                     </button>
@@ -94,7 +97,7 @@ export default function PostToolbar({
 
                 <div className="flex flex-wrap items-center gap-2">
                     <Select
-                        value={query.category || 'all'}
+                        value={query.category || "all"}
                         onValueChange={handleCategoryChange}
                     >
                         <SelectTrigger className="w-[180px]">
@@ -110,7 +113,7 @@ export default function PostToolbar({
                     </Select>
 
                     <Select
-                        value={query.status || 'all'}
+                        value={query.status || "all"}
                         onValueChange={handleStatusChange}
                     >
                         <SelectTrigger className="w-[160px]">

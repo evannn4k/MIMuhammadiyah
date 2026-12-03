@@ -29,16 +29,30 @@ interface PostTableProps {
     updateQuery: (params: Record<string, any>) => void;
 }
 
-export default function PostGrid({
-    data,
-    query,
-    updateQuery,
-}: PostTableProps) {
+function getPostCategoryVariant(category?: string): "info" | "muted" | "warning" | "success" {
+    if (!category) return "muted";
+    switch (category.toLowerCase()) {
+        case "news":
+        case "berita":
+            return "info";
+        case "announcement":
+        case "pengumuman":
+            return "warning";
+        case "event":
+            return "success";
+        default:
+            return "muted";
+    }
+}
+
+export default function PostGrid({ data, query, updateQuery }: PostTableProps) {
+    const existsData: boolean = Boolean(data.data.length > 0);
+
     return (
         <Card className="overflow-hidden bg-muted/50 pb-0">
             <CardContent>
                 <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 2xl:grid-cols-3">
-                    {data.data.length > 0 ? (
+                    {existsData ? (
                         data.data.map((post) => (
                             <Link
                                 key={post.slug}
@@ -68,7 +82,9 @@ export default function PostGrid({
                                             <div className="flex items-center gap-2">
                                                 {post.category && (
                                                     <Badge
-                                                        variant="outline"
+                                                        variant={getPostCategoryVariant(
+                                                            post.category,
+                                                        )}
                                                         className="capitalize"
                                                     >
                                                         {post.category}
@@ -88,7 +104,7 @@ export default function PostGrid({
                                                 {post.published_at ?? "-"}
                                             </CardDescription>
                                             <CardDescription className="text-xs">
-                                                {post.author?.name ?? ""}
+                                                {post.author?.name ?? ""}x`
                                             </CardDescription>
                                         </div>
                                     </CardContent>
@@ -98,16 +114,21 @@ export default function PostGrid({
                     ) : (
                         <div className="col-span-full flex flex-col items-center justify-center gap-2 py-12 text-muted-foreground">
                             <FileText className="size-12 opacity-50" />
-                            <p className="text-sm">Belum ada berita yang ditampilkan.</p>
+                            <p className="text-sm">
+                                Belum ada berita yang ditampilkan.
+                            </p>
                         </div>
                     )}
                 </div>
             </CardContent>
-            <PaginationPage
-                updateQuery={updateQuery}
-                links={data.links}
-                meta={data.meta}
-            />
+            {existsData && (
+                <PaginationPage
+                    className="p-4"
+                    updateQuery={updateQuery}
+                    links={data.links}
+                    meta={data.meta}
+                />
+            )}
         </Card>
     );
 }
