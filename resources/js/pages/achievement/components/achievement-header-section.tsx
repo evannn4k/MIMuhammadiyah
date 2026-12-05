@@ -1,15 +1,12 @@
-import { Trophy, Plus, Download } from "lucide-react";
+import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 
 interface AchievementHeaderSectionProps {
     onCreateAchievement: () => void;
-    onExport?: () => void;
 }
 
 export default function AchievementHeaderSection({
     onCreateAchievement,
-    onExport,
 }: AchievementHeaderSectionProps) {
     return (
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
@@ -23,10 +20,6 @@ export default function AchievementHeaderSection({
                 </p>
             </div>
             <div className="flex shrink-0 items-center gap-3">
-                <Button variant="outline" onClick={onExport} className="gap-2">
-                    <Download className="size-4" />
-                    <span>Ekspor Rekap (Excel/PDF)</span>
-                </Button>
                 <Button onClick={onCreateAchievement} className="gap-2">
                     <Plus className="size-4" />
                     <span>Tambah Prestasi Baru</span>

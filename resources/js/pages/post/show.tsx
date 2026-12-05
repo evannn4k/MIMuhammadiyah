@@ -29,6 +29,7 @@ import { Separator } from "@/components/ui/separator";
 import { Info } from "lucide-react";
 import { RichEditor } from "@/components/rich-editor";
 import { Switch } from "@/components/ui/switch";
+import { Label } from "@/components/ui/label";
 import { Post, PostCategory } from "@/types/post";
 import { update, deleteMethod } from "@/routes/dashboard/post";
 import { useModal } from "@/hooks/use-modal";
@@ -236,16 +237,20 @@ export default function PostShow({ data }: PostShowProps) {
                                     </CardTitle>
                                 </CardHeader>
                                 <CardContent className="space-y-4">
-                                    <div className="p-3.5 rounded-xl border bg-card flex items-center justify-between">
-                                        <div className="flex flex-col">
-                                            <span className="text-sm font-semibold text-foreground">
+                                    <div className="p-3.5 rounded-xl border bg-card flex items-center justify-between gap-4">
+                                        <div className="flex flex-col gap-0.5">
+                                            <Label
+                                                htmlFor="post-publish-toggle"
+                                                className="text-sm font-semibold text-foreground cursor-pointer"
+                                            >
                                                 Tayang di Web Publik
-                                            </span>
+                                            </Label>
                                             <span className="text-xs text-muted-foreground">
                                                 Dapat diakses seluruh pengunjung
                                             </span>
                                         </div>
                                         <Switch
+                                            id="post-publish-toggle"
                                             checked={
                                                 post.status === "published"
                                             }

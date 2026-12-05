@@ -5,15 +5,15 @@ import type { Achievement } from '@/types/achievement';
 import AchievementDetail from './components/achievement-detail';
 
 interface AchievementShowProps {
-    id: number;
+    achievement: Achievement;
 }
 
-export default function AchievementShow({ id }: AchievementShowProps) {
+export default function AchievementShow({ achievement }: AchievementShowProps) {
     return (
         <>
             <Head title="Detail Prestasi" />
             <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
-                <AchievementDetail id={id} />
+                <AchievementDetail achievement={achievement} />
             </div>
         </>
     );

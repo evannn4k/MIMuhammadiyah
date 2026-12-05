@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Dashboard\AchievementController\CreateAchievementController;
 use App\Http\Controllers\Dashboard\AchievementController\DeleteAchievementController;
+use App\Http\Controllers\Dashboard\AchievementController\TogglePublicationAchievementController;
 use App\Http\Controllers\Dashboard\AchievementController\UpdateAchievementController;
 use App\Http\Controllers\Dashboard\AchievementController\ViewAchievementController;
 use App\Http\Controllers\Dashboard\ContactMessageController\ViewContactMessageController;
@@ -99,6 +100,10 @@ Route::middleware(["auth", "verified"])->group(function () {
                 "{achievement}",
                 UpdateAchievementController::class,
             )->name("update");
+            Route::patch(
+                "{achievement}",
+                TogglePublicationAchievementController::class,
+            )->name("publication");
             Route::delete(
                 "{achievement}",
                 DeleteAchievementController::class,

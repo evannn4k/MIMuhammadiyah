@@ -14,7 +14,7 @@ export interface Achievement {
     image_path: string | null;
     slug: string;
     is_published: boolean;
-    achievement_year: number;
+    year: number;
     created_at: string;
     updated_at?: string;
 }
@@ -37,7 +37,7 @@ export interface AchievementFilters {
     category?: string;
     level?: string;
     recipient_type?: string;
-    achievement_year?: string;
+    year?: string;
     is_published?: string;
     sort?: string;
     direction?: "asc" | "desc";

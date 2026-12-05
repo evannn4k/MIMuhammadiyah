@@ -141,7 +141,7 @@ export default function GalleryFormModal({ modal }: GalleryFormModalProps) {
         {
             name: 'is_published',
             label: 'Tayang di Website Publik',
-            type: 'checkbox',
+            type: 'switch',
         },
     ];
 

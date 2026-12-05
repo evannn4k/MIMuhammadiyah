@@ -29,7 +29,9 @@ interface PostTableProps {
     updateQuery: (params: Record<string, any>) => void;
 }
 
-function getPostCategoryVariant(category?: string): "info" | "muted" | "warning" | "success" {
+function getPostCategoryVariant(
+    category?: string,
+): "info" | "muted" | "warning" | "success" {
     if (!category) return "muted";
     switch (category.toLowerCase()) {
         case "news":
@@ -104,7 +106,7 @@ export default function PostGrid({ data, query, updateQuery }: PostTableProps) {
                                                 {post.published_at ?? "-"}
                                             </CardDescription>
                                             <CardDescription className="text-xs">
-                                                {post.author?.name ?? ""}x`
+                                                {post.author?.name ?? ""}
                                             </CardDescription>
                                         </div>
                                     </CardContent>

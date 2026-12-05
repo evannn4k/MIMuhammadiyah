@@ -1,4 +1,5 @@
-import { Link } from "@inertiajs/react";
+import { Link, router } from "@inertiajs/react";
+import { useState } from "react";
 import {
     MoreHorizontal,
     Trophy,
@@ -16,6 +17,8 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
+import { Label } from "@/components/ui/label";
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -24,13 +27,6 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
-} from "@/components/ui/select";
 import {
     Table,
     TableBody,
@@ -71,7 +67,7 @@ function getCategoryIcon(category: string) {
 
 function getCategoryVariant(
     category: string,
-): "info" | "muted" | "warning" | "default" {
+): "info" | "muted" | "warning" | "success" | "default" {
     switch (category) {
         case "Akademik":
             return "info";
@@ -121,59 +117,6 @@ function getLevelVariant(level: string): "info" | "muted" {
     }
 }
 
-function getRecipientColor(type: string): string {
-    switch (type) {
-        case "student":
-            return "bg-blue-100 text-blue-700";
-        case "teacher":
-            return "bg-blue-500/10 text-blue-700";
-        case "school":
-            return "bg-green-50 text-green-700";
-        default:
-            return "bg-gray-100 text-gray-700";
-    }
-}
-
-function getRecipientIcon(type: string) {
-    switch (type) {
-        case "student":
-            return <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />;
-        case "teacher":
-            return <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />;
-        case "school":
-            return <span className="h-1.5 w-1.5 rounded-full bg-green-600" />;
-        default:
-            return <span className="h-1.5 w-1.5 rounded-full bg-gray-600" />;
-    }
-}
-
-function getRankIcon(rank: string) {
-    const lowerRank = rank.toLowerCase();
-    if (
-        lowerRank.includes("emas") ||
-        lowerRank.includes("gold") ||
-        lowerRank.includes("juara 1") ||
-        lowerRank.includes("champion")
-    ) {
-        return <Medal className="size-4 text-amber-500" />;
-    }
-    if (
-        lowerRank.includes("perak") ||
-        lowerRank.includes("silver") ||
-        lowerRank.includes("juara 2")
-    ) {
-        return <Medal className="size-4 text-gray-400" />;
-    }
-    if (
-        lowerRank.includes("perunggu") ||
-        lowerRank.includes("bronze") ||
-        lowerRank.includes("juara 3")
-    ) {
-        return <Medal className="size-4 text-amber-700" />;
-    }
-    return <Trophy className="size-4" />;
-}
-
 export default function AchievementTable({
     data,
     query,
@@ -181,6 +124,25 @@ export default function AchievementTable({
     onEdit,
     onDelete,
 }: AchievementTableProps) {
+    const [processingId, setProcessingId] = useState<number | null>(null);
+
+    const handleTogglePublish = (
+        achievement: Achievement,
+        checked: boolean,
+    ) => {
+        setProcessingId(achievement.id);
+        router.patch(
+            `/dashboard/prestasi/${achievement.id}`,
+            { is_published: checked },
+            {
+                preserveScroll: true,
+                onFinish: () => setProcessingId(null),
+            },
+        );
+    };
+
+    const existsData: boolean = Boolean(data.data && data.data.length > 0);
+
     return (
         <div className="overflow-hidden rounded-xl shadow-sm">
             <div className="w-full overflow-x-auto">
@@ -196,7 +158,7 @@ export default function AchievementTable({
                         </TableRow>
                     </TableHeader>
                     <TableBody className="divide-surface-container divide-y">
-                        {data.data && data.data.length > 0 ? (
+                        {existsData ? (
                             data.data.map((achievement: Achievement) => (
                                 <TableRow
                                     key={achievement.id}
@@ -205,7 +167,7 @@ export default function AchievementTable({
                                     <TableCell className="px-4 py-3">
                                         <div className="flex items-center gap-3">
                                             {achievement.image_url ? (
-                                                <div className="bg-surface-container relative h-12 w-12 flex-shrink-0 overflow-hidden rounded-lg border shadow-sm">
+                                                <div className="bg-surface-container relative aspect-[4/3] h-12 flex-shrink-0 overflow-hidden rounded-lg border shadow-sm">
                                                     <img
                                                         src={
                                                             achievement.image_url
@@ -215,7 +177,7 @@ export default function AchievementTable({
                                                     />
                                                 </div>
                                             ) : (
-                                                <div className="bg-surface-container flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg">
+                                                <div className="bg-surface-container flex aspect-[4/3] h-12 flex-shrink-0 items-center justify-center rounded-lg">
                                                     {getCategoryIcon(
                                                         achievement.category,
                                                     )}
@@ -224,9 +186,6 @@ export default function AchievementTable({
                                             <div className="flex min-w-0 flex-col">
                                                 <span className="font-headline-sm text-headline-sm truncate font-semibold text-foreground transition-colors group-hover:text-primary">
                                                     {achievement.title}
-                                                </span>
-                                                <span className="font-body-sm text-body-sm truncate text-muted-foreground">
-                                                    /prestasi/{achievement.slug}
                                                 </span>
                                                 <span className="font-label-sm text-label-sm mt-0.5 flex items-center gap-1 text-muted-foreground">
                                                     <MapPin className="size-3 text-muted-foreground" />
@@ -264,107 +223,82 @@ export default function AchievementTable({
                                         </div>
                                     </TableCell>
                                     <TableCell className="px-4 py-3">
-                                        <div className="flex items-center gap-2.5">
-                                            <span
-                                                className="flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold"
-                                                style={{
-                                                    backgroundColor:
-                                                        getRecipientColor(
-                                                            achievement.recipient_type,
-                                                        )
-                                                            .split(" ")[0]
-                                                            .replace(
-                                                                "bg-",
-                                                                "",
-                                                            ) + "10",
-                                                    color: getRecipientColor(
-                                                        achievement.recipient_type,
-                                                    )
-                                                        .split(" ")[1]
-                                                        .replace("text-", ""),
-                                                }}
-                                            >
-                                                {achievement.recipient_name.charAt(
-                                                    0,
-                                                )}
+                                        <div className="flex min-w-0 flex-col">
+                                            <span className="font-headline-sm text-headline-sm truncate font-medium text-foreground">
+                                                {achievement.recipient_name}
                                             </span>
-                                            <div className="flex min-w-0 flex-col">
-                                                <span className="font-headline-sm text-headline-sm truncate font-medium text-foreground">
-                                                    {achievement.recipient_name}
-                                                </span>
-                                                <span className="font-label-sm text-label-sm inline-flex items-center gap-1 text-muted-foreground">
-                                                    {getRecipientIcon(
-                                                        achievement.recipient_type,
-                                                    )}
-                                                    {achievement.recipient_class ??
-                                                        "—"}
-                                                </span>
-                                            </div>
+                                            <span className="font-label-sm text-label-sm inline-flex items-center gap-1 text-muted-foreground">
+                                                {achievement.recipient_type}
+                                            </span>
                                         </div>
                                     </TableCell>
                                     <TableCell className="px-4 py-3">
                                         <div className="flex flex-col">
                                             <span className="font-headline-sm text-headline-sm flex items-center gap-1 font-semibold text-foreground">
-                                                {getRankIcon(achievement.rank)}
                                                 {achievement.rank}
                                             </span>
                                             <span className="font-body-sm text-body-sm mt-0.5 text-muted-foreground">
                                                 {new Date(
-                                                    achievement.instituted_at,
+                                                    achievement.event_date,
                                                 ).toLocaleDateString("id-ID", {
                                                     day: "numeric",
                                                     month: "long",
                                                     year: "numeric",
                                                 })}
                                             </span>
-                                            <span className="font-label-sm text-label-sm text-muted-foreground">
-                                                Tahun{" "}
-                                                {achievement.achievement_year}
-                                            </span>
                                         </div>
                                     </TableCell>
                                     <TableCell className="px-4 py-3 text-center">
-                                        {achievement.is_published ? (
-                                            <>
-                                                <label className="relative inline-flex cursor-pointer items-center justify-center">
-                                                    <input
-                                                        checked
-                                                        className="peer sr-only"
-                                                        type="checkbox"
-                                                    />
-                                                    <div className="bg-surface-container-high peer h-5 w-9 rounded-full peer-checked:bg-green-500 peer-focus:outline-none after:absolute after:top-[2px] after:left-[2px] after:h-4 after:w-4 after:rounded-full after:bg-white after:transition-all after:content-[''] peer-checked:after:translate-x-full peer-checked:after:border-white" />
-                                                </label>
-                                                <div className="font-label-sm text-label-sm mt-0.5 font-medium text-green-600">
-                                                    Tayang Live
-                                                </div>
-                                            </>
-                                        ) : (
-                                            <>
-                                                <Badge
-                                                    variant="outline"
-                                                    className="bg-surface-container-high rounded-full px-2 py-0.5 text-muted-foreground"
+                                        <div
+                                            className="flex flex-col items-center gap-1"
+                                            onClick={(e) => e.stopPropagation()}
+                                        >
+                                            <div className="flex items-center gap-2">
+                                                <Switch
+                                                    id={`achievement-publish-${achievement.id}`}
+                                                    checked={
+                                                        achievement.is_published
+                                                    }
+                                                    disabled={
+                                                        processingId ===
+                                                        achievement.id
+                                                    }
+                                                    onCheckedChange={(
+                                                        checked,
+                                                    ) =>
+                                                        handleTogglePublish(
+                                                            achievement,
+                                                            checked,
+                                                        )
+                                                    }
+                                                />
+                                                <Label
+                                                    htmlFor={`achievement-publish-${achievement.id}`}
+                                                    className="text-xs text-muted-foreground cursor-pointer"
                                                 >
-                                                    Draft Arsip
-                                                </Badge>
-                                                <div className="font-label-sm text-label-sm mt-0.5 text-muted-foreground">
-                                                    Tidak Tampil
-                                                </div>
-                                            </>
-                                        )}
+                                                    {achievement.is_published
+                                                        ? "Tayang Live"
+                                                        : "Draft Arsip"}
+                                                </Label>
+                                            </div>
+                                        </div>
                                     </TableCell>
                                     <TableCell className="px-4 py-3 text-right">
                                         <div className="inline-flex items-center gap-1">
                                             <Button
                                                 variant="ghost"
                                                 size="icon"
-                                                onClick={() =>
-                                                    window.open(
-                                                        `/prestasi/${achievement.slug}`,
-                                                        "_blank",
-                                                    )
-                                                }
+                                                asChild
                                             >
-                                                <Eye className="size-4" />
+                                                <Link
+                                                    href={
+                                                        achievementShow(
+                                                            achievement.id,
+                                                        ).url
+                                                    }
+                                                >
+                                                    <Eye className="size-4" />
+                                                </Link>
                                             </Button>
                                             <DropdownMenu>
                                                 <DropdownMenuTrigger asChild>
@@ -433,11 +367,13 @@ export default function AchievementTable({
                     </TableBody>
                 </Table>
             </div>
-            <PaginationPage
-                updateQuery={updateQuery}
-                links={data.links}
-                meta={data.meta}
-            />
+            {existsData && (
+                <PaginationPage
+                    updateQuery={updateQuery}
+                    links={data.links}
+                    meta={data.meta}
+                />
+            )}
         </div>
     );
 }

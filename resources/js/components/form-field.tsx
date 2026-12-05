@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Switch } from "@/components/ui/switch";
 import {
     Select,
     SelectContent,
@@ -35,6 +36,7 @@ export interface FormFieldProps {
         | "select"
         | "date"
         | "checkbox"
+        | "switch"
         | "group";
     defaultValue?: string | number | readonly string[] | undefined | boolean;
     value?: string | number | readonly string[] | undefined | boolean;
@@ -80,7 +82,7 @@ export default function FormField({
 
     return (
         <Field className={cn("flex w-full flex-col gap-2", className)}>
-            {label && (
+            {label && type !== "checkbox" && type !== "switch" && (
                 <Label
                     htmlFor={name}
                     className={cn(invalid && "text-destructive")}
@@ -153,6 +155,26 @@ export default function FormField({
                         onCheckedChange={onCheckedChange}
                         disabled={disabled}
                         value="1"
+                        {...ariaProps}
+                    />
+                    <Label
+                        htmlFor={name}
+                        className="cursor-pointer select-none"
+                    >
+                        {label}
+                    </Label>
+                </div>
+            ) : type === "switch" ? (
+                <div className="flex items-center gap-2">
+                    <Switch
+                        id={name}
+                        name={name}
+                        checked={isControlled ? Boolean(value) : undefined}
+                        defaultChecked={
+                            !isControlled ? Boolean(defaultValue) : undefined
+                        }
+                        onCheckedChange={onCheckedChange}
+                        disabled={disabled}
                         {...ariaProps}
                     />
                     <Label

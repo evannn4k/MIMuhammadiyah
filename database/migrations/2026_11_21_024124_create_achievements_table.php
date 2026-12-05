@@ -35,7 +35,7 @@ return new class extends Migration {
             $table->year("year")->nullable()->index();
             $table->date("event_date")->nullable();
             $table->text("description")->nullable();
-            $table->string("iamge_path", 255)->nullable();
+            $table->string("image_path", 255)->nullable();
             $table->boolean("is_published")->default(true);
             $table->timestamps();
         });

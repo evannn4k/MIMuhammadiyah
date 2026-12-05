@@ -11,26 +11,41 @@ import {
     Users,
     User,
     Building2,
-} from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import type { Achievement } from '@/types/achievement';
+    BadgeCheck,
+    Link2,
+    Clock3,
+    Trash2,
+} from "lucide-react";
+import { router } from "@inertiajs/react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { DetailData } from "@/components/shared/detail-data";
+import DetailFieldWrapper from "@/components/detail-field-wrapper";
+import { useModal } from "@/hooks/use-modal";
+import { DeleteAlert } from "@/components/delete-alert";
+import {
+    deleteMethod,
+    index as achievementIndex,
+} from "@/routes/dashboard/achievement";
+import type { Achievement } from "@/types/achievement";
+import { formatDate } from "@/lib/utils";
 
 interface AchievementDetailProps {
-    id: string | number;
+    achievement: Achievement;
 }
 
 function getCategoryIcon(category: string) {
     switch (category) {
-        case 'Akademik':
+        case "Akademik":
             return <Trophy className="size-4" />;
-        case 'Non-Akademik':
+        case "Non-Akademik":
             return <Award className="size-4" />;
-        case 'Olahraga':
+        case "Olahraga":
             return <Medal className="size-4" />;
-        case 'Seni & Budaya':
+        case "Seni & Budaya":
             return <Star className="size-4" />;
-        case 'Keagamaan':
+        case "Keagamaan":
             return <ShieldCheck className="size-4" />;
         default:
             return <Trophy className="size-4" />;
@@ -39,34 +54,32 @@ function getCategoryIcon(category: string) {
 
 function getCategoryColor(category: string): string {
     switch (category) {
-        case 'Akademik':
-            return 'bg-blue-50 text-blue-700';
-        case 'Non-Akademik':
-            return 'bg-gray-100 text-gray-700';
-        case 'Olahraga':
-            return 'bg-orange-50 text-orange-700';
-        case 'Seni & Budaya':
-            return 'bg-purple-50 text-purple-700';
-        case 'Keagamaan':
-            return 'bg-green-50 text-green-700';
+        case "Akademik":
+            return "bg-blue-50 text-blue-700";
+        case "Non-Akademik":
+            return "bg-gray-100 text-gray-700";
+        case "Olahraga":
+            return "bg-orange-50 text-orange-700";
+        case "Seni & Budaya":
+            return "bg-purple-50 text-purple-700";
+        case "Keagamaan":
+            return "bg-green-50 text-green-700";
         default:
-            return 'bg-gray-50 text-gray-700';
+            return "bg-gray-50 text-gray-700";
     }
 }
 
 function getLevelIcon(level: string) {
     switch (level) {
-        case 'Internasional':
+        case "Internasional":
             return <Globe className="size-4" />;
-        case 'Nasional':
+        case "Nasional":
             return <Flag className="size-4" />;
-        case 'Provinsi':
+        case "Provinsi":
+        case "Kabupaten / Kota":
+        case "Kecamatan":
             return <MapPin className="size-4" />;
-        case 'Kabupaten / Kota':
-            return <MapPin className="size-4" />;
-        case 'Kecamatan':
-            return <MapPin className="size-4" />;
-        case 'Sekolah':
+        case "Sekolah":
             return <Award className="size-4" />;
         default:
             return <Award className="size-4" />;
@@ -75,332 +88,323 @@ function getLevelIcon(level: string) {
 
 function getLevelColor(level: string): string {
     switch (level) {
-        case 'Internasional':
-            return 'bg-blue-50 text-blue-700';
-        case 'Nasional':
-            return 'bg-blue-50 text-blue-700';
-        case 'Provinsi':
-            return 'bg-gray-100 text-gray-700';
-        case 'Kabupaten / Kota':
-            return 'bg-gray-100 text-gray-700';
-        case 'Kecamatan':
-            return 'bg-gray-100 text-gray-700';
-        case 'Sekolah':
-            return 'bg-gray-100 text-gray-700';
+        case "Internasional":
+        case "Nasional":
+            return "bg-blue-50 text-blue-700";
+        case "Provinsi":
+        case "Kabupaten / Kota":
+        case "Kecamatan":
+        case "Sekolah":
+            return "bg-gray-100 text-gray-700";
         default:
-            return 'bg-gray-50 text-gray-700';
+            return "bg-gray-50 text-gray-700";
     }
 }
 
 function getRecipientIcon(type: string) {
     switch (type) {
-        case 'student':
+        case "student":
             return <User className="size-4" />;
-        case 'teacher':
+        case "teacher":
             return <Users className="size-4" />;
-        case 'school':
+        case "school":
             return <Building2 className="size-4" />;
         default:
             return <User className="size-4" />;
     }
 }
 
-export default function AchievementDetail({ id }: AchievementDetailProps) {
-    // TODO(backend): props dari controller { achievement: Achievement }
-    const achievement: Achievement = {
-        id: typeof id === 'string' ? parseInt(id) : id,
-        title: 'Gold Medal International Physics Olympiad (IPhO) 2024',
-        slug: 'gold-medal-ipho-2024',
-        category: 'Akademik',
-        level: 'Internasional',
-        recipient_type: 'student',
-        recipient_name: 'Muhammad Arya Pratama',
-        recipient_class: 'Siswa (Kelas XII IPA 1)',
-        rank: 'Medali Emas',
-        instituted_at: '2024-07-18',
-        organizer: 'International Physics Association, Zurich',
-        image_url:
-            'https://lh3.googleusercontent.com/aida-public/AB6AXuDJQBFyZLlOZPHYq2grSm-0F4dZHtu4xtzIU35R3_4B1G2hxOZcrxZCdsWtRu8sB8BHWBjMXmLHQD7be5mmDxexxy_wXlsivMUBdvlyAqkoykVu52HsVEGa0YuxYG8XaRguKC_D65IbPpb9_svwku87ztoxhY8QXgmni40-YeNXG8DivtfT1Jf6H8SvnKevGJrAAVVyLRAqm9NEjsto-2YUvbiCJBzTZiKwGa8P93--',
-        is_published: true,
-        achievement_year: 2024,
-        created_at: '2024-07-19T10:00:00.000000Z',
+function getRecipientLabel(type: string): string {
+    switch (type) {
+        case "student":
+            return "Siswa";
+        case "teacher":
+            return "Guru";
+        case "school":
+            return "Sekolah";
+        default:
+            return type;
+    }
+}
+
+export default function AchievementDetail({
+    achievement,
+}: AchievementDetailProps) {
+    const modal = useModal();
+
+    const handleDelete = (item: Record<string, any>) => {
+        const id = item?.id ?? achievement.id;
+        router.delete(deleteMethod.url(id), {
+            preserveScroll: true,
+            preserveState: true,
+            onSuccess: () => {
+                modal.closeModal();
+            },
+        });
     };
 
-    return (
-        <div className="grid gap-6 lg:grid-cols-3">
-            {/* Visual Section */}
-            <Card className="lg:col-span-2">
-                <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                        <Trophy />
-                        Visual & Informasi Utama
-                    </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                    {achievement.image_url ? (
-                        <div className="relative aspect-video overflow-hidden rounded-xl border">
-                            <img
-                                src={achievement.image_url}
-                                alt={achievement.title}
-                                className="h-full w-full object-cover"
-                            />
-                        </div>
-                    ) : null}
+    const eventDate = formatDate(achievement.event_date);
+    const createdAt = formatDate(achievement.created_at);
+    const updatedAt = achievement.updated_at
+        ? formatDate(achievement.updated_at)
+        : null;
 
-                    <div className="space-y-4">
-                        <div className="flex flex-wrap items-center gap-3">
-                            <Badge
-                                variant="outline"
-                                className={getCategoryColor(
-                                    achievement.category,
-                                )}
-                            >
-                                <span className="flex items-center gap-1">
-                                    {getCategoryIcon(achievement.category)}
-                                    {achievement.category}
-                                </span>
-                            </Badge>
-                            <Badge
-                                variant="outline"
-                                className={getLevelColor(achievement.level)}
-                            >
-                                <span className="flex items-center gap-1">
-                                    {getLevelIcon(achievement.level)}
-                                    {achievement.level}
-                                </span>
-                            </Badge>
-                            {achievement.is_published ? (
-                                <Badge
-                                    variant="default"
-                                    className="bg-green-50 text-green-700"
-                                >
-                                    Tayang Live
-                                </Badge>
-                            ) : (
+    return (
+        <>
+            <div className="grid gap-6 lg:grid-cols-3">
+                <Card className="lg:col-span-2">
+                    <CardHeader>
+                        <CardTitle className="flex items-center gap-2 text-base">
+                            <Trophy className="size-5 text-primary" />
+                            Visual & Informasi Utama
+                        </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-6">
+                        {achievement.image_url ? (
+                            <div className="relative aspect-video overflow-hidden rounded-lg border bg-muted/30">
+                                <img
+                                    src={achievement.image_url}
+                                    alt={achievement.title}
+                                    className="h-full w-full object-cover"
+                                />
+                            </div>
+                        ) : null}
+
+                        <div className="space-y-4">
+                            <div className="flex flex-wrap items-center gap-2">
                                 <Badge
                                     variant="outline"
-                                    className="bg-surface-container-high text-muted-foreground"
+                                    className={getCategoryColor(
+                                        achievement.category,
+                                    )}
                                 >
-                                    Draft Arsip
+                                    <span className="flex items-center gap-1">
+                                        {getCategoryIcon(achievement.category)}
+                                        {achievement.category}
+                                    </span>
                                 </Badge>
-                            )}
-                        </div>
-
-                        <h3 className="text-2xl font-bold text-foreground">
-                            {achievement.title}
-                        </h3>
-
-                        <div className="flex flex-wrap gap-4 border-t pt-2">
-                            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                                <Calendar className="size-4" />
-                                {new Date(
-                                    achievement.instituted_at,
-                                ).toLocaleDateString('id-ID', {
-                                    day: 'numeric',
-                                    month: 'long',
-                                    year: 'numeric',
-                                })}
-                            </div>
-
-                            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                                <Trophy className="size-4" />
-                                {achievement.rank}
-                            </div>
-
-                            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                                <MapPin className="size-4" />
-                                {achievement.organizer}
-                            </div>
-                        </div>
-
-                        <div className="flex items-center gap-2 pt-2 text-sm text-muted-foreground">
-                            <span className="font-medium text-foreground">
-                                URL Publik:
-                            </span>
-                            <code className="bg-surface-container rounded px-2 py-1 font-mono text-xs">
-                                /prestasi/{achievement.slug}
-                            </code>
-                        </div>
-                    </div>
-                </CardContent>
-            </Card>
-
-            {/* Detail Section */}
-            <div className="grid gap-4 lg:grid-cols-1">
-                <Card>
-                    <CardHeader>
-                        <CardTitle className="text-sm text-muted-foreground">
-                            Kategori & Tingkat
-                        </CardTitle>
-                    </CardHeader>
-                    <CardContent className="space-y-3">
-                        <div className="flex items-center gap-2">
-                            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
-                                {getCategoryIcon(achievement.category)}
-                            </div>
-                            <div>
-                                <p className="font-medium">
-                                    {achievement.category}
-                                </p>
-                                <p className="text-xs text-muted-foreground">
-                                    Kategori prestasi
-                                </p>
-                            </div>
-                        </div>
-                        <div className="flex items-center gap-2">
-                            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
-                                {getLevelIcon(achievement.level)}
-                            </div>
-                            <div>
-                                <p className="font-medium">
-                                    {achievement.level}
-                                </p>
-                                <p className="text-xs text-muted-foreground">
-                                    Tingkat kompetisi
-                                </p>
-                            </div>
-                        </div>
-                        <div className="flex items-center gap-2">
-                            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gray-100 text-gray-600">
-                                <Calendar className="size-4" />
-                            </div>
-                            <div>
-                                <p className="font-medium">
-                                    Tahun {achievement.achievement_year}
-                                </p>
-                                <p className="text-xs text-muted-foreground">
-                                    Tahun capaian
-                                </p>
-                            </div>
-                        </div>
-                    </CardContent>
-                </Card>
-
-                <Card>
-                    <CardHeader>
-                        <CardTitle className="text-sm text-muted-foreground">
-                            Penerima Prestasi
-                        </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <div className="flex items-start gap-3">
-                            <div className="bg-surface-container flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg">
-                                {getRecipientIcon(achievement.recipient_type)}
-                            </div>
-                            <div>
-                                <p className="font-medium">
-                                    {achievement.recipient_name}
-                                </p>
-                                <p className="text-sm text-muted-foreground">
-                                    {achievement.recipient_class ?? '—'}
-                                </p>
-                                <p className="mt-1 text-xs text-muted-foreground capitalize">
-                                    {achievement.recipient_type}
-                                </p>
-                            </div>
-                        </div>
-                    </CardContent>
-                </Card>
-
-                <Card>
-                    <CardHeader>
-                        <CardTitle className="text-sm text-muted-foreground">
-                            Peringkat & Penyelenggara
-                        </CardTitle>
-                    </CardHeader>
-                    <CardContent className="space-y-2">
-                        <div>
-                            <p className="text-xs text-muted-foreground">
-                                Peringkat
-                            </p>
-                            <p className="flex items-center gap-1 font-medium">
-                                <Trophy className="size-4 text-amber-500" />
-                                {achievement.rank}
-                            </p>
-                        </div>
-                        <div>
-                            <p className="text-xs text-muted-foreground">
-                                Penyelenggara
-                            </p>
-                            <p className="flex items-center gap-1 font-medium">
-                                <MapPin className="size-3 text-muted-foreground" />
-                                {achievement.organizer}
-                            </p>
-                        </div>
-                    </CardContent>
-                </Card>
-
-                <Card>
-                    <CardHeader>
-                        <CardTitle className="text-sm text-muted-foreground">
-                            Tanggal & Status
-                        </CardTitle>
-                    </CardHeader>
-                    <CardContent className="space-y-2">
-                        <div>
-                            <p className="text-xs text-muted-foreground">
-                                Tanggal Capaian
-                            </p>
-                            <p className="flex items-center gap-1 font-medium">
-                                <Calendar className="size-3 text-muted-foreground" />
-                                {new Date(
-                                    achievement.instituted_at,
-                                ).toLocaleDateString('id-ID', {
-                                    day: 'numeric',
-                                    month: 'long',
-                                    year: 'numeric',
-                                })}
-                            </p>
-                        </div>
-                        <div>
-                            <p className="text-xs text-muted-foreground">
-                                Status Publikasi
-                            </p>
-                            <p className="font-medium">
+                                <Badge
+                                    variant="outline"
+                                    className={getLevelColor(achievement.level)}
+                                >
+                                    <span className="flex items-center gap-1">
+                                        {getLevelIcon(achievement.level)}
+                                        {achievement.level}
+                                    </span>
+                                </Badge>
                                 {achievement.is_published ? (
-                                    <Badge
-                                        variant="default"
-                                        className="bg-green-50 text-green-700"
-                                    >
+                                    <Badge className="bg-emerald-50 text-emerald-700 hover:bg-emerald-50">
                                         Tayang Live
                                     </Badge>
                                 ) : (
-                                    <Badge
-                                        variant="outline"
-                                        className="bg-surface-container-high text-muted-foreground"
-                                    >
+                                    <Badge variant="secondary">
                                         Draft Arsip
                                     </Badge>
                                 )}
-                            </p>
+                            </div>
+
+                            <div className="space-y-2">
+                                <h2 className="text-2xl font-semibold tracking-tight text-foreground">
+                                    {achievement.title}
+                                </h2>
+                                {achievement.description ? (
+                                    <p className="text-sm leading-relaxed text-muted-foreground">
+                                        {achievement.description}
+                                    </p>
+                                ) : null}
+                            </div>
+
+                            <div className="flex flex-wrap gap-x-6 gap-y-2 border-t pt-4 text-sm text-muted-foreground">
+                                <span className="flex items-center gap-2">
+                                    <Calendar className="size-4" />
+                                    {eventDate}
+                                </span>
+                                <span className="flex items-center gap-2">
+                                    <Trophy className="size-4" />
+                                    {achievement.rank}
+                                </span>
+                                <span className="flex items-center gap-2">
+                                    <MapPin className="size-4" />
+                                    {achievement.organizer}
+                                </span>
+                            </div>
+
+                            <div className="pt-2">
+                                <DetailFieldWrapper cols={1}>
+                                    <DetailData
+                                        title="Kategori"
+                                        value={
+                                            <Badge
+                                                variant="outline"
+                                                className={getCategoryColor(
+                                                    achievement.category,
+                                                )}
+                                            >
+                                                {achievement.category}
+                                            </Badge>
+                                        }
+                                    />
+                                    <DetailData
+                                        title="Tingkat"
+                                        value={
+                                            <Badge
+                                                variant="outline"
+                                                className={getLevelColor(
+                                                    achievement.level,
+                                                )}
+                                            >
+                                                {achievement.level}
+                                            </Badge>
+                                        }
+                                    />
+                                </DetailFieldWrapper>
+                                <DetailFieldWrapper cols={2}>
+                                    <DetailData
+                                        title="Tahun Capaian"
+                                        value={
+                                            <span className="text-base font-semibold">
+                                                {achievement.year}
+                                            </span>
+                                        }
+                                    />
+                                    <DetailData
+                                        title="Tanggal Capaian"
+                                        value={
+                                            <span className="text-base font-semibold">
+                                                {eventDate}
+                                            </span>
+                                        }
+                                    />
+                                </DetailFieldWrapper>
+                                <DetailFieldWrapper cols={1}>
+                                    <DetailData
+                                        title="Peringkat"
+                                        value={
+                                            <span className="text-base font-semibold">
+                                                {achievement.rank}
+                                            </span>
+                                        }
+                                    />
+                                    <DetailData
+                                        title="Penyelenggara"
+                                        value={
+                                            <span className="text-base font-semibold">
+                                                {achievement.organizer}
+                                            </span>
+                                        }
+                                    />
+                                </DetailFieldWrapper>
+                            </div>
                         </div>
                     </CardContent>
                 </Card>
 
-                <Card>
-                    <CardHeader>
-                        <CardTitle className="text-sm text-muted-foreground">
-                            Dibuat Pada
-                        </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <div className="flex items-start gap-2">
-                            <Calendar className="mt-1 size-4 flex-shrink-0 text-muted-foreground" />
-                            <p className="font-medium">
-                                {new Date(
-                                    achievement.created_at,
-                                ).toLocaleDateString('id-ID', {
-                                    day: 'numeric',
-                                    month: 'long',
-                                    year: 'numeric',
-                                    hour: '2-digit',
-                                    minute: '2-digit',
-                                })}
+                <div className="space-y-6 lg:col-span-1">
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="text-base">
+                                Penerima & Publikasi
+                            </CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <DetailFieldWrapper cols={1}>
+                                <DetailData
+                                    title="Tipe Penerima"
+                                    icon={getRecipientIcon(
+                                        achievement.recipient_type,
+                                    )}
+                                    value={
+                                        <span className="text-base font-semibold">
+                                            {getRecipientLabel(
+                                                achievement.recipient_type,
+                                            )}
+                                        </span>
+                                    }
+                                />
+                                <DetailData
+                                    title="Nama Penerima"
+                                    icon={<BadgeCheck className="size-4" />}
+                                    value={
+                                        <span className="text-base font-semibold">
+                                            {achievement.recipient_name}
+                                        </span>
+                                    }
+                                />
+                            </DetailFieldWrapper>
+                            <DetailFieldWrapper cols={1}>
+                                <DetailData
+                                    title="URL Publik"
+                                    icon={<Link2 className="size-4" />}
+                                    value={
+                                        <code className="rounded bg-muted px-2 py-1 font-mono text-xs text-foreground">
+                                            /prestasi/{achievement.slug}
+                                        </code>
+                                    }
+                                />
+                            </DetailFieldWrapper>
+                            <DetailFieldWrapper cols={1}>
+                                <DetailData
+                                    title="Dibuat Pada"
+                                    icon={<Clock3 className="size-4" />}
+                                    value={
+                                        <span className="text-base font-semibold">
+                                            {createdAt}
+                                        </span>
+                                    }
+                                />
+                                {updatedAt ? (
+                                    <DetailData
+                                        title="Diperbarui Pada"
+                                        icon={<Clock3 className="size-4" />}
+                                        value={
+                                            <span className="text-base font-semibold">
+                                                {updatedAt}
+                                            </span>
+                                        }
+                                    />
+                                ) : null}
+                            </DetailFieldWrapper>
+                        </CardContent>
+                    </Card>
+
+                    <Card className="border-destructive/20 bg-destructive/5">
+                        <CardHeader>
+                            <CardTitle className="flex items-center gap-2 text-base text-destructive">
+                                <Trash2 className="size-5" />
+                                Hapus Prestasi
+                            </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                            <p className="text-xs text-muted-foreground">
+                                Tindakan ini akan menghapus data prestasi secara
+                                permanen dari sistem. Pastikan Anda benar-benar
+                                ingin menghapusnya.
                             </p>
-                        </div>
-                    </CardContent>
-                </Card>
+                            <Button
+                                type="button"
+                                variant="destructive"
+                                className="w-full gap-2"
+                                onClick={() =>
+                                    modal.openDelete({
+                                        id: achievement.id,
+                                        title: achievement.title,
+                                    })
+                                }
+                            >
+                                <Trash2 className="size-4" />
+                                Hapus Prestasi Ini
+                            </Button>
+                        </CardContent>
+                    </Card>
+                </div>
             </div>
-        </div>
+
+            <DeleteAlert
+                modal={modal}
+                title="Hapus Prestasi"
+                description={`Anda yakin ingin menghapus prestasi "${achievement.title}"? Tindakan ini tidak dapat dibatalkan.`}
+                handleDelete={handleDelete}
+            />
+        </>
     );
 }

@@ -30,12 +30,6 @@ class CreateAchievementController extends Controller
                 unset($credentials["image_path"]);
             }
 
-            if ($credentials["event_date"]) {
-                $credentials["year"] = Carbon::parse(
-                    $credentials["event_date"],
-                )->year;
-            }
-
             Achievement::create($credentials);
 
             return redirect()

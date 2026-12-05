@@ -218,7 +218,7 @@ export default function AchievementFormModal({
         {
             name: "is_published",
             label: "Publikasikan di Website Utama",
-            type: "checkbox",
+            type: "switch",
             className: "pt-2",
         },
     ];
