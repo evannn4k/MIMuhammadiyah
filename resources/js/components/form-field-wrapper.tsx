@@ -7,7 +7,7 @@ interface FormFieldWrapperProps {
     className?: string;
 }
 
-export default function FormFieldWrapper({
+export function FormFieldWrapper({
     children,
     cols = 1,
     className,

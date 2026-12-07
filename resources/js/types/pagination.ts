@@ -1,4 +1,4 @@
-export interface PaginationLink {
+ export interface PaginationLink {
     url: string | null;
     label: string;
     active: boolean;

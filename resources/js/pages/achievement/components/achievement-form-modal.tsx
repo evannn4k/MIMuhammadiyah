@@ -11,7 +11,7 @@ import {
     DialogTitle,
 } from "@/components/ui/dialog";
 import FormField from "@/components/form-field";
-import FormFieldWrapper from "@/components/form-field-wrapper";
+import { FormFieldWrapper } from "@/components/form-field-wrapper";
 import type { useModalType } from "@/types/modal";
 import type { Achievement } from "@/types/achievement";
 import { Image as ImageIcon } from "lucide-react";

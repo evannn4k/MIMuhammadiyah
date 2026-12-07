@@ -1,8 +1,6 @@
-'use client';
-
-import { useForm } from '@inertiajs/react';
-import type { ComponentProps } from 'react';
-import { Button } from '@/components/ui/button';
+import { useForm } from "@inertiajs/react";
+import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
 import {
     Dialog,
     DialogContent,
@@ -10,41 +8,22 @@ import {
     DialogFooter,
     DialogHeader,
     DialogTitle,
-} from '@/components/ui/dialog';
-import FormField from '@/components/form-field';
-import FormFieldWrapper from '@/components/form-field-wrapper';
-import type { useModalType } from '@/types/modal';
-import type { GalleryItem } from '@/types/gallery';
-
-type FieldConfig = ComponentProps<typeof FormField>;
-
-const categories = [
-    { label: 'Seni & Budaya', value: 'Seni & Budaya' },
-    { label: 'Ekstrakurikuler', value: 'Ekstrakurikuler' },
-    { label: 'Upacara & Resmi', value: 'Upacara & Resmi' },
-    { label: 'Kunjungan Edukasi', value: 'Kunjungan Edukasi' },
-    { label: 'Kepemimpinan', value: 'Kepemimpinan' },
-    { label: 'Fasilitas Sekolah', value: 'Fasilitas Sekolah' },
-];
-
-const formats = [
-    { label: 'JPG / JPEG', value: 'JPG / JPEG' },
-    { label: 'PNG', value: 'PNG' },
-    { label: 'WebP', value: 'WebP' },
-];
-
-const statuses = [
-    { label: 'Tampil Publik', value: 'Tampil Publik' },
-    { label: 'Draft Lampiran', value: 'Draft Lampiran' },
-    { label: 'Terarsip', value: 'Terarsip' },
-];
-
-const periods = [
-    { label: 'TA 2024/2025', value: 'TA 2024/2025' },
-    { label: 'TA 2023/2024', value: 'TA 2023/2024' },
-    { label: 'TA 2022/2023', value: 'TA 2022/2023' },
-    { label: 'Semua Periode', value: 'Semua Periode' },
-];
+} from "@/components/ui/dialog";
+import { FormFieldWrapper } from "@/components/form-field-wrapper";
+import FormField from "@/components/form-field";
+import { Switch } from "@/components/ui/switch";
+import { Label } from "@/components/ui/label";
+import type { useModalType } from "@/types/modal";
+import type {
+    GalleryCategory,
+    GalleryFormData,
+    Gallery,
+} from "@/types/gallery";
+import { Upload, Image as ImageIcon, Calendar, Save } from "lucide-react";
+import { AspectRatio } from "@/components/ui/aspect-ratio";
+import { create, update } from "@/routes/dashboard/gallery";
+import { Card, CardContent } from "@/components/ui/card";
+import { Spinner } from "@/components/ui/spinner";
 
 interface GalleryFormModalProps {
     modal: useModalType;
@@ -52,8 +31,10 @@ interface GalleryFormModalProps {
 
 export default function GalleryFormModal({ modal }: GalleryFormModalProps) {
     const { isOpen, closeModal } = modal;
-    const isEdit = isOpen('edit');
-    const data = (modal.data ?? null) as GalleryItem | null;
+    const isEdit = isOpen("edit");
+    const data = (modal.data ?? null) as Gallery | null;
+
+    const [previewImage, setPreviewImage] = useState<string | null>(null);
 
     const {
         data: form,
@@ -63,149 +44,181 @@ export default function GalleryFormModal({ modal }: GalleryFormModalProps) {
         processing,
         errors,
         reset,
-    } = useForm({
-        title: data?.title ?? '',
-        category: data?.category ?? '',
-        format: data?.format ?? '',
-        status: data?.status ?? '',
-        period: data?.period ?? '',
-        file_size: data?.file_size ?? '',
-        dimensions: data?.dimensions ?? '',
-        uploaded_by: data?.uploaded_by ?? '',
-        uploaded_at: data?.uploaded_at ?? '',
-        image_url: data?.image_url ?? '',
+        clearErrors,
+    } = useForm<GalleryFormData>({
+        caption: data?.caption ?? "",
+        category: data?.category ?? "",
+        taken_at: data?.taken_at ?? "",
         is_published: data?.is_published ?? false,
+        image_path: null,
     });
 
-    const fields: FieldConfig[] = [
-        {
-            name: 'title',
-            label: 'Nama Berkas',
-            className: 'sm:col-span-2',
-            placeholder: 'Contoh: Hari_Pahlawan_Pentas_Budaya_01.jpg',
-        },
-        {
-            name: 'category',
-            label: 'Kategori',
-            type: 'select',
-            options: categories,
-            placeholder: 'Pilih kategori',
-        },
-        {
-            name: 'format',
-            label: 'Format',
-            type: 'select',
-            options: formats,
-            placeholder: 'Pilih format',
-        },
-        {
-            name: 'status',
-            label: 'Status',
-            type: 'select',
-            options: statuses,
-            placeholder: 'Pilih status',
-        },
-        {
-            name: 'period',
-            label: 'Periode',
-            type: 'select',
-            options: periods,
-            placeholder: 'Pilih periode',
-        },
-        {
-            name: 'file_size',
-            label: 'Ukuran File',
-            placeholder: 'Contoh: 2.8 MB',
-        },
-        {
-            name: 'dimensions',
-            label: 'Dimensi',
-            placeholder: 'Contoh: 1920 × 1080 px',
-        },
-        {
-            name: 'uploaded_by',
-            label: 'Diunggah Oleh',
-            placeholder: 'Nama petugas/uploader',
-        },
-        {
-            name: 'uploaded_at',
-            label: 'Tanggal Unggah',
-            type: 'date',
-            placeholder: 'YYYY-MM-DD',
-        },
-        {
-            name: 'image_url',
-            label: 'URL Gambar',
-            placeholder: 'https://example.com/foto.jpg',
-        },
-        {
-            name: 'is_published',
-            label: 'Tayang di Website Publik',
-            type: 'switch',
-        },
-    ];
+    useEffect(() => {
+        if (data) {
+            setData({
+                caption: data.caption ?? "",
+                category: data.category ?? "",
+                taken_at: data.taken_at ?? "",
+                is_published: data.is_published ?? false,
+                image_path: null,
+            });
 
-    const createAction = '/dashboard/galeri';
-    const updateAction = (id: number) => `/dashboard/galeri/${id}`;
+            if (data?.image_url) {
+                setPreviewImage(data?.image_url);
+            }
+        } else {
+            reset();
+            setPreviewImage(null);
+        }
+    }, [modal.data]);
+
+    const handleImageChange = (file: File | null) => {
+        if (!file) {
+            return;
+        }
+
+        if (previewImage) {
+            URL.revokeObjectURL(previewImage);
+        }
+
+        setData("image_path", file as any);
+        setPreviewImage(URL.createObjectURL(file));
+    };
+
+    const handleStatusChange = (value: boolean) => {
+        setData("is_published", value);
+    };
 
     const submit = (e: React.FormEvent) => {
         e.preventDefault();
-        const action = isEdit && data ? updateAction(data.id) : createAction;
 
-        if (isEdit) {
-            put(action, {
-                onBefore: () => false,
-                preserveScroll: true,
-                preserveState: true,
-                onSuccess: () => closeModal(),
-            });
-        } else {
-            post(action, {
-                onBefore: () => false,
-                preserveScroll: true,
-                preserveState: true,
-                onSuccess: () => closeModal(),
-            });
-        }
-        closeModal();
+        const actionUrl = isEdit && data ? update.url(data.id) : create.url();
+
+        const submitFn = isEdit ? put : post;
+
+        submitFn(actionUrl, {
+            preserveScroll: true,
+            preserveState: true,
+            onSuccess: () => {
+                clearErrors();
+                closeModal();
+            },
+        });
     };
+
+    const categories = [
+        { label: "Ekstrakurikuler", value: "ekstrakurikuler" },
+        { label: "Event", value: "event" },
+        { label: "Akademik", value: "akademik" },
+        { label: "Keagamaan", value: "keagamaan" },
+        { label: "Lainnya", value: "lainnya" },
+    ];
+
+    console.log(data);
 
     return (
         <Dialog
-            key={data?.id ?? 'create'}
-            open={isOpen('create') || isOpen('edit')}
+            key={data?.id ?? "create"}
+            open={isOpen("create") || isOpen("edit")}
             onOpenChange={closeModal}
         >
             <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
                 <DialogHeader>
                     <DialogTitle>
                         {isEdit
-                            ? 'Edit Lampiran Foto'
-                            : 'Tambah Lampiran Foto Baru'}
+                            ? "Edit Lampiran Foto"
+                            : "Tambah Lampiran Foto Baru"}
                     </DialogTitle>
                     <DialogDescription>
                         {isEdit
-                            ? 'Perbarui data lampiran foto & dokumentasi di bawah ini.'
-                            : 'Lengkapi data lampiran foto baru di bawah ini.'}
+                            ? "Perbarui data lampiran foto & dokumentasi di bawah ini."
+                            : "Lengkapi data lampiran foto baru di bawah ini."}
                     </DialogDescription>
                 </DialogHeader>
                 <form onSubmit={submit}>
-                    <FormFieldWrapper cols={2}>
-                        {fields.map((field) => (
-                            <FormField
-                                key={field.name}
-                                {...field}
-                                value={form[field.name as keyof typeof form]}
-                                onChange={(val) =>
-                                    setData(field.name as any, val)
-                                }
-                                onCheckedChange={(checked) =>
-                                    setData(field.name as any, checked)
-                                }
-                                error={(errors as any)[field.name]}
-                            />
-                        ))}
+                    <FormFieldWrapper>
+                        <Card className="p-2">
+                            <CardContent className="p-0">
+                                <AspectRatio ratio={16 / 9}>
+                                    {previewImage ? (
+                                        <img
+                                            src={previewImage}
+                                            alt={data?.caption}
+                                            className="h-full w-full object-cover rounded-lg"
+                                        />
+                                    ) : (
+                                        <div className="flex h-full flex-col items-center justify-center gap-2 text-slate-400 dark:text-slate-500">
+                                            <ImageIcon className="size-8" />
+                                            <span className="text-sm">
+                                                Belum ada gambar sampul
+                                            </span>
+                                        </div>
+                                    )}
+                                </AspectRatio>
+                            </CardContent>
+                        </Card>
+
+                        <FormField
+                            name="image_path"
+                            type="file"
+                            label="Gambar Foto"
+                            onChange={(val) =>
+                                handleImageChange(val as File | null)
+                            }
+                            error={errors.image_path}
+                            description="Unggah gambar JPG/WEBP/MAXIMUN 5MB"
+                        />
                     </FormFieldWrapper>
+
+                    <FormFieldWrapper cols={2} className="space-y-4">
+                        <FormField
+                            name="caption"
+                            type="text"
+                            label="Keterangan Foto"
+                            placeholder="Masukkan keterangan foto..."
+                            value={form.caption}
+                            onChange={(v) =>
+                                setData("caption", String(v ?? ""))
+                            }
+                            error={errors.caption}
+                        />
+                        <FormField
+                            name="category"
+                            type="select"
+                            label="Kategori"
+                            placeholder="Pilih kategori..."
+                            value={form.category}
+                            options={categories}
+                            onChange={(v) =>
+                                setData(
+                                    "category",
+                                    String(v ?? "") as GalleryCategory,
+                                )
+                            }
+                            error={errors.category}
+                        />
+                        <FormField
+                            name="taken_at"
+                            type="date"
+                            label="Tanggal Pengambilan"
+                            placeholder="Pilih tanggal"
+                            value={form.taken_at}
+                            onChange={(v) =>
+                                setData("taken_at", String(v ?? ""))
+                            }
+                            error={errors.taken_at}
+                        />
+                        <FormField
+                            name="is_published"
+                            type="switch"
+                            label="Status Publikasi"
+                            description="Tampilkan foto ini di halaman publik"
+                            value={form.is_published}
+                            onCheckedChange={handleStatusChange}
+                            error={errors.is_published}
+                        />
+                    </FormFieldWrapper>
+
                     <DialogFooter>
                         <Button
                             type="button"
@@ -215,11 +228,8 @@ export default function GalleryFormModal({ modal }: GalleryFormModalProps) {
                             Batal
                         </Button>
                         <Button type="submit" disabled={processing}>
-                            {processing
-                                ? 'Menyimpan...'
-                                : isEdit
-                                  ? 'Simpan'
-                                  : 'Tambah'}
+                            {processing ? <Spinner /> : <Save />}
+                            Simpan
                         </Button>
                     </DialogFooter>
                 </form>

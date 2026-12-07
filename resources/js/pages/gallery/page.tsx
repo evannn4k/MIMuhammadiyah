@@ -1,50 +1,40 @@
-import { Head, router } from '@inertiajs/react';
-import { dashboard } from '@/routes';
-import { useModal } from '@/hooks/use-modal';
-import { useQueryParams } from '@/hooks/use-query-params';
-import { queryMock, mockSummary } from './mock';
-import type {
-    GalleryItem,
-    GalleryFilters,
-    GallerySummary,
-} from '@/types/gallery';
-import GalleryHeaderSection from './components/gallery-header-section';
-import GalleryCardSummary from './components/gallery-card-summary';
-import GalleryToolbar from './components/gallery-toolbar';
-import GalleryGrid from './components/gallery-grid';
-import GalleryFormModal from './components/gallery-form-modal';
-import GalleryDeleteModal from './components/gallery-delete-modal';
+import { Head, router } from "@inertiajs/react";
+import { dashboard } from "@/routes";
+import { useModal } from "@/hooks/use-modal";
+import { useQueryParams } from "@/hooks/use-query-params";
+import GalleryFormModal from "./components/gallery-form-modal";
+import GalleryDeleteModal from "./components/gallery-delete-modal";
 import {
     index as galleryIndex,
     show as galleryShow,
-} from '@/routes/dashboard/gallery';
+} from "@/routes/dashboard/gallery";
+import { Button } from "@/components/ui/button";
+import GalleryToolbar from "./components/gallery-toolbar";
+import GalleryGrid from "./components/gallery-grid";
+import { LaravelPagination } from "@/types/pagination";
+import { Gallery } from "@/types/gallery";
+import { Plus } from "lucide-react";
 
 interface GalleryPageProps {
-    filters: GalleryFilters;
+    data: LaravelPagination<Gallery>;
+    filters: Record<string, any>;
 }
 
-export default function GalleryPage({ filters }: GalleryPageProps) {
+export default function GalleryPage({ data, filters }: GalleryPageProps) {
     const modal = useModal();
     const indexUrl = galleryIndex.url({});
     const { query, updateQuery } = useQueryParams(indexUrl, filters);
 
-    const LaravelPaginationData = queryMock(query);
-
-    const handleEdit = (item: GalleryItem) => {
+    const handleEdit = (item: any) => {
         modal.openEdit(item);
     };
 
-    const handleDelete = (item: GalleryItem) => {
+    const handleDelete = (item: any) => {
         modal.openDelete(item);
     };
 
-    const handleView = (item: GalleryItem) => {
+    const handleView = (item: any) => {
         router.visit(galleryShow({ gallery: item.id }).url);
-    };
-
-    const handleBulkUpload = () => {
-        // TODO(backend): implement bulk upload
-        console.log('Bulk upload');
     };
 
     return (
@@ -54,24 +44,33 @@ export default function GalleryPage({ filters }: GalleryPageProps) {
             <GalleryDeleteModal modal={modal} />
 
             <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
-                <GalleryHeaderSection
-                    onBulkUpload={handleBulkUpload}
-                    onCreate={modal.openCreate}
-                />
+                <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+                    <div className="space-y-1">
+                        <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+                            Manajemen Lampiran Foto & Dokumentasi
+                        </h1>
+                        <p className="text-sm leading-relaxed text-muted-foreground">
+                            Kelola lampiran foto, arsip berkas visual
+                            dokumentasi kegiatan, dan aset gambar publikasi
+                            sekolah tanpa sistem galeri/album bertingkat.
+                        </p>
+                    </div>
+                    <div className="flex flex-wrap items-center justify-end gap-2 self-start md:self-auto">
+                        <Button
+                            onClick={() => {
+                                modal.openCreate();
+                            }}
+                        >
+                            <Plus />
+                            Tambah Foto
+                        </Button>
+                    </div>
+                </div>
 
-                <GalleryCardSummary summary={mockSummary()} />
-
-                <GalleryToolbar
-                    query={{
-                        ...query,
-                        data: LaravelPaginationData.data,
-                        meta: LaravelPaginationData.meta,
-                    }}
-                    updateQuery={updateQuery}
-                />
+                <GalleryToolbar query={query} updateQuery={updateQuery} />
 
                 <GalleryGrid
-                    data={LaravelPaginationData}
+                    data={data}
                     query={query}
                     updateQuery={updateQuery}
                     onEdit={handleEdit}
@@ -86,11 +85,11 @@ export default function GalleryPage({ filters }: GalleryPageProps) {
 GalleryPage.layout = {
     breadcrumbs: [
         {
-            title: 'Dashboard',
+            title: "Dashboard",
             href: dashboard().url,
         },
         {
-            title: 'Manajemen Lampiran Foto & Dokumentasi',
+            title: "Manajemen Lampiran Foto & Dokumentasi",
             href: galleryIndex().url,
         },
     ],

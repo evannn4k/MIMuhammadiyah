@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('image_path', 255);
             $table->unsignedInteger('sort_order')->default(0);
             $table->boolean('is_active')->default(true);
-            $table->timestamp('starts_at')->nullable();
+            $table->timestamp('st`arts_at')->nullable();
             $table->timestamp('ends_at')->nullable();
             $table->timestamps();
         });

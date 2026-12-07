@@ -1,114 +1,114 @@
 ---
 name: Academic Operations System
 colors:
-    surface: '#faf8ff'
-    surface-dim: '#d2d9f4'
-    surface-bright: '#faf8ff'
-    surface-container-lowest: '#ffffff'
-    surface-container-low: '#f2f3ff'
-    surface-container: '#eaedff'
-    surface-container-high: '#e2e7ff'
-    surface-container-highest: '#dae2fd'
-    on-surface: '#131b2e'
-    on-surface-variant: '#464555'
-    inverse-surface: '#283044'
-    inverse-on-surface: '#eef0ff'
-    outline: '#777587'
-    outline-variant: '#c7c4d8'
-    surface-tint: '#4d44e3'
-    primary: '#3525cd'
-    on-primary: '#ffffff'
-    primary-container: '#4f46e5'
-    on-primary-container: '#dad7ff'
-    inverse-primary: '#c3c0ff'
-    secondary: '#0051d5'
-    on-secondary: '#ffffff'
-    secondary-container: '#316bf3'
-    on-secondary-container: '#fefcff'
-    tertiary: '#005338'
-    on-tertiary: '#ffffff'
-    tertiary-container: '#006e4c'
-    on-tertiary-container: '#7df1bd'
-    error: '#ba1a1a'
-    on-error: '#ffffff'
-    error-container: '#ffdad6'
-    on-error-container: '#93000a'
-    primary-fixed: '#e2dfff'
-    primary-fixed-dim: '#c3c0ff'
-    on-primary-fixed: '#0f0069'
-    on-primary-fixed-variant: '#3323cc'
-    secondary-fixed: '#dbe1ff'
-    secondary-fixed-dim: '#b4c5ff'
-    on-secondary-fixed: '#00174b'
-    on-secondary-fixed-variant: '#003ea8'
-    tertiary-fixed: '#85f8c4'
-    tertiary-fixed-dim: '#68dba9'
-    on-tertiary-fixed: '#002114'
-    on-tertiary-fixed-variant: '#005137'
-    background: '#faf8ff'
-    on-background: '#131b2e'
-    surface-variant: '#dae2fd'
+    surface: "#faf8ff"
+    surface-dim: "#d2d9f4"
+    surface-bright: "#faf8ff"
+    surface-container-lowest: "#ffffff"
+    surface-container-low: "#f2f3ff"
+    surface-container: "#eaedff"
+    surface-container-high: "#e2e7ff"
+    surface-container-highest: "#dae2fd"
+    on-surface: "#131b2e"
+    on-surface-variant: "#464555"
+    inverse-surface: "#283044"
+    inverse-on-surface: "#eef0ff"
+    outline: "#777587"
+    outline-variant: "#c7c4d8"
+    surface-tint: "#4d44e3"
+    primary: "#3525cd"
+    on-primary: "#ffffff"
+    primary-container: "#4f46e5"
+    on-primary-container: "#dad7ff"
+    inverse-primary: "#c3c0ff"
+    secondary: "#0051d5"
+    on-secondary: "#ffffff"
+    secondary-container: "#316bf3"
+    on-secondary-container: "#fefcff"
+    tertiary: "#005338"
+    on-tertiary: "#ffffff"
+    tertiary-container: "#006e4c"
+    on-tertiary-container: "#7df1bd"
+    error: "#ba1a1a"
+    on-error: "#ffffff"
+    error-container: "#ffdad6"
+    on-error-container: "#93000a"
+    primary-fixed: "#e2dfff"
+    primary-fixed-dim: "#c3c0ff"
+    on-primary-fixed: "#0f0069"
+    on-primary-fixed-variant: "#3323cc"
+    secondary-fixed: "#dbe1ff"
+    secondary-fixed-dim: "#b4c5ff"
+    on-secondary-fixed: "#00174b"
+    on-secondary-fixed-variant: "#003ea8"
+    tertiary-fixed: "#85f8c4"
+    tertiary-fixed-dim: "#68dba9"
+    on-tertiary-fixed: "#002114"
+    on-tertiary-fixed-variant: "#005137"
+    background: "#faf8ff"
+    on-background: "#131b2e"
+    surface-variant: "#dae2fd"
 typography:
     display:
         fontFamily: Plus Jakarta Sans
         fontSize: 36px
-        fontWeight: '700'
+        fontWeight: "700"
         lineHeight: 44px
         letterSpacing: -0.025em
     headline-lg:
         fontFamily: Plus Jakarta Sans
         fontSize: 30px
-        fontWeight: '600'
+        fontWeight: "600"
         lineHeight: 38px
         letterSpacing: -0.02em
     headline-lg-mobile:
         fontFamily: Plus Jakarta Sans
         fontSize: 24px
-        fontWeight: '600'
+        fontWeight: "600"
         lineHeight: 32px
         letterSpacing: -0.015em
     headline-md:
         fontFamily: Plus Jakarta Sans
         fontSize: 20px
-        fontWeight: '600'
+        fontWeight: "600"
         lineHeight: 28px
         letterSpacing: -0.015em
     headline-sm:
         fontFamily: Plus Jakarta Sans
         fontSize: 16px
-        fontWeight: '600'
+        fontWeight: "600"
         lineHeight: 24px
         letterSpacing: -0.01em
     body-lg:
         fontFamily: Inter
         fontSize: 16px
-        fontWeight: '400'
+        fontWeight: "400"
         lineHeight: 24px
     body-md:
         fontFamily: Inter
         fontSize: 14px
-        fontWeight: '400'
+        fontWeight: "400"
         lineHeight: 20px
     body-sm:
         fontFamily: Inter
         fontSize: 12px
-        fontWeight: '400'
+        fontWeight: "400"
         lineHeight: 16px
     label-md:
         fontFamily: Inter
         fontSize: 13px
-        fontWeight: '500'
+        fontWeight: "500"
         lineHeight: 18px
     label-sm:
         fontFamily: Inter
         fontSize: 11px
-        fontWeight: '600'
+        fontWeight: "600"
         lineHeight: 14px
         letterSpacing: 0.025em
     tabular-data:
         fontFamily: Inter
         fontSize: 13px
-        fontWeight: '400'
+        fontWeight: "400"
         lineHeight: 20px
         letterSpacing: -0.005em
 rounded:

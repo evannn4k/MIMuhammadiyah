@@ -14,7 +14,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from "@/components/ui/select";
-import { Field, FieldError } from "./ui/field";
+import { Field, FieldDescription, FieldError } from "./ui/field";
 import { Button } from "./ui/button";
 import { Upload } from "lucide-react";
 import {
@@ -45,6 +45,7 @@ export interface FormFieldProps {
     ) => void;
     onCheckedChange?: (checked: boolean) => void;
     placeholder?: string;
+    description?: string;
     options?: { label: string; value: string | number }[];
     rows?: number;
     disabled?: boolean;
@@ -63,6 +64,7 @@ export default function FormField({
     onChange,
     onCheckedChange,
     placeholder = "",
+    description,
     options = [],
     rows,
     disabled = false,
@@ -116,13 +118,7 @@ export default function FormField({
                 <Select
                     name={name}
                     value={isControlled ? String(value) : undefined}
-                    defaultValue={
-                        !isControlled
-                            ? defaultValue !== undefined
-                                ? String(defaultValue)
-                                : undefined
-                            : undefined
-                    }
+                    defaultValue={String(defaultValue)}
                     onValueChange={(val) => onChange?.(val)}
                     disabled={disabled}
                 >
@@ -136,6 +132,7 @@ export default function FormField({
                                 <SelectItem
                                     key={opt.value}
                                     value={String(opt.value)}
+                                    className="text-capitalize"
                                 >
                                     {opt.label}
                                 </SelectItem>
@@ -260,11 +257,13 @@ export default function FormField({
                 />
             )}
 
-            {invalid && (
+            {invalid ? (
                 <FieldError id={errorId} className="text-xs font-medium">
                     {error}
                 </FieldError>
-            )}
+            ) : description ? (
+                <FieldDescription>{description}</FieldDescription>
+            ) : null}
         </Field>
     );
 }

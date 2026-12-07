@@ -1,19 +1,19 @@
-import { useEffect, useState } from 'react';
-import { Search, X } from 'lucide-react';
+import { useEffect, useState } from "react";
+import { Search, X } from "lucide-react";
 import {
     Select,
     SelectContent,
     SelectItem,
     SelectTrigger,
     SelectValue,
-} from '@/components/ui/select';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+} from "@/components/ui/select";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import {
     InputGroup,
     InputGroupAddon,
     InputGroupInput,
-} from '@/components/ui/input-group';
+} from "@/components/ui/input-group";
 
 interface SliderToolbarProps {
     query: Record<string, any>;
@@ -22,10 +22,10 @@ interface SliderToolbarProps {
 }
 
 const statuses = [
-    { value: 'all', label: 'Semua Status' },
-    { value: 'active', label: 'Aktif' },
-    { value: 'inactive', label: 'Non-Aktif' },
-    { value: 'scheduled', label: 'Terjadwal' },
+    { value: "all", label: "Semua Status" },
+    { value: "active", label: "Aktif" },
+    { value: "inactive", label: "Non-Aktif" },
+    { value: "scheduled", label: "Terjadwal" },
 ];
 
 export default function SliderToolbar({
@@ -33,14 +33,14 @@ export default function SliderToolbar({
     updateQuery,
     onCreate,
 }: SliderToolbarProps) {
-    const [search, setSearch] = useState(query.search ?? '');
+    const [search, setSearch] = useState(query.search ?? "");
 
     useEffect(() => {
-        setSearch(query.search ?? '');
+        setSearch(query.search ?? "");
     }, [query.search]);
 
     useEffect(() => {
-        if (search === (query.search ?? '')) {
+        if (search === (query.search ?? "")) {
             return;
         }
 
@@ -52,59 +52,51 @@ export default function SliderToolbar({
     }, [search, query.search, updateQuery]);
 
     const handleStatusChange = (value: string) => {
-        updateQuery({ status: value === 'all' ? undefined : value, page: 1 });
+        updateQuery({ status: value === "all" ? undefined : value, page: 1 });
     };
 
     return (
         <Card className="bg-muted/50 p-4">
-            <CardContent className="flex flex-col gap-4 p-0 md:flex-row md:items-center md:justify-between">
+            <CardContent className="flex flex-col gap-4 p-0 items-start md:flex-row md:items-center md:justify-between">
                 <div className="flex flex-1 items-center gap-2">
-                    <div className="flex-1 md:max-w-sm">
-                        <InputGroup className="max-w-xs">
-                            <InputGroupAddon align="inline-start">
-                                <Search className="size-4 text-muted-foreground" />
+                    <InputGroup className="max-w-xs">
+                        <InputGroupAddon align="inline-start">
+                            <Search className="size-4 text-muted-foreground" />
+                        </InputGroupAddon>
+                        <InputGroupInput
+                            placeholder="Cari judul slider, subtitle..."
+                            value={search}
+                            onChange={(e) => setSearch(e.target.value)}
+                        />
+                        {search && (
+                            <InputGroupAddon align="inline-end">
+                                <button
+                                    type="button"
+                                    className="text-muted-foreground transition-colors hover:text-foreground"
+                                    onClick={() => setSearch("")}
+                                >
+                                    <X className="size-4" />
+                                </button>
                             </InputGroupAddon>
-                            <InputGroupInput
-                                placeholder="Cari judul slider, subtitle..."
-                                value={search}
-                                onChange={(e) => setSearch(e.target.value)}
-                            />
-                            {search && (
-                                <InputGroupAddon align="inline-end">
-                                    <button
-                                        type="button"
-                                        className="text-muted-foreground transition-colors hover:text-foreground"
-                                        onClick={() => setSearch('')}
-                                    >
-                                        <X className="size-4" />
-                                    </button>
-                                </InputGroupAddon>
-                            )}
-                        </InputGroup>
-                    </div>
+                        )}
+                    </InputGroup>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2">
-                    <Select
-                        value={query.status || 'all'}
-                        onValueChange={handleStatusChange}
-                    >
-                        <SelectTrigger className="w-[160px]">
-                            <SelectValue placeholder="Pilih Status" />
-                        </SelectTrigger>
-                        <SelectContent>
-                            {statuses.map((stat) => (
-                                <SelectItem key={stat.value} value={stat.value}>
-                                    {stat.label}
-                                </SelectItem>
-                            ))}
-                        </SelectContent>
-                    </Select>
-
-                    <Button onClick={onCreate} className="ml-auto">
-                        + Tambah Banner Slide
-                    </Button>
-                </div>
+                <Select
+                    value={query.status || "all"}
+                    onValueChange={handleStatusChange}
+                >
+                    <SelectTrigger>
+                        <SelectValue placeholder="Pilih Status" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        {statuses.map((stat) => (
+                            <SelectItem key={stat.value} value={stat.value}>
+                                {stat.label}
+                            </SelectItem>
+                        ))}
+                    </SelectContent>
+                </Select>
             </CardContent>
         </Card>
     );

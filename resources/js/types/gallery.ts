@@ -1,38 +1,34 @@
-export interface GalleryItem {
+import { UserProfile } from "./user";
+
+export interface Gallery {
     id: number;
-    title: string;
+    caption: string;
     category: GalleryCategory;
-    format: GalleryFormat;
-    file_size: string;
-    dimensions: string;
-    status: GalleryStatus;
-    period: string;
-    uploaded_at: string;
-    uploaded_by: string;
-    image_url: string | null;
+    taken_at: string | null;
     is_published: boolean;
+    image_url?: string | null;
+    image_path?: File | null;
+    uploaded_by: number | null;
+    uploader: UserProfile;
+}
+
+export interface GalleryFormData {
+    caption: string;
+    category: GalleryCategory;
+    taken_at: string;
+    is_published: boolean;
+    image_path: File | null;
 }
 
 export type GalleryCategory =
-    | 'Seni & Budaya'
-    | 'Ekstrakurikuler'
-    | 'Upacara & Resmi'
-    | 'Kunjungan Edukasi'
-    | 'Kepemimpinan'
-    | 'Fasilitas Sekolah';
-
-export type GalleryFormat = 'JPG / JPEG' | 'PNG' | 'WebP';
-
-export type GalleryStatus = 'Tampil Publik' | 'Draft Lampiran' | 'Terarsip';
+    "ekstrakurikuler" | "event" | "akademik" | "keagamaan" | "lainnya" | "";
 
 export interface GalleryFilters {
     search?: string;
     category?: string;
-    format?: string;
-    period?: string;
-    status?: string;
+    is_published?: string;
     sort?: string;
-    direction?: 'asc' | 'desc';
+    direction?: "asc" | "desc";
     page?: string;
     per_page?: string;
 }

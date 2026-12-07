@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { dashboard } from "@/routes";
 import dashboardRoutes from "@/routes/dashboard";
 import FormField from "@/components/form-field";
-import FormFieldWrapper from "@/components/form-field-wrapper";
+import { FormFieldWrapper } from "@/components/form-field-wrapper";
 import {
     ArrowLeft,
     CheckCircle2,

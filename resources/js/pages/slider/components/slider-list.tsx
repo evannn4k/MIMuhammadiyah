@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+import { Link } from "@inertiajs/react";
 import {
     GripVertical,
     Image,
@@ -14,9 +14,9 @@ import {
     CheckCircle,
     AlertCircle,
     XCircle,
-} from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -24,13 +24,13 @@ import {
     DropdownMenuLabel,
     DropdownMenuSeparator,
     DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import { Card, CardContent } from '@/components/ui/card';
-import { formatDate } from '@/lib/utils';
-import type { Slider } from '@/types/slider';
-import type { LaravelPagination } from '@/types/pagination';
-import { show as showSlider } from '@/routes/dashboard/slider';
-import { PaginationPage } from '@/components/pagination-page';
+} from "@/components/ui/dropdown-menu";
+import { Card, CardContent } from "@/components/ui/card";
+import { formatDate } from "@/lib/utils";
+import type { Slider } from "@/types/slider";
+import type { LaravelPagination } from "@/types/pagination";
+import { show as showSlider } from "@/routes/dashboard/slider";
+import { PaginationPage } from "@/components/pagination-page";
 import {
     Field,
     FieldContent,
@@ -38,8 +38,8 @@ import {
     FieldGroup,
     FieldLabel,
     FieldTitle,
-} from '@/components/ui/field';
-import { Switch } from '@/components/ui/switch';
+} from "@/components/ui/field";
+import { Switch } from "@/components/ui/switch";
 
 interface SliderListProps {
     data: LaravelPagination<Slider>;
@@ -51,9 +51,9 @@ interface SliderListProps {
 }
 
 const deviceLabels: Record<string, string> = {
-    all: 'Desktop & Mobile',
-    desktop: 'Desktop Khusus',
-    mobile: 'Mobile Khusus',
+    all: "Desktop & Mobile",
+    desktop: "Desktop Khusus",
+    mobile: "Mobile Khusus",
 };
 
 function getStatusConfig(slider: Slider) {
@@ -66,40 +66,42 @@ function getStatusConfig(slider: Slider) {
 
     if (isActive) {
         return {
-            label: 'Aktif',
-            className: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+            label: "Aktif",
+            className: "bg-emerald-100 text-emerald-800 border-emerald-200",
             icon: <CheckCircle className="h-3 w-3" />,
-            toggleColor: 'bg-emerald-500',
+            toggleColor: "bg-emerald-500",
         };
     } else if (isScheduled) {
         return {
-            label: 'Terjadwal',
-            className: 'bg-blue-100 text-blue-800 border-blue-200',
+            label: "Terjadwal",
+            className: "bg-blue-100 text-blue-800 border-blue-200",
             icon: <Clock className="h-3 w-3" />,
-            toggleColor: 'bg-blue-500',
+            toggleColor: "bg-blue-500",
         };
     } else {
-        return {a
-            label: 'Non-Aktif',
-            className: 'bg-gray-100 text-gray-800 border-gray-200',
+        return {
+            label: "Non-Aktif",
+            className: "bg-gray-100 text-gray-800 border-gray-200",
             icon: <XCircle className="h-3 w-3" />,
-            toggleColor: 'bg-gray-400',
+            toggleColor: "bg-gray-400",
         };
     }
 }
 
 function getDeviceIcon(device: string) {
     switch (device) {
-        case 'desktop':
+        case "desktop":
             return <Monitor className="h-3 w-3" />;
-        case 'mobile':
+        case "mobile":
             return <Smartphone className="h-3 w-3" />;
         default:
             return (
-                <spapacn className="flex items-center gap-1">
-                    <Monitor className="h-3 w-3" />
-                    <Smartphone className="h-3 w-3" />
-                </spapacn>
+                <>
+                    <span className="flex items-center gap-1">
+                        <Monitor className="h-3 w-3" />
+                        <Smartphone className="h-3 w-3" />
+                    </span>
+                </>
             );
     }
 }
@@ -117,7 +119,7 @@ export default function SliderList({
             {data.data.map((slider: Slider) => {
                 const statusConfig = getStatusConfig(slider);
                 const deviceLabel =
-                    deviceLabels[slider.target_device] || 'Semua Perangkat';
+                    deviceLabels[slider.target_device] || "Semua Perangkat";
 
                 return (
                     <Card key={slider.id} className="bg-muted/50">
@@ -150,15 +152,15 @@ export default function SliderList({
                                         </span>
                                         <span
                                             className={`absolute top-2 right-2 flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold shadow-sm ${
-                                                statusConfig.label === 'Aktif'
-                                                    ? 'bg-emerald-500 text-white'
+                                                statusConfig.label === "Aktif"
+                                                    ? "bg-emerald-500 text-white"
                                                     : statusConfig.label ===
-                                                        'Terjadwal'
-                                                      ? 'bg-blue-500 text-white'
-                                                      : 'bg-gray-500 text-white'
+                                                        "Terjadwal"
+                                                      ? "bg-blue-500 text-white"
+                                                      : "bg-gray-500 text-white"
                                             }`}
                                         >
-                                            {statusConfig.label === 'Aktif' && (
+                                            {statusConfig.label === "Aktif" && (
                                                 <span className="h-1.5 w-1.5 animate-ping rounded-full bg-white" />
                                             )}
                                             {statusConfig.label}
@@ -205,12 +207,12 @@ export default function SliderList({
                                                     <div className="flex items-center gap-1 rounded-md bg-primary/10 px-2.5 py-1 text-sm font-medium text-primary">
                                                         <MousePointerClick className="size-3.5" />
                                                         <span>
-                                                            CTA:{' '}
+                                                            CTA:{" "}
                                                             <strong>
                                                                 {
                                                                     slider.cta_text
                                                                 }
-                                                            </strong>{' '}
+                                                            </strong>{" "}
                                                             → {slider.cta_url}
                                                         </span>
                                                     </div>
@@ -220,14 +222,14 @@ export default function SliderList({
                                                 <span>
                                                     {slider.starts_at
                                                         ? `Mulai: ${formatDate(slider.starts_at)}`
-                                                        : 'Tanpa batas awal'}
+                                                        : "Tanpa batas awal"}
                                                     {slider.ends_at && (
                                                         <>
-                                                            {' '}
-                                                            –{' '}
+                                                            {" "}
+                                                            –{" "}
                                                             {slider.ends_at
                                                                 ? `Selesai: ${formatDate(slider.ends_at)}`
-                                                                : 'Tanpa batas akhir'}
+                                                                : "Tanpa batas akhir"}
                                                         </>
                                                     )}
                                                 </span>

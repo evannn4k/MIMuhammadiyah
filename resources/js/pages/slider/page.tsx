@@ -6,7 +6,6 @@ import { useQueryParams } from '@/hooks/use-query-params';
 import { queryMock, mockSummary } from './mock';
 import type { Slider, SliderFilters, SliderSummary } from '@/types/slider';
 import SliderHeaderSection from './components/slider-header-section';
-import SliderCardSummary from './components/slider-card-summary';
 import SliderToolbar from './components/slider-toolbar';
 import SliderList from './components/slider-list';
 import SliderFormModal from './components/slider-form-modal';
@@ -47,8 +46,6 @@ export default function SliderPage({ filters }: SliderPageProps) {
 
             <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
                 <SliderHeaderSection onCreateSlider={modal.openCreate} />
-
-                <SliderCardSummary summary={mockSummary()} />
 
                 <SliderToolbar
                     query={query}

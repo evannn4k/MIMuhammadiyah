@@ -30,6 +30,7 @@ import {
 } from "@/routes/dashboard/achievement";
 import type { Achievement } from "@/types/achievement";
 import { formatDate } from "@/lib/utils";
+import { Separator } from "@/components/ui/separator";
 
 interface AchievementDetailProps {
     achievement: Achievement;
@@ -144,6 +145,9 @@ export default function AchievementDetail({
     };
 
     const eventDate = formatDate(achievement.event_date);
+    const date = new Date(achievement.event_date);
+    const year = date.toLocaleDateString("id-ID", { year: "numeric" });
+
     const createdAt = formatDate(achievement.created_at);
     const updatedAt = achievement.updated_at
         ? formatDate(achievement.updated_at)
@@ -230,7 +234,7 @@ export default function AchievementDetail({
                             </div>
 
                             <div className="pt-2">
-                                <DetailFieldWrapper cols={1}>
+                                <DetailFieldWrapper cols={2}>
                                     <DetailData
                                         title="Kategori"
                                         value={
@@ -257,13 +261,11 @@ export default function AchievementDetail({
                                             </Badge>
                                         }
                                     />
-                                </DetailFieldWrapper>
-                                <DetailFieldWrapper cols={2}>
                                     <DetailData
                                         title="Tahun Capaian"
                                         value={
                                             <span className="text-base font-semibold">
-                                                {achievement.year}
+                                                {year}
                                             </span>
                                         }
                                     />
@@ -275,8 +277,6 @@ export default function AchievementDetail({
                                             </span>
                                         }
                                     />
-                                </DetailFieldWrapper>
-                                <DetailFieldWrapper cols={1}>
                                     <DetailData
                                         title="Peringkat"
                                         value={
@@ -326,23 +326,11 @@ export default function AchievementDetail({
                                     icon={<BadgeCheck className="size-4" />}
                                     value={
                                         <span className="text-base font-semibold">
-                                            {achievement.recipient_name}
+                                            {achievement.recipient_name} 
                                         </span>
                                     }
                                 />
-                            </DetailFieldWrapper>
-                            <DetailFieldWrapper cols={1}>
-                                <DetailData
-                                    title="URL Publik"
-                                    icon={<Link2 className="size-4" />}
-                                    value={
-                                        <code className="rounded bg-muted px-2 py-1 font-mono text-xs text-foreground">
-                                            /prestasi/{achievement.slug}
-                                        </code>
-                                    }
-                                />
-                            </DetailFieldWrapper>
-                            <DetailFieldWrapper cols={1}>
+                                <Separator />
                                 <DetailData
                                     title="Dibuat Pada"
                                     icon={<Clock3 className="size-4" />}
