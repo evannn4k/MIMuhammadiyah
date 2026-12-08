@@ -1,5 +1,5 @@
 import { useForm } from "@inertiajs/react";
-import type { ComponentProps } from "react";
+import { ComponentProps, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
     Dialog,
@@ -9,33 +9,17 @@ import {
     DialogHeader,
     DialogTitle,
 } from "@/components/ui/dialog";
-import FormField from "@/components/form-field";
 import { FormFieldWrapper } from "@/components/form-field-wrapper";
+import FormField from "@/components/form-field";
 import type { useModalType } from "@/types/modal";
 import type { Slider } from "@/types/slider";
-import { Upload, X, Image as ImageIcon } from "lucide-react";
+import { ImageIcon, Save } from "lucide-react";
+import { AspectRatio } from "@/components/ui/aspect-ratio";
+import { Spinner } from "@/components/ui/spinner";
+import { create, update } from "@/routes/dashboard/slider";
+import { Card, CardContent } from "@/components/ui/card";
 
 type FieldConfig = ComponentProps<typeof FormField>;
-
-const categories = [
-    { label: "PPDB", value: "PPDB" },
-    { label: "Prestasi Nasional", value: "Prestasi Nasional" },
-    { label: "Fasilitas & Inovasi", value: "Fasilitas & Inovasi" },
-    { label: "Acara & Dies Natalis", value: "Acara & Dies Natalis" },
-    { label: "Ekstrakurikuler", value: "Ekstrakurikuler" },
-];
-
-const statuses = [
-    { label: "Aktif", value: "active" },
-    { label: "Non-Aktif", value: "inactive" },
-    { label: "Terjadwal", value: "scheduled" },
-];
-
-const targetDevices = [
-    { label: "Semua Perangkat (Desktop & HP)", value: "all" },
-    { label: "Khusus Desktop PC", value: "desktop" },
-    { label: "Khusus Layar Ponsel / Mobile", value: "mobile" },
-];
 
 interface SliderFormModalProps {
     modal: useModalType;
@@ -46,6 +30,10 @@ export default function SliderFormModal({ modal }: SliderFormModalProps) {
     const isEdit = isOpen("edit");
     const data = (modal.data ?? null) as Slider | null;
 
+    const [previewUrl, setPreviewUrl] = useState<string | null>(
+        data?.image_url ?? null,
+    );
+
     const {
         data: form,
         setData,
@@ -54,29 +42,88 @@ export default function SliderFormModal({ modal }: SliderFormModalProps) {
         processing,
         errors,
         reset,
+        clearErrors,
     } = useForm({
         title: data?.title ?? "",
         subtitle: data?.subtitle ?? "",
-        image_path: data?.image_path ?? "",
-        cta_text: data?.cta_text ?? "",
-        cta_url: data?.cta_url ?? "",
-        category: data?.category ?? "",
-        is_active: data?.is_active ? "active" : "inactive",
+        image_path: null as File | null | string,
+        sort_order: data?.sort_order ?? 0,
+        is_active: data?.is_active ?? true,
         starts_at: data?.starts_at ?? "",
         ends_at: data?.ends_at ?? "",
-        target_device: data?.target_device ?? "all",
     });
+
+    useEffect(() => {
+        if (data) {
+            setData({
+                title: data.title ?? "",
+                subtitle: data.subtitle ?? "",
+                image_path: null,
+                sort_order: data.sort_order ?? 0,
+                is_active: data.is_active ?? true,
+                starts_at: data.starts_at ?? "",
+                ends_at: data?.ends_at ?? "",
+            });
+            setPreviewUrl(data.image_url ?? null);
+        } else {
+            reset();
+            setPreviewUrl(null);
+        }
+    }, [modal.data]);
+
+    const handleImageChange = (file: File | null) => {
+        if (!file) {
+            return;
+        }
+
+        if (previewUrl && previewUrl.startsWith("blob:")) {
+            URL.revokeObjectURL(previewUrl);
+        }
+        const newUrl = URL.createObjectURL(file);
+        setPreviewUrl(newUrl);
+        setData("image_path", file);
+    };
+
+    const handleClose = () => {
+        if (previewUrl && previewUrl.startsWith("blob:")) {
+            URL.revokeObjectURL(previewUrl);
+        }
+        closeModal();
+    };
+
+    const createAction = create.url();
+    const updateAction = (id: number) => update.url(id);
+
+    const submit = (e: React.FormEvent) => {
+        e.preventDefault();
+        const action = isEdit && data ? updateAction(data.id) : createAction;
+
+        const options = {
+            preserveScroll: true,
+            preserveState: true,
+            onSuccess: () => {
+                clearErrors();
+                handleClose();
+            },
+        };
+
+        if (isEdit) {
+            put(action, options);
+        } else {
+            post(action, options);
+        }
+    };
 
     const fields: FieldConfig[] = [
         {
             name: "title",
-            label: "Judul Banner Utama (Heading) *",
+            label: "Judul Banner Utama *",
             className: "sm:col-span-2",
             placeholder: "Contoh: Penerimaan Peserta Didik Baru TA 2025/2026",
         },
         {
             name: "subtitle",
-            label: "Teks Penjelas (Subtitle / Caption)",
+            label: "Teks Penjelas (Subtitle)",
             type: "textarea",
             className: "sm:col-span-2",
             rows: 2,
@@ -84,160 +131,133 @@ export default function SliderFormModal({ modal }: SliderFormModalProps) {
                 "Tuliskan ringkasan singkat ajakan atau keterangan utama banner...",
         },
         {
-            name: "image_path",
-            label: "Unggah Berkas Gambar Banner (1920 × 800 px) *",
-            type: "text",
-            className: "sm:col-span-2",
-            placeholder: "URL gambar atau path file...",
-        },
-        {
-            name: "cta_text",
-            label: "Teks Tombol Aksi (CTA Button)",
-            placeholder: "Contoh: Daftar Sekarang",
-        },
-        {
-            name: "cta_url",
-            label: "Tautan URL Tujuan",
-            placeholder: "Contoh: /ppdb-2025 atau https://...",
-        },
-        {
-            name: "category",
-            label: "Kategori",
-            type: "select",
-            options: categories,
-            placeholder: "Pilih kategori",
-        },
-        {
-            name: "is_active",
-            label: "Status",
-            type: "select",
-            options: statuses,
-            placeholder: "Pilih status",
-        },
-        {
             name: "starts_at",
-            label: "Mulai Tayang",
             type: "date",
+            label: "Tanggal Mulai Tayang",
+            placeholder: "YYYY-MM-DD",
         },
         {
             name: "ends_at",
-            label: "Selesai Tayang",
             type: "date",
-        },
-        {
-            name: "target_device",
-            label: "Target Perangkat",
-            type: "select",
-            options: targetDevices,
-            placeholder: "Pilih target perangkat",
+            label: "Tanggal Selesai Tayang",
+            placeholder: "YYYY-MM-DD",
         },
     ];
-
-    const createAction = "/dashboard/slider";
-    const updateAction = (id: number) => `/dashboard/slider/${id}`;
-
-    const submit = (e: React.FormEvent) => {
-        e.preventDefault();
-        const action = isEdit && data ? updateAction(data.id) : createAction;
-
-        if (isEdit) {
-            put(action, {
-                onBefore: () => false,
-                preserveScroll: true,
-                preserveState: true,
-                onSuccess: () => closeModal(),
-            });
-        } else {
-            post(action, {
-                onBefore: () => false,
-                preserveScroll: true,
-                preserveState: true,
-                onSuccess: () => closeModal(),
-            });
-        }
-        closeModal();
-    };
 
     return (
         <Dialog
             key={data?.id ?? "create"}
             open={isOpen("create") || isOpen("edit")}
-            onOpenChange={closeModal}
+            onOpenChange={handleClose}
         >
-            <DialogContent className="max-h-[90vh] sm:max-w-2xl">
+            <DialogContent className="max-h-[95vh] overflow-y-auto sm:max-w-3xl">
                 <DialogHeader>
                     <DialogTitle>
                         {isEdit
                             ? "Edit Banner Slider"
-                            : "Tambah Banner Slider Beranda Baru"}
+                            : "Tambah Banner Slider Baru"}
                     </DialogTitle>
                     <DialogDescription>
                         {isEdit
-                            ? "Perbarui data banner slider di bawah ini."
-                            : "Lengkapi data banner slider baru di bawah ini."}
+                            ? "Perbarui informasi banner slider di bawah ini."
+                            : "Lengkapi formulir untuk menambahkan banner slider baru."}
                     </DialogDescription>
                 </DialogHeader>
-                <form onSubmit={submit}>
-                    <div className="grid gap-4 py-4">
-                        <FormFieldWrapper cols={2}>
-                            {fields.map((field) => (
-                                <FormField
-                                    key={field.name}
-                                    {...field}
-                                    value={
-                                        form[field.name as keyof typeof form]
-                                    }
-                                    onChange={(val) =>
-                                        setData(field.name as any, val)
-                                    }
-                                    onCheckedChange={(checked) =>
-                                        setData(field.name as any, checked)
-                                    }
-                                    error={(errors as any)[field.name]}
-                                />
-                            ))}
-                        </FormFieldWrapper>
 
-                        <div className="sm:col-span-2">
-                            <label className="mb-2 block text-sm font-medium text-foreground">
-                                Pratinjau Gambar
-                            </label>
-                            <div className="relative aspect-video overflow-hidden rounded-lg border border-border bg-muted">
-                                {form.image_path ? (
-                                    <img
-                                        src={form.image_path}
-                                        alt={form.title}
-                                        className="h-full w-full object-cover"
+                <form onSubmit={submit} className="space-y-6">
+                    <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+                        {/* Left Column: Fields looped */}
+                        <div className="space-y-4 lg:col-span-8">
+                            <FormFieldWrapper cols={2}>
+                                {fields.map((field) => (
+                                    <FormField
+                                        key={field.name}
+                                        {...field}
+                                        value={
+                                            form[
+                                                field.name as keyof typeof form
+                                            ] as any
+                                        }
+                                        onChange={(val) =>
+                                            setData(field.name as any, val)
+                                        }
+                                        error={(errors as any)[field.name]}
                                     />
-                                ) : (
-                                    <div className="flex h-full items-center justify-center text-muted-foreground">
-                                        <ImageIcon className="size-8" />
-                                        <span className="ml-2">
-                                            Belum ada gambar
-                                        </span>
+                                ))}
+                            </FormFieldWrapper>
+                        </div>
+
+                        {/* Right Column: Image Preview & FormField Upload */}
+                        <div className="space-y-4 lg:col-span-4">
+                            <FormFieldWrapper cols={1}>
+                                <div className="flex flex-col gap-4">
+                                    <div className="relative w-full overflow-hidden rounded-lg border border-border bg-muted shadow-sm">
+                                        <AspectRatio ratio={16 / 9}>
+                                            {previewUrl ? (
+                                                <img
+                                                    src={previewUrl}
+                                                    alt={data?.title}
+                                                    className="h-full w-full object-cover"
+                                                />
+                                            ) : (
+                                                <div className="flex h-full flex-col items-center justify-center gap-1 text-muted-foreground">
+                                                    <ImageIcon className="size-6" />
+                                                    <span className="text-xs">
+                                                        Belum ada gambar
+                                                    </span>
+                                                </div>
+                                            )}
+                                        </AspectRatio>
                                     </div>
-                                )}
-                            </div>
-                            <p className="mt-1 text-xs text-muted-foreground">
-                                Resolusi disarankan: 1920 × 800 px (rasio 16:9),
-                                format WebP/JPG/PNG, maks. 2MB
-                            </p>
+                                    <FormField
+                                        name="image_path"
+                                        type="file"
+                                        label="Gambar Banner"
+                                        onChange={(val) =>
+                                            handleImageChange(
+                                                val as File | null,
+                                            )
+                                        }
+                                        error={errors.image_path}
+                                        required
+                                        description="Format: JPG, JEPG, PNG, WebP. Maks: 5MB."
+                                    />
+                                </div>
+                                <FormField
+                                    name="is_active"
+                                    type="switch"
+                                    label="Aktif"
+                                    onCheckedChange={(checked) =>
+                                        setData("is_active", checked)
+                                    }
+                                    error={errors.is_active}
+                                />
+                            </FormFieldWrapper>
                         </div>
                     </div>
 
-                    <DialogFooter>
+                    <DialogFooter className="pt-4">
                         <Button
                             type="button"
                             variant="outline"
-                            onClick={closeModal}
+                            onClick={handleClose}
                         >
                             Batal
                         </Button>
-                        <Button type="submit" disabled={processing}>
+                        <Button
+                            type="submit"
+                            disabled={processing}
+                            className="gap-2"
+                        >
+                            {processing ? (
+                                <Spinner />
+                            ) : (
+                                <Save className="size-4" />
+                            )}
                             {processing
                                 ? "Menyimpan..."
                                 : isEdit
-                                  ? "Simpan"
+                                  ? "Simpan Perubahan"
                                   : "Publikasikan"}
                         </Button>
                     </DialogFooter>

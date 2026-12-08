@@ -1,18 +1,15 @@
 export interface Slider {
     id: number;
     title: string;
-    subtitle?: string;
-    category: string;
+    subtitle?: string | null;
     image_path: string;
-    cta_text?: string;
-    cta_url?: string;
+    image_url?: string;
     sort_order: number;
     is_active: boolean;
-    target_device: SliderTargetDevice;
-    starts_at?: string;
-    ends_at?: string;
+    starts_at?: string | null;
+    ends_at?: string | null;
     created_at: string;
-    updated_at?: string;
+    updated_at?: string | null;
 }
 
 export type SliderTargetDevice = 'all' | 'desktop' | 'mobile';

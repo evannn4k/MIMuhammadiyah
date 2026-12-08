@@ -23,6 +23,10 @@ use App\Http\Controllers\Dashboard\RoleController\ViewRoleController;
 use App\Http\Controllers\Dashboard\SchoolProfileController\UpdateSchoolProfileController;
 use App\Http\Controllers\Dashboard\SchoolProfileController\ViewSchoolProfileController;
 use App\Http\Controllers\Dashboard\SettingController\ViewSettingController;
+use App\Http\Controllers\Dashboard\SliderController\CreateSliderController;
+use App\Http\Controllers\Dashboard\SliderController\DeleteSliderController;
+use App\Http\Controllers\Dashboard\SliderController\TogglePublicationSliderController;
+use App\Http\Controllers\Dashboard\SliderController\UpdateSliderController;
 use App\Http\Controllers\Dashboard\SliderController\ViewSliderController;
 use App\Http\Controllers\Dashboard\SocialLinkController\ViewSocialLinkController;
 use App\Http\Controllers\Dashboard\StaffController\ViewStaffController;
@@ -169,6 +173,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::get('{slider}', [ViewSliderController::class, 'show'])->name(
                 'show',
             );
+
+            Route::post('', CreateSliderController::class)->name('create');
+            Route::patch('{slider}', TogglePublicationSliderController::class)->name('publication');
+            Route::put('{slider}', UpdateSliderController::class)->name('update');
+            Route::delete('{slider}', DeleteSliderController::class)->name('delete');
         });
 
     // School Profile (Profil Sekolah)

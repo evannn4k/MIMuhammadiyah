@@ -78,7 +78,7 @@ export default function AchievementFormModal({
         organizer: data?.organizer ?? "",
         event_date: data?.event_date ?? "",
         description: data?.description ?? "",
-        image_path: data?.image_path ?? "",
+        image_path: "",
         is_published: data?.is_published ?? true,
     });
 
@@ -94,10 +94,10 @@ export default function AchievementFormModal({
                 organizer: data?.organizer ?? "",
                 event_date: data?.event_date ?? "",
                 description: data?.description ?? "",
-                image_path: data?.image_path ?? "",
+                image_path: "",
                 is_published: data?.is_published ?? true,
             });
-            setPreviewUrl(data.image_path ?? null);
+            setPreviewUrl(data.image_url ?? null);
         } else {
             reset();
             setPreviewUrl(null);
@@ -144,8 +144,6 @@ export default function AchievementFormModal({
         } else {
             post(action, options);
         }
-
-        console.log(form);
     };
 
     const leftFields: FieldConfig[] = [

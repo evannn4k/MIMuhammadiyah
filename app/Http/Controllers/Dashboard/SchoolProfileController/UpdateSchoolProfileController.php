@@ -19,12 +19,12 @@ class UpdateSchoolProfileController extends Controller
         $credentials = $request->validated();
 
         try {
-            $fileFields = ["logo", "headmaster_photo", "org_structure_image"];
+            $fileFields = ['logo', 'headmaster_photo', 'org_structure_image'];
 
             foreach ($fileFields as $field) {
                 if ($request->hasFile($field)) {
-                    ["file_path" => $pathName] = $this->fileService->save(
-                        "school-profile",
+                    ['file_path' => $pathName] = $this->fileService->save(
+                        'school-profile',
                         $credentials[$field],
                     );
 
@@ -36,15 +36,15 @@ class UpdateSchoolProfileController extends Controller
 
             return redirect()
                 ->back()
-                ->with("success", "Berhasil mengedit profile sekolah.");
+                ->with('success', 'Berhasil mengedit profile sekolah.');
         } catch (\Exception $e) {
-            Log::error("Error : " . $e->getMessage());
+            Log::error('Error : '.$e->getMessage());
 
             return redirect()
                 ->back()
                 ->with(
-                    "error",
-                    "Terjadi kesalahan sistem. Silahkan coba lagi.",
+                    'error',
+                    'Terjadi kesalahan sistem. Silahkan coba lagi.',
                 );
         }
     }

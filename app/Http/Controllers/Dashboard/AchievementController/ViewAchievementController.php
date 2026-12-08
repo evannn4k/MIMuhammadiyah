@@ -80,6 +80,7 @@ class ViewAchievementController
                     }
                 },
             )
+            ->orderBy("created_at", "desc")
             ->paginate($perPage)
             ->withQueryString()
             ->through(

@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Dashboard\AchievementRequest\UpdateAchievementRequest;
 use App\Models\Achievement;
 use App\Services\FileService;
-use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
 
 class UpdateAchievementController extends Controller
@@ -36,7 +35,7 @@ class UpdateAchievementController extends Controller
                 ->back()
                 ->with('success', 'Berhasil memperbarui prestasi.');
         } catch (\Exception $e) {
-            Log::error('Error : ' . $e->getMessage());
+            Log::error('Error : '.$e->getMessage());
 
             return redirect()
                 ->back()

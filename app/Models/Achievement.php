@@ -13,7 +13,7 @@ class Achievement extends Model
     protected function imageUrl(): Attribute
     {
         return Attribute::make(
-            get: fn(): ?string => $this->image_path
+            get: fn (): ?string => $this->image_path
                 ? FileService::get($this->image_path)
                 : null,
         );

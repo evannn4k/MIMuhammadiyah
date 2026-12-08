@@ -1,4 +1,4 @@
-import { Link } from "@inertiajs/react";
+import { Link, router } from "@inertiajs/react";
 import {
     GripVertical,
     Image,
@@ -40,6 +40,10 @@ import {
     FieldTitle,
 } from "@/components/ui/field";
 import { Switch } from "@/components/ui/switch";
+import { DEFAULT_THUMBNAIL } from "@/constans/app-constans";
+import { AspectRatio } from "@/components/ui/aspect-ratio";
+import { useState } from "react";
+import { publication } from "@/routes/dashboard/slider";
 
 interface SliderListProps {
     data: LaravelPagination<Slider>;
@@ -88,24 +92,6 @@ function getStatusConfig(slider: Slider) {
     }
 }
 
-function getDeviceIcon(device: string) {
-    switch (device) {
-        case "desktop":
-            return <Monitor className="h-3 w-3" />;
-        case "mobile":
-            return <Smartphone className="h-3 w-3" />;
-        default:
-            return (
-                <>
-                    <span className="flex items-center gap-1">
-                        <Monitor className="h-3 w-3" />
-                        <Smartphone className="h-3 w-3" />
-                    </span>
-                </>
-            );
-    }
-}
-
 export default function SliderList({
     data,
     query,
@@ -114,12 +100,23 @@ export default function SliderList({
     onDelete,
     onView,
 }: SliderListProps) {
+    const [processingId, setProcessingId] = useState<number | null>(null);
+
+    const handleTogglePublish = (slider: Slider, checked: boolean) => {
+        setProcessingId(slider.id);
+        router.patch(
+            publication.url(slider.id),
+            { is_active: checked },
+            {
+                preserveScroll: true,
+                onFinish: () => setProcessingId(null),
+            },
+        );
+    };
     return (
         <div className="space-y-4">
             {data.data.map((slider: Slider) => {
                 const statusConfig = getStatusConfig(slider);
-                const deviceLabel =
-                    deviceLabels[slider.target_device] || "Semua Perangkat";
 
                 return (
                     <Card key={slider.id} className="bg-muted/50">
@@ -141,30 +138,16 @@ export default function SliderList({
                                     </div>
 
                                     <div className="relative h-36 w-full flex-shrink-0 overflow-hidden rounded-lg bg-muted shadow-sm md:w-64">
-                                        <img
-                                            src={slider.image_path}
-                                            alt={slider.title}
-                                            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                                        />
-                                        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                                        <span className="absolute bottom-2 left-2 rounded bg-black/60 px-2 py-0.5 font-mono text-[10px] text-white backdrop-blur-sm">
-                                            1920 × 800 px
-                                        </span>
-                                        <span
-                                            className={`absolute top-2 right-2 flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold shadow-sm ${
-                                                statusConfig.label === "Aktif"
-                                                    ? "bg-emerald-500 text-white"
-                                                    : statusConfig.label ===
-                                                        "Terjadwal"
-                                                      ? "bg-blue-500 text-white"
-                                                      : "bg-gray-500 text-white"
-                                            }`}
-                                        >
-                                            {statusConfig.label === "Aktif" && (
-                                                <span className="h-1.5 w-1.5 animate-ping rounded-full bg-white" />
-                                            )}
-                                            {statusConfig.label}
-                                        </span>
+                                        <AspectRatio ratio={16 / 9}>
+                                            <img
+                                                src={
+                                                    slider.image_url ??
+                                                    DEFAULT_THUMBNAIL
+                                                }
+                                                alt={slider.title}
+                                                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                                            />
+                                        </AspectRatio>
                                     </div>
 
                                     <div className="flex min-w-0 flex-1 flex-col space-y-1.5">
@@ -175,15 +158,6 @@ export default function SliderList({
                                             >
                                                 <Image className="h-3 w-3" />
                                                 Slider Banner
-                                            </Badge>
-                                            <Badge
-                                                variant="outline"
-                                                className="flex items-center gap-1.5"
-                                            >
-                                                {getDeviceIcon(
-                                                    slider.target_device,
-                                                )}
-                                                {deviceLabel}
                                             </Badge>
                                         </div>
                                         <Link
@@ -202,21 +176,6 @@ export default function SliderList({
                                             </p>
                                         )}
                                         <div className="flex flex-wrap items-center gap-3 pt-1">
-                                            {slider.cta_text &&
-                                                slider.cta_url && (
-                                                    <div className="flex items-center gap-1 rounded-md bg-primary/10 px-2.5 py-1 text-sm font-medium text-primary">
-                                                        <MousePointerClick className="size-3.5" />
-                                                        <span>
-                                                            CTA:{" "}
-                                                            <strong>
-                                                                {
-                                                                    slider.cta_text
-                                                                }
-                                                            </strong>{" "}
-                                                            → {slider.cta_url}
-                                                        </span>
-                                                    </div>
-                                                )}
                                             <div className="flex items-center gap-1 text-sm text-muted-foreground">
                                                 <Calendar className="size-3.5" />
                                                 <span>
@@ -253,7 +212,19 @@ export default function SliderList({
                                                         Aktif
                                                     </FieldTitle>
                                                 </FieldContent>
-                                                <Switch id="switch-share" />
+                                                <Switch
+                                                    disabled={
+                                                        processingId ===
+                                                        slider.id
+                                                    }
+                                                    checked={slider.is_active}
+                                                    onCheckedChange={(val) => {
+                                                        handleTogglePublish(
+                                                            slider,
+                                                            val,
+                                                        );
+                                                    }}
+                                                />
                                             </Field>
                                         </FieldLabel>
                                         <div className="flex items-center gap-2">

@@ -14,9 +14,9 @@ class GenerateUniqueSlugAction
         string $source,
         string $modelClass,
         ?int $ignoreId = null,
-        string $column = "slug",
+        string $column = 'slug',
     ): string {
-        $baseSlug = Str::slug($source) ?: "item";
+        $baseSlug = Str::slug($source) ?: 'item';
         $slug = $baseSlug;
         $counter = 1;
 
@@ -37,12 +37,11 @@ class GenerateUniqueSlugAction
         string $slug,
         ?int $ignoreId,
     ): bool {
-        return $modelClass
-            ::query()
+        return $modelClass::query()
             ->where($column, $slug)
             ->when(
                 $ignoreId !== null,
-                fn($query) => $query->whereKeyNot($ignoreId),
+                fn ($query) => $query->whereKeyNot($ignoreId),
             )
             ->exists();
     }

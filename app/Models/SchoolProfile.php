@@ -9,8 +9,8 @@ use Illuminate\Database\Eloquent\Model;
 #[Guarded([])]
 class SchoolProfile extends Model
 {
-    protected $appends = ["maps_url"];
-    
+    protected $appends = ['maps_url'];
+
     protected function mapsUrl(): Attribute
     {
         return Attribute::make(
@@ -18,7 +18,7 @@ class SchoolProfile extends Model
                 $url = $this->maps_embed_url;
 
                 // mengambil nama tempat
-                if (preg_match("/!2s([^!]+)/", $url, $m)) {
+                if (preg_match('/!2s([^!]+)/', $url, $m)) {
                     return "https://www.google.com/maps/search/?api=1&query={$m[1]}";
                 }
 
@@ -37,8 +37,8 @@ class SchoolProfile extends Model
     protected function casts()
     {
         return [
-            "mission" => "array",
-            "social_links" => "array",
+            'mission' => 'array',
+            'social_links' => 'array',
         ];
     }
 }

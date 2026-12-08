@@ -9,15 +9,15 @@ class FileService
 {
     public static function get(string $path)
     {
-        if (!$path) {
+        if (! $path) {
             return null;
         }
 
-        if (!Storage::disk("public")->exists($path)) {
+        if (! Storage::disk('public')->exists($path)) {
             return null;
         }
 
-        return asset("storage/" . $path);
+        return asset('storage/'.$path);
     }
 
     public static function save(string $path, $file, $oldPath = null)
@@ -27,40 +27,40 @@ class FileService
         }
 
         $filename =
-            time() .
-            "-" .
-            rand(000000, 999999) .
-            "-" .
+            time().
+            '-'.
+            rand(000000, 999999).
+            '-'.
             $file->getClientOriginalName();
-        $file->storeAs("file/" . $path . "/", $filename, "public");
+        $file->storeAs('file/'.$path.'/', $filename, 'public');
 
-        $path = "file/" . $path . "/" . $filename;
+        $path = 'file/'.$path.'/'.$filename;
 
         $mimeType =
             MimeTypes::getDefault()->getExtensions($file->getMimeType())[0] ??
             null;
 
         return [
-            "file_path" => $path,
-            "file_original_name" => $file->getClientOriginalName(),
-            "file_name" => $filename,
-            "file_size" => $file->getSize(),
-            "mime_type" => $mimeType,
+            'file_path' => $path,
+            'file_original_name' => $file->getClientOriginalName(),
+            'file_name' => $filename,
+            'file_size' => $file->getSize(),
+            'mime_type' => $mimeType,
         ];
     }
 
     public static function destroy(string $path)
     {
-        Storage::disk("public")->delete($path);
+        Storage::disk('public')->delete($path);
     }
 
     public static function download(string $path, string $fileName)
     {
-        if (!Storage::disk("public")->exists($path)) {
-            throw new \Exception("File tidak ditemukan di server.");
+        if (! Storage::disk('public')->exists($path)) {
+            throw new \Exception('File tidak ditemukan di server.');
         }
 
-        $fullPath = Storage::disk("public")->path($path);
+        $fullPath = Storage::disk('public')->path($path);
 
         return response()->download($fullPath, $fileName);
     }

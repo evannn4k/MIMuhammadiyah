@@ -1,30 +1,31 @@
-import { Head, router } from '@inertiajs/react';
-import { dashboard } from '@/routes';
-import dashboardRoutes from '@/routes/dashboard';
-import { useModal } from '@/hooks/use-modal';
-import { useQueryParams } from '@/hooks/use-query-params';
-import { queryMock, mockSummary } from './mock';
-import type { Slider, SliderFilters, SliderSummary } from '@/types/slider';
-import SliderHeaderSection from './components/slider-header-section';
-import SliderToolbar from './components/slider-toolbar';
-import SliderList from './components/slider-list';
-import SliderFormModal from './components/slider-form-modal';
-import SliderDeleteModal from './components/slider-delete-modal';
+import { Head, router } from "@inertiajs/react";
+import { dashboard } from "@/routes";
+import dashboardRoutes from "@/routes/dashboard";
+import { useModal } from "@/hooks/use-modal";
+import { useQueryParams } from "@/hooks/use-query-params";
+import { queryMock, mockSummary } from "./mock";
+import type { Slider, SliderFilters, SliderSummary } from "@/types/slider";
+import SliderHeaderSection from "./components/slider-header-section";
+import SliderToolbar from "./components/slider-toolbar";
+import SliderList from "./components/slider-list";
+import SliderFormModal from "./components/slider-form-modal";
+import SliderDeleteModal from "./components/slider-delete-modal";
 import {
     index as sliderIndex,
     show as sliderShow,
-} from '@/routes/dashboard/slider';
+    publication as sliderPublication,
+} from "@/routes/dashboard/slider";
+import { LaravelPagination } from "@/types/pagination";
 
 interface SliderPageProps {
+    data: LaravelPagination<Slider>;
     filters: SliderFilters;
 }
 
-export default function SliderPage({ filters }: SliderPageProps) {
+export default function SliderPage({ data, filters }: SliderPageProps) {
     const modal = useModal();
     const indexUrl = sliderIndex.url({});
     const { query, updateQuery } = useQueryParams(indexUrl, filters);
-
-    const LaravelPaginationData = queryMock(query);
 
     const handleEdit = (slider: Slider) => {
         modal.openEdit(slider);
@@ -54,7 +55,7 @@ export default function SliderPage({ filters }: SliderPageProps) {
                 />
 
                 <SliderList
-                    data={LaravelPaginationData}
+                    data={data}
                     query={query}
                     updateQuery={updateQuery}
                     onEdit={handleEdit}
@@ -69,11 +70,11 @@ export default function SliderPage({ filters }: SliderPageProps) {
 SliderPage.layout = {
     breadcrumbs: [
         {
-            title: 'Dashboard',
+            title: "Dashboard",
             href: dashboard(),
         },
         {
-            title: 'Manajemen Slider & Banner Beranda',
+            title: "Manajemen Slider & Banner Beranda",
             href: dashboardRoutes.slider.index(),
         },
     ],

@@ -23,7 +23,6 @@ import type { LaravelPagination } from "@/types/pagination";
 import type { Gallery } from "@/types/gallery";
 import { PaginationPage } from "@/components/pagination-page";
 import { show as galleryShow } from "@/routes/dashboard/gallery";
-import { Separator } from "@/components/ui/separator";
 
 function getPublishedBadge(isPublished: boolean): any {
     if (isPublished) {

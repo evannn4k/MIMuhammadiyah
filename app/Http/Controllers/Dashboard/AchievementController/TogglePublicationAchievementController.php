@@ -21,17 +21,17 @@ class TogglePublicationAchievementController extends Controller
             return redirect()
                 ->back()
                 ->with(
-                    "success",
-                    "Berhasil mengubah status publikasi prestasi.",
+                    'success',
+                    'Berhasil mengubah status publikasi prestasi.',
                 );
         } catch (\Exception $e) {
-            Log::error("Error : " . $e->getMessage());
+            Log::error('Error : '.$e->getMessage());
 
             return redirect()
                 ->back()
                 ->with(
-                    "error",
-                    "Terjadi kesalahan sistem. Silahkan coba lagi.",
+                    'error',
+                    'Terjadi kesalahan sistem. Silahkan coba lagi.',
                 );
         }
     }

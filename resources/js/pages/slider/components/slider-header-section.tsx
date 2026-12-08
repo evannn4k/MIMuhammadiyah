@@ -12,7 +12,8 @@ export default function SliderHeaderSection({
     return (
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div className="flex max-w-3xl flex-col gap-1.5">
-                <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                <h1 className="text-2xl font-bold tracking-tight te
+                    xt-foreground sm:text-3xl">
                     Manajemen Slider & Banner Beranda
                 </h1>
                 <p className="text-sm leading-relaxed text-muted-foreground">

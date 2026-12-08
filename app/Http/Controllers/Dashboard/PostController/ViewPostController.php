@@ -12,67 +12,67 @@ class ViewPostController
 {
     public function index(Request $request): Response
     {
-        $search = $request->input("search");
-        $category = $request->input("category");
-        $status = $request->input("status");
-        $perPage = $request->input("per_page") ?? 10;
+        $search = $request->input('search');
+        $category = $request->input('category');
+        $status = $request->input('status');
+        $perPage = $request->input('per_page') ?? 10;
 
         $posts = Post::with([
-            "author" => fn($q) => $q->select(["id", "name"]),
+            'author' => fn ($q) => $q->select(['id', 'name']),
         ])
             ->select([
-                "id",
-                "author_id",
-                "slug",
-                "title",
-                "excerpt",
-                "image_path",
-                "status",
-                "category",
-                "published_at",
-                "is_pinned",
+                'id',
+                'author_id',
+                'slug',
+                'title',
+                'excerpt',
+                'image_path',
+                'status',
+                'category',
+                'published_at',
+                'is_pinned',
             ])
             ->when(
                 $search,
-                fn($query) => $query->where(function ($q) use ($search) {
-                    $q->where("title", "ilike", "%{$search}%")->orWhere(
-                        "excerpt",
-                        "ilike",
+                fn ($query) => $query->where(function ($q) use ($search) {
+                    $q->where('title', 'ilike', "%{$search}%")->orWhere(
+                        'excerpt',
+                        'ilike',
                         "%{$search}%",
                     );
                 }),
             )
             ->when(
                 $category,
-                fn($query) => $query->where("category", $category),
+                fn ($query) => $query->where('category', $category),
             )
-            ->when($status, fn($query) => $query->where("status", $status))
-            ->orderBy("is_pinned", "desc")
+            ->when($status, fn ($query) => $query->where('status', $status))
+            ->orderBy('is_pinned', 'desc')
             ->paginate($perPage)
             ->withQueryString()
-            ->through(fn(Post $post) => $post->append("image_url"));
+            ->through(fn (Post $post) => $post->append('image_url'));
 
         $data = PaginationFormatter::format($posts);
 
-        return Inertia::render("post/page", [
-            "data" => $data,
-            "filters" => $request->only([
-                "search",
-                "category",
-                "status",
-                "page",
-                "per_page",
+        return Inertia::render('post/page', [
+            'data' => $data,
+            'filters' => $request->only([
+                'search',
+                'category',
+                'status',
+                'page',
+                'per_page',
             ]),
         ]);
     }
 
     public function show(string $slug): Response
     {
-        $data = Post::where("slug", $slug)
+        $data = Post::where('slug', $slug)
             ->first()
-            ->append("image_url")
+            ->append('image_url')
             ->toArray();
 
-        return Inertia::render("post/show", ["data" => $data]);
+        return Inertia::render('post/show', ['data' => $data]);
     }
 }

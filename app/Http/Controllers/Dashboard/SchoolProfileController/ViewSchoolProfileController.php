@@ -17,21 +17,21 @@ class ViewSchoolProfileController
         // TODO(backend): replace with actual database query
         $schoolProfile = SchoolProfile::first()->toArray();
 
-        $fileFields = ["logo", "headmaster_photo", "org_structure_image"];
+        $fileFields = ['logo', 'headmaster_photo', 'org_structure_image'];
 
         foreach ($fileFields as $field) {
             $path = $schoolProfile[$field];
 
             if ($path) {
                 $imageUrl = $this->fileService->get($path);
-                $schoolProfile[$field . "_link"] = $imageUrl;
+                $schoolProfile[$field.'_link'] = $imageUrl;
             }
 
             unset($schoolProfile[$field]);
         }
 
-        return Inertia::render("school-profile/page", [
-            "data" => $schoolProfile,
+        return Inertia::render('school-profile/page', [
+            'data' => $schoolProfile,
         ]);
     }
 }

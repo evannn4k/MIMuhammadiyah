@@ -11,15 +11,13 @@ import {
 } from "@/components/ui/dialog";
 import { FormFieldWrapper } from "@/components/form-field-wrapper";
 import FormField from "@/components/form-field";
-import { Switch } from "@/components/ui/switch";
-import { Label } from "@/components/ui/label";
 import type { useModalType } from "@/types/modal";
 import type {
     GalleryCategory,
     GalleryFormData,
     Gallery,
 } from "@/types/gallery";
-import { Upload, Image as ImageIcon, Calendar, Save } from "lucide-react";
+import { Image as ImageIcon, Save } from "lucide-react";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { create, update } from "@/routes/dashboard/gallery";
 import { Card, CardContent } from "@/components/ui/card";
@@ -113,8 +111,6 @@ export default function GalleryFormModal({ modal }: GalleryFormModalProps) {
         { label: "Keagamaan", value: "keagamaan" },
         { label: "Lainnya", value: "lainnya" },
     ];
-
-    console.log(data);
 
     return (
         <Dialog
