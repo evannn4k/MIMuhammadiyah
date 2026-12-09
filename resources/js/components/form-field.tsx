@@ -83,8 +83,13 @@ export default function FormField({
     const isControlled = value !== undefined;
 
     return (
-        <Field className={cn("flex w-full flex-col gap-2", className)}>
-            {label && type !== "checkbox" && type !== "switch" && (
+        <Field
+            className={cn(
+                "flex w-full flex-col justify-start gap-2 ",
+                className,
+            )}
+        >
+            {label && type !== "checkbox" && (
                 <Label
                     htmlFor={name}
                     className={cn(invalid && "text-destructive")}
@@ -162,7 +167,7 @@ export default function FormField({
                     </Label>
                 </div>
             ) : type === "switch" ? (
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 flex-1">
                     <Switch
                         id={name}
                         name={name}
@@ -174,12 +179,6 @@ export default function FormField({
                         disabled={disabled}
                         {...ariaProps}
                     />
-                    <Label
-                        htmlFor={name}
-                        className="cursor-pointer select-none"
-                    >
-                        {label}
-                    </Label>
                 </div>
             ) : type === "file" ? (
                 <>

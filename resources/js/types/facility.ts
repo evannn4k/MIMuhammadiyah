@@ -1,21 +1,19 @@
 export interface Facility {
     id: number;
     name: string;
-    slug: string;
-    description: string;
-    image_url: string;
-    capacity: number;
-    capacity_label: string;
-    condition: 'good' | 'fair' | 'repair';
-    status: 'active' | 'inactive';
-    published: boolean;
+    description: string | null;
+    image_path: string | null;
+    capacity: string | null;
+    condition: 'baik' | 'cukup' | 'perlu_perbaikan' | null;
+    is_active: boolean;
+    created_at: string;
+    updated_at: string;
 }
 
 export interface FacilityFilters {
     search?: string;
     condition?: string;
     capacity?: string;
-    status?: string;
     page?: number;
     per_page?: number;
     sort?: string;

@@ -3,7 +3,6 @@
 import { Head } from '@inertiajs/react';
 import { dashboard } from '@/routes';
 import dashboardRoutes from '@/routes/dashboard';
-import { mockFacilities } from './mock';
 import type { Facility } from '@/types/facility';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -23,7 +22,16 @@ interface FacilityShowProps {
 
 export default function FacilityShow({ id }: FacilityShowProps) {
     const facility =
-        mockFacilities.find((f) => f.id === Number(id)) ?? mockFacilities[0];
+        /** @todo ambil dari API server; sementara mock */
+        {
+            id: '1',
+            name: 'Laboratorium Komputer',
+            description: 'Ruang komputer untuk kegiatan pembelajaran dan pelatihan.',
+            image_path: null,
+            capacity: '30',
+            condition: 'baik',
+            is_active: true,
+        };
 
     return (
         <>
@@ -31,19 +39,21 @@ export default function FacilityShow({ id }: FacilityShowProps) {
             <div className="flex h-full flex-1 flex-col gap-6 overflow-x-auto rounded-xl p-4">
                 <div className="flex items-start justify-between gap-4">
                     <div className="flex items-center gap-4">
-                        <div className="relative h-20 w-32 flex-shrink-0 overflow-hidden rounded-lg bg-muted shadow-sm">
-                            <img
-                                src={facility.image_url}
-                                alt={facility.name}
-                                className="h-full w-full object-cover"
-                            />
+                        <div className="relative h-24 w-28 flex-shrink-0 overflow-hidden rounded-lg bg-muted shadow-sm">
+                            {facility.image_path
+                                ? <img
+                                    src={`/storage/${facility.image_path}`}
+                                    alt={facility.name}
+                                    className="h-full w-full object-cover"
+                                />
+                                : null}
                         </div>
                         <div>
                             <h2 className="text-2xl font-bold">
                                 {facility.name}
                             </h2>
                             <p className="text-sm text-muted-foreground">
-                                {facility.slug}
+                                {facility.capacity} Siswa
                             </p>
                         </div>
                     </div>
@@ -69,9 +79,7 @@ export default function FacilityShow({ id }: FacilityShowProps) {
                                         <label className="text-xs font-medium text-muted-foreground">
                                             Kapasitas Ruang
                                         </label>
-                                        <p className="font-semibold">
-                                            {facility.capacity_label}
-                                        </p>
+                                        <p className="font-semibold">{facility.capacity}</p>
                                     </div>
                                     <div className="space-y-1">
                                         <label className="text-xs font-medium text-muted-foreground">
@@ -99,27 +107,21 @@ export default function FacilityShow({ id }: FacilityShowProps) {
                             <CardHeader>
                                 <CardTitle className="flex items-center gap-2">
                                     <Eye className="size-5" />
-                                    Status Publikasi Web
+                                    Status Publikasi
                                 </CardTitle>
                             </CardHeader>
                             <CardContent className="space-y-4">
                                 <div className="flex items-center gap-3 rounded-lg bg-muted/50 p-3">
                                     <Badge
                                         variant={
-                                            facility.published
-                                                ? 'default'
-                                                : 'outline'
+                                            facility.is_active ? 'default' : 'outline'
                                         }
                                     >
-                                        {facility.published
-                                            ? 'Tampil di Publik'
-                                            : 'Draft / Disembunyikan'}
+                                        {facility.is_active ? 'Tampil di Publik' : 'Draft / Disembunyikan'}
                                     </Badge>
                                 </div>
                                 <p className="text-sm text-muted-foreground">
-                                    Fasilitas ini dapat diakses oleh calon wali
-                                    murid dan masyarakat melalui portal resmi
-                                    sekolah.
+                                    Fasilitas ini dapat diakses oleh calon wali murid dan masyarakat melalui portal resmi sekolah.
                                 </p>
                             </CardContent>
                         </Card>
@@ -129,20 +131,3 @@ export default function FacilityShow({ id }: FacilityShowProps) {
         </>
     );
 }
-
-FacilityShow.layout = {
-    breadcrumbs: [
-        {
-            title: 'Dashboard',
-            href: dashboard().url,
-        },
-        {
-            title: 'Manajemen Sarana & Fasilitas Sekolah',
-            href: '#',
-        },
-        {
-            title: 'Detail',
-            href: '#',
-        },
-    ],
-};

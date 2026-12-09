@@ -25,7 +25,6 @@ const statuses = [
     { value: "all", label: "Semua Status" },
     { value: "active", label: "Aktif" },
     { value: "inactive", label: "Non-Aktif" },
-    { value: "scheduled", label: "Terjadwal" },
 ];
 
 export default function SliderToolbar({

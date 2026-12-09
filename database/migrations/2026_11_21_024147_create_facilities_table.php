@@ -14,9 +14,8 @@ return new class extends Migration
         Schema::create('facilities', function (Blueprint $table) {
             $table->id();
             $table->string('name', 255);
-            $table->string('slug', 255)->unique();
             $table->text('description')->nullable();
-            $table->string('iamge_path', 255)->nullable();
+            $table->string('image_path', 255)->nullable();
             $table->string('capacity', 50)->nullable();
             $table
                 ->enum('condition', ['baik', 'cukup', 'perlu_perbaikan'])

@@ -170,7 +170,7 @@ export default function GalleryGrid({
                                         onClick={() => onView(item)}
                                         title="Lihat Foto"
                                     >
-                                        <Eye className="size-3.5" />
+                                        <Eye />
                                         <span className="hidden lg:inline">
                                             Preview
                                         </span>
@@ -181,7 +181,7 @@ export default function GalleryGrid({
                                         className="h-8 px-2 text-xs"
                                         title="Unduh Foto"
                                     >
-                                        <Download className="size-3.5" />
+                                        <Download />
                                         <span className="hidden lg:inline">
                                             Unduh
                                         </span>

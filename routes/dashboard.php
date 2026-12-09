@@ -7,6 +7,9 @@ use App\Http\Controllers\Dashboard\AchievementController\UpdateAchievementContro
 use App\Http\Controllers\Dashboard\AchievementController\ViewAchievementController;
 use App\Http\Controllers\Dashboard\ContactMessageController\ViewContactMessageController;
 use App\Http\Controllers\Dashboard\FacilityController\ViewFacilityController;
+use App\Http\Controllers\Dashboard\FacilityController\CreateFacilityController;
+use App\Http\Controllers\Dashboard\FacilityController\UpdateFacilityController;
+use App\Http\Controllers\Dashboard\FacilityController\DeleteFacilityController;
 use App\Http\Controllers\Dashboard\GalleryController\CreateGalleryController;
 use App\Http\Controllers\Dashboard\GalleryController\DeleteGalleryController;
 use App\Http\Controllers\Dashboard\GalleryController\UpdateGalleryController;
@@ -29,6 +32,9 @@ use App\Http\Controllers\Dashboard\SliderController\TogglePublicationSliderContr
 use App\Http\Controllers\Dashboard\SliderController\UpdateSliderController;
 use App\Http\Controllers\Dashboard\SliderController\ViewSliderController;
 use App\Http\Controllers\Dashboard\SocialLinkController\ViewSocialLinkController;
+use App\Http\Controllers\Dashboard\StaffController\CreateStaffController;
+use App\Http\Controllers\Dashboard\StaffController\DeleteStaffController;
+use App\Http\Controllers\Dashboard\StaffController\UpdateStaffController;
 use App\Http\Controllers\Dashboard\StaffController\ViewStaffController;
 use App\Http\Controllers\Dashboard\UserController\CreateUserController;
 use App\Http\Controllers\Dashboard\UserController\DeleteUserController;
@@ -148,6 +154,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::get('{staff}', [ViewStaffController::class, 'show'])->name(
                 'show',
             );
+            Route::post('', CreateStaffController::class)->name('create');
+            Route::put('{staff}', UpdateStaffController::class)->name('update');
+            Route::delete('{staff}', DeleteStaffController::class)->name('delete');
         });
 
     // Facility (Fasilitas)
@@ -161,6 +170,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
                 ViewFacilityController::class,
                 'show',
             ])->name('show');
+
+            Route::post('', CreateFacilityController::class)->name('create');
+            Route::put('{facility}', UpdateFacilityController::class)->name('update');
+            Route::delete('{facility}', DeleteFacilityController::class)->name('delete');
         });
 
     // Slider

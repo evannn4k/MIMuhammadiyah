@@ -1,5 +1,6 @@
 'use client';
 
+import { router } from '@inertiajs/react';
 import {
     AlertDialog,
     AlertDialogAction,
@@ -14,6 +15,7 @@ import { Button } from '@/components/ui/button';
 import { Trash2 } from 'lucide-react';
 import type { useModalType } from '@/types/modal';
 import type { Facility } from '@/types/facility';
+import { deleteMethod as facilityDelete } from '@/routes/dashboard/facility';
 
 interface FacilityDeleteModalProps {
     modal: useModalType;
@@ -23,10 +25,18 @@ export default function FacilityDeleteModal({
     modal,
 }: FacilityDeleteModalProps) {
     const data = modal.data as Facility | undefined;
+    const id = data?.id;
 
     const handleConfirmDelete = () => {
-        // TODO(backend): replace with Wayfinder action route
-        modal.closeModal();
+        if (id) {
+            router.delete(facilityDelete.url(id), {
+                preserveScroll: true,
+                preserveState: true,
+                onSuccess: () => {
+                    modal.closeModal();
+                },
+            });
+        }
     };
 
     return (

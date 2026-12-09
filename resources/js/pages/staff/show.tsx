@@ -1,23 +1,19 @@
 import { Head } from '@inertiajs/react';
 import { dashboard } from '@/routes';
 import dashboardRoutes from '@/routes/dashboard';
-import { mockStaff } from './mock';
 import StaffDetail from './components/staff-detail';
 import type { Staff } from '@/types/staff';
 
 interface StaffShowProps {
-    id: string;
+    data: Staff;
 }
 
-export default function StaffShow({ id }: StaffShowProps) {
-    // TODO(backend): replace with real data from props
-    const staff = mockStaff.find((s) => s.id === Number(id)) ?? mockStaff[0];
-
+export default function StaffShow({ data }: StaffShowProps) {
     return (
         <>
-            <Head title={staff.name} />
+            <Head title={data.name} />
             <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
-                <StaffDetail staff={staff} />
+                <StaffDetail staff={data} />
             </div>
         </>
     );

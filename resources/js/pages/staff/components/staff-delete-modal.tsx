@@ -1,60 +1,35 @@
-'use client';
-
-import {
-    AlertDialog,
-    AlertDialogAction,
-    AlertDialogCancel,
-    AlertDialogContent,
-    AlertDialogDescription,
-    AlertDialogFooter,
-    AlertDialogHeader,
-    AlertDialogTitle,
-    AlertDialogTrigger,
-} from '@/components/ui/alert-dialog';
-import { Button } from '@/components/ui/button';
-import { Trash2 } from 'lucide-react';
-import { useModal } from '@/hooks/use-modal';
-import type { Staff } from '@/types/staff';
+import type { useModalType } from "@/types/modal";
+import { DeleteAlert } from "@/components/delete-alert";
+import { router } from "@inertiajs/react";
+import { deleteMethod as staffDelete } from "@/routes/dashboard/staff";
+import type { Staff } from "@/types/staff";
 
 interface StaffDeleteModalProps {
-    modal: ReturnType<typeof useModal>;
+    modal: useModalType;
 }
 
 export default function StaffDeleteModal({ modal }: StaffDeleteModalProps) {
-    const data = modal.data as Staff | undefined;
+    const item = modal.data as Staff | null;
 
-    const handleConfirmDelete = () => {
-        // TODO(backend): replace with Wayfinder action route
-        // router.delete(route('dashboard.staff.delete', data?.id), { preserveScroll: true });
-        modal.closeModal();
+    const handleDelete = (record: Record<string, any>) => {
+        if (!record) return;
+        router.delete(staffDelete.url(record.id), {
+            preserveScroll: true,
+            preserveState: true,
+            onSuccess: () => {
+                modal.closeModal();
+            },
+        });
     };
 
+    if (!item) return null;
+
     return (
-        <AlertDialog
-            open={modal.isOpen('delete')}
-            onOpenChange={modal.closeModal}
-        >
-            <AlertDialogContent>
-                <AlertDialogHeader>
-                    <AlertDialogTitle>Hapus Data Guru / Staf</AlertDialogTitle>
-                    <AlertDialogDescription>
-                        Apakah Anda yakin ingin menghapus{' '}
-                        <strong>{data?.name ?? 'data ini'}</strong>? Tindakan
-                        ini tidak dapat dibatalkan. Data yang dihapus tidak
-                        dapat dipulihkan.
-                    </AlertDialogDescription>
-                </AlertDialogHeader>
-                <AlertDialogFooter>
-                    <AlertDialogCancel>Batal</AlertDialogCancel>
-                    <AlertDialogAction
-                        onClick={handleConfirmDelete}
-                        className="bg-destructive hover:bg-destructive/90"
-                    >
-                        <Trash2 className="mr-2 size-4" />
-                        Hapus Permanen
-                    </AlertDialogAction>
-                </AlertDialogFooter>
-            </AlertDialogContent>
-        </AlertDialog>
+        <DeleteAlert
+            modal={modal}
+            title="Hapus Data Guru & Staf"
+            description={`Anda akan menghapus data "${item.name}". Tindakan ini tidak dapat dibatalkan dan foto profil serta data terkait akan dihapus permanen dari sistem.`}
+            handleDelete={handleDelete}
+        />
     );
 }

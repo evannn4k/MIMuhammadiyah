@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { useForm } from '@inertiajs/react';
-import type { ComponentProps } from 'react';
-import { Button } from '@/components/ui/button';
+import { useForm } from "@inertiajs/react";
+import { useState, useEffect, type ComponentProps } from "react";
+import { Button } from "@/components/ui/button";
 import {
     Dialog,
     DialogContent,
@@ -10,11 +10,15 @@ import {
     DialogTitle,
     DialogFooter,
     DialogDescription,
-} from '@/components/ui/dialog';
-import FormField from '@/components/form-field';
-import FormFieldWrapper from '@/components/form-field-wrapper';
-import type { useModalType } from '@/types/modal';
-import type { Facility } from '@/types/facility';
+} from "@/components/ui/dialog";
+import { FormFieldWrapper } from "@/components/form-field-wrapper";
+import FormField from "@/components/form-field";
+import type { useModalType } from "@/types/modal";
+import type { Facility } from "@/types/facility";
+import { Upload } from "lucide-react";
+import { AspectRatio } from "@/components/ui/aspect-ratio";
+import { Spinner } from "@/components/ui/spinner";
+import { create, update as updateFacility } from "@/routes/dashboard/facility";
 
 type FieldConfig = ComponentProps<typeof FormField>;
 
@@ -24,8 +28,12 @@ interface FacilityFormModalProps {
 
 export default function FacilityFormModal({ modal }: FacilityFormModalProps) {
     const { isOpen, closeModal } = modal;
+    const isEdit = isOpen("edit");
     const data = (modal.data ?? null) as Facility | null;
-    const isEdit = isOpen('edit');
+
+    const [previewUrl, setPreviewUrl] = useState<string | null>(
+        data?.image_path ? `/storage/${data.image_path}` : null,
+    );
 
     const {
         data: form,
@@ -35,156 +43,230 @@ export default function FacilityFormModal({ modal }: FacilityFormModalProps) {
         processing,
         errors,
         reset,
-    } = useForm({
-        name: data?.name ?? '',
-        slug: data?.slug ?? '',
-        description: data?.description ?? '',
-        image_url: data?.image_url ?? '',
-        capacity: data?.capacity ?? 0,
-        capacity_label: data?.capacity_label ?? '',
-        condition: data?.condition ?? 'good',
-        status: data?.status ?? 'active',
-        published: data?.published ?? false,
+        clearErrors,
+    } = useForm<{
+        name: string;
+        description: string | null;
+        image_path: File | null;
+        capacity: string | null;
+        condition: string | null;
+        is_active: boolean;
+    }>({
+        name: data?.name ?? "",
+        description: data?.description ?? null,
+        image_path: null,
+        capacity: data?.capacity ?? "",
+        condition: data?.condition ?? "baik",
+        is_active: data?.is_active ?? true,
     });
 
-    const fields: FieldConfig[] = [
-        {
-            name: 'name',
-            label: 'Nama Fasilitas',
-            className: 'sm:col-span-2',
-            placeholder: 'Laboratorium Komputer & AI',
-        },
-        {
-            name: 'slug',
-            label: 'Slug URL',
-            placeholder: '/fasilitas/lab-komputer-ai',
-        },
-        {
-            name: 'description',
-            label: 'Deskripsi & Spesifikasi',
-            type: 'textarea',
-            placeholder: 'Deskripsi lengkap fasilitas...',
-        },
-        {
-            name: 'image_url',
-            label: 'URL Gambar / Thumbnail',
-            placeholder: 'https://...',
-        },
-        {
-            name: 'capacity',
-            label: 'Kapasitas',
-            type: 'number',
-            placeholder: '40',
-        },
-        {
-            name: 'capacity_label',
-            label: 'Label Kapasitas',
-            placeholder: '40 Siswa',
-        },
-        {
-            name: 'condition',
-            label: 'Kondisi Fisik',
-            type: 'select',
-            options: [
-                { label: 'Baik', value: 'good' },
-                { label: 'Cukup', value: 'fair' },
-                { label: 'Perlu Perbaikan', value: 'repair' },
-            ],
-            placeholder: 'Pilih kondisi',
-        },
-        {
-            name: 'status',
-            label: 'Status',
-            type: 'select',
-            options: [
-                { label: 'Aktif', value: 'active' },
-                { label: 'Tidak Aktif', value: 'inactive' },
-            ],
-            placeholder: 'Pilih status',
-        },
-        {
-            name: 'published',
-            label: 'Tampil di Website Publik',
-            type: 'checkbox',
-        },
-    ];
+    useEffect(() => {
+        if (data) {
+            setData({
+                name: data.name ?? "",
+                description: data.description ?? null,
+                image_path: null,
+                capacity: data.capacity ?? "",
+                condition: data.condition ?? "baik",
+                is_active: data.is_active ?? true,
+            });
+            if (data.image_path) {
+                setPreviewUrl(`/storage/${data.image_path}`);
+            }
+        } else {
+            reset();
+            setPreviewUrl(null);
+        }
+    }, [data, isOpen("create") || isOpen("edit")]);
 
-    const createAction = '/dashboard/profil-sekolah/fasilitas';
-    const updateAction = (id: number) =>
-        `/dashboard/profil-sekolah/fasilitas/${id}`;
+    const handleImageChange = (file: File | null) => {
+        if (!file) {
+            return;
+        }
+        if (previewUrl && previewUrl.startsWith("blob:")) {
+            URL.revokeObjectURL(previewUrl);
+        }
+        const newUrl = URL.createObjectURL(file);
+        setPreviewUrl(newUrl);
+        setData("image_path", file);
+    };
+
+    const handleClose = () => {
+        if (previewUrl && previewUrl.startsWith("blob:")) {
+            URL.revokeObjectURL(previewUrl);
+        }
+        closeModal();
+    };
+
+    const createAction = create.url();
+    const updateAction = (id: number) => updateFacility.url(id);
 
     const submit = (e: React.FormEvent) => {
         e.preventDefault();
         const action = isEdit && data ? updateAction(data.id) : createAction;
 
+        const options = {
+            preserveScroll: true,
+            preserveState: true,
+            onSuccess: () => {
+                clearErrors();
+                handleClose();
+            },
+        };
+
         if (isEdit) {
-            put(action, {
-                onBefore: () => false,
-                preserveScroll: true,
-                preserveState: true,
-                onSuccess: () => closeModal(),
-            });
+            put(action, options);
         } else {
-            post(action, {
-                onBefore: () => false,
-                preserveScroll: true,
-                preserveState: true,
-                onSuccess: () => closeModal(),
-            });
+            post(action, options);
         }
-        closeModal();
     };
+
+    const fields: FieldConfig[] = [
+        {
+            name: "name",
+            label: "Nama Fasilitas",
+            required: true,
+            placeholder: "Laboratorium Komputer & AI",
+        },
+        {
+            name: "capacity",
+            label: "Kapasitas",
+            type: "text",
+            placeholder: "40",
+            required: false,
+        },
+        {
+            name: "condition",
+            label: "Kondisi Fisik",
+            type: "select",
+            required: false,
+            options: [
+                { label: "Baik", value: "baik" },
+                { label: "Cukup", value: "cukup" },
+                { label: "Perlu Perbaikan", value: "perlu_perbaikan" },
+            ],
+            placeholder: "Pilih kondisi",
+        },
+        {
+            name: "is_active",
+            type: "switch",
+            label: "Aktif",
+        },
+        {
+            name: "description",
+            label: "Deskripsi & Spesifikasi",
+            type: "textarea",
+            placeholder: "Deskripsi lengkap fasilitas...",
+            required: false,
+            className: "sm:col-span-2",
+        },
+    ];
 
     return (
         <Dialog
-            key={data?.id ?? 'create'}
-            open={isOpen('create') || isOpen('edit')}
-            onOpenChange={closeModal}
+            key={data?.id ?? "create"}
+            open={isOpen("create") || isOpen("edit")}
+            onOpenChange={handleClose}
         >
-            <DialogContent className="sm:max-w-2xl">
+            <DialogContent className="max-h-[95vh] overflow-y-auto sm:max-w-3xl">
                 <DialogHeader>
                     <DialogTitle>
                         {isEdit
-                            ? 'Edit Data Fasilitas'
-                            : 'Tambah Fasilitas Baru'}
+                            ? "Edit Data Fasilitas"
+                            : "Tambah Fasilitas Baru"}
                     </DialogTitle>
                     <DialogDescription>
                         {isEdit
-                            ? 'Perbarui data sarana dan prasarana di bawah ini.'
-                            : 'Lengkapi data sarana dan prasarana baru di bawah ini.'}
+                            ? "Perbarui data sarana dan prasarana di bawah ini."
+                            : "Lengkapi data sarana dan prasarana baru di bawah ini."}
                     </DialogDescription>
                 </DialogHeader>
-                <form onSubmit={submit}>
-                    <FormFieldWrapper cols={2}>
-                        {fields.map((field) => (
-                            <FormField
-                                key={field.name}
-                                {...field}
-                                value={form[field.name as keyof typeof form]}
-                                onChange={(val) =>
-                                    setData(field.name as any, val)
-                                }
-                                onCheckedChange={(checked) =>
-                                    setData(field.name as any, checked)
-                                }
-                                error={(errors as any)[field.name]}
-                            />
-                        ))}
-                    </FormFieldWrapper>
-                    <DialogFooter>
+
+                <form
+                    onSubmit={submit}
+                    id="facility-form"
+                    className="space-y-6"
+                >
+                    <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+                        {/* Left Column: Fields looped (2/3 = 8/12) */}
+                        <div className="space-y-4 lg:col-span-8">
+                            <FormFieldWrapper cols={2}>
+                                {fields.map((field) => (
+                                    <FormField
+                                        key={field.name}
+                                        {...field}
+                                        value={
+                                            form[
+                                                field.name as keyof typeof form
+                                            ] as any
+                                        }
+                                        onChange={(val) =>
+                                            setData(field.name as any, val)
+                                        }
+                                        onCheckedChange={(checked) =>
+                                            setData(field.name as any, checked)
+                                        }
+                                        error={(errors as any)[field.name]}
+                                    />
+                                ))}
+                            </FormFieldWrapper>
+                        </div>
+
+                        {/* Right Column: Image Preview & Upload (1/3 = 4/12) */}
+                        <div className="space-y-4 lg:col-span-4">
+                            <FormFieldWrapper cols={1}>
+                                <div className="relative w-full overflow-hidden rounded-lg border border-border bg-muted shadow-sm">
+                                    <AspectRatio ratio={4 / 3}>
+                                        {previewUrl ? (
+                                            <img
+                                                src={previewUrl}
+                                                alt="Preview"
+                                                className="h-full w-full object-cover"
+                                            />
+                                        ) : (
+                                            <div className="flex h-full flex-col items-center justify-center gap-1 text-muted-foreground">
+                                                <Upload className="size-8" />
+                                                <span className="text-xs">
+                                                    Belum ada gambar
+                                                </span>
+                                            </div>
+                                        )}
+                                    </AspectRatio>
+                                </div>
+                                <FormField
+                                    name="image_path"
+                                    type="file"
+                                    label="Gambar Fasilitas"
+                                    onChange={(val) =>
+                                        handleImageChange(val as File | null)
+                                    }
+                                    error={errors.image_path}
+                                    description="Format: JPG, JPEG, PNG, WebP. Maks: 5MB."
+                                />
+                            </FormFieldWrapper>
+                        </div>
+                    </div>
+
+                    <DialogFooter className="pt-4">
                         <Button
                             type="button"
                             variant="outline"
-                            onClick={closeModal}
+                            onClick={handleClose}
                         >
                             Batal
                         </Button>
-                        <Button type="submit" disabled={processing}>
-                            {processing
-                                ? 'Menyimpan...'
-                                : isEdit
-                                  ? 'Simpan'
-                                  : 'Tambah'}
+                        <Button
+                            type="submit"
+                            disabled={processing}
+                            className="gap-2"
+                        >
+                            {processing ? (
+                                <Spinner />
+                            ) : isEdit ? (
+                                "Simpan"
+                            ) : (
+                                "Tambah"
+                            )}
                         </Button>
                     </DialogFooter>
                 </form>

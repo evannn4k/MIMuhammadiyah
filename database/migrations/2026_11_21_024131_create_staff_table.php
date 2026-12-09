@@ -17,11 +17,10 @@ return new class extends Migration
             $table->string('nip_nuptk', 30)->nullable();
             $table->enum('type', ['leadership', 'teacher', 'staff']);
             $table->string('position', 100);
-            $table->string('subject', 100)->nullable();
             $table->string('education', 100)->nullable();
             $table->string('image_path', 255)->nullable();
             $table->text('bio')->nullable();
-            $table->boolean('is_active')->default(true);
+            $table->boolean('is_active')->default(false);
             $table->timestamps();
         });
     }

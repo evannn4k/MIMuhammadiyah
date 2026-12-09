@@ -1,26 +1,22 @@
 export interface Staff {
     id: number;
     name: string;
-    email: string;
-    avatar: string;
-    nip: string;
-    nuptk: string;
-    group: 'Leadership' | 'Teacher' | 'Staff (GTK)';
+    nip_nuptk: string;
+    type: "leadership" | "teacher" | "staff";
     position: string;
-    subject: string;
     education: string;
-    education_institution: string;
-    status: 'active' | 'hidden' | 'on_leave';
-    status_label: string;
+    image_path?: string;
+    image_url?: string;
+    bio: string;
+    is_active: boolean;
 }
 
 export interface StaffFilters {
     search?: string;
-    group?: string;
-    subject?: string;
+    type?: string;
     status?: string;
     page?: number;
     per_page?: number;
     sort?: string;
-    direction?: 'asc' | 'desc';
+    direction?: "asc" | "desc";
 }
