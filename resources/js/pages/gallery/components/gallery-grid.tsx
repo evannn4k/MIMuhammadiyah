@@ -23,6 +23,7 @@ import type { LaravelPagination } from "@/types/pagination";
 import type { Gallery } from "@/types/gallery";
 import { PaginationPage } from "@/components/pagination-page";
 import { show as galleryShow } from "@/routes/dashboard/gallery";
+import { Empty, EmptyMedia, EmptyTitle, EmptyDescription, EmptyHeader } from "@/components/ui/empty";
 
 function getPublishedBadge(isPublished: boolean): any {
     if (isPublished) {
@@ -191,9 +192,17 @@ export default function GalleryGrid({
                         </Card>
                     ))
                 ) : (
-                    <div className="col-span-full flex h-64 items-center justify-center">
-                        <p className="text-muted-foreground">Tidak ada data.</p>
-                    </div>
+                    <Empty>
+                        <EmptyMedia variant="icon">
+                            <ImageIcon className="size-6 text-muted-foreground" />
+                        </EmptyMedia>
+                        <EmptyHeader>
+                            <EmptyTitle>Tidak ada galeri</EmptyTitle>
+                            <EmptyDescription>
+                                Belum ada galeri yang ditambahkan.
+                            </EmptyDescription>
+                        </EmptyHeader>
+                    </Empty>
                 )}
             </CardContent>
             {/* Pagination */}

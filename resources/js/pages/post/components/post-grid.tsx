@@ -22,6 +22,7 @@ import type { Post } from "@/types/post";
 import { PaginationPage } from "@/components/pagination-page";
 import { show as showPost } from "@/routes/dashboard/post";
 import { DEFAULT_THUMBNAIL } from "@/constans/app-constans";
+import { Empty, EmptyMedia, EmptyTitle, EmptyDescription, EmptyHeader } from "@/components/ui/empty";
 
 interface PostTableProps {
     data: LaravelPagination<Post>;
@@ -114,11 +115,18 @@ export default function PostGrid({ data, query, updateQuery }: PostTableProps) {
                             </Link>
                         ))
                     ) : (
-                        <div className="col-span-full flex flex-col items-center justify-center gap-2 py-12 text-muted-foreground">
-                            <FileText className="size-12 opacity-50" />
-                            <p className="text-sm">
-                                Belum ada berita yang ditampilkan.
-                            </p>
+                        <div className="col-span-full py-12">
+                            <Empty>
+                                <EmptyMedia variant="icon">
+                                    <FileText className="size-6 text-muted-foreground" />
+                                </EmptyMedia>
+                                <EmptyHeader>
+                                    <EmptyTitle>Tidak ada berita</EmptyTitle>
+                                    <EmptyDescription>
+                                        Belum ada berita yang ditampilkan atau sesuai dengan pencarian Anda.
+                                    </EmptyDescription>
+                                </EmptyHeader>
+                            </Empty>
                         </div>
                     )}
                 </div>

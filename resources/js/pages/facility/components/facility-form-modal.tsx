@@ -15,7 +15,7 @@ import { FormFieldWrapper } from "@/components/form-field-wrapper";
 import FormField from "@/components/form-field";
 import type { useModalType } from "@/types/modal";
 import type { Facility } from "@/types/facility";
-import { Upload } from "lucide-react";
+import { Save, Upload } from "lucide-react";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Spinner } from "@/components/ui/spinner";
 import { create, update as updateFacility } from "@/routes/dashboard/facility";
@@ -111,6 +111,7 @@ export default function FacilityFormModal({ modal }: FacilityFormModalProps) {
             onSuccess: () => {
                 clearErrors();
                 handleClose();
+                reset();
             },
         };
 
@@ -260,13 +261,8 @@ export default function FacilityFormModal({ modal }: FacilityFormModalProps) {
                             disabled={processing}
                             className="gap-2"
                         >
-                            {processing ? (
-                                <Spinner />
-                            ) : isEdit ? (
-                                "Simpan"
-                            ) : (
-                                "Tambah"
-                            )}
+                            {processing ? <Spinner /> : <Save />}
+                            Simpan
                         </Button>
                     </DialogFooter>
                 </form>

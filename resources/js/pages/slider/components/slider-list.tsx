@@ -31,6 +31,7 @@ import type { Slider } from "@/types/slider";
 import type { LaravelPagination } from "@/types/pagination";
 import { show as showSlider } from "@/routes/dashboard/slider";
 import { PaginationPage } from "@/components/pagination-page";
+import { Empty, EmptyMedia, EmptyTitle, EmptyDescription, EmptyHeader } from "@/components/ui/empty";
 import {
     Field,
     FieldContent,
@@ -265,17 +266,17 @@ export default function SliderList({
             })}
 
             {data.data.length === 0 && (
-                <Card className="py-12 text-center">
-                    <CardContent>
+                <Empty>
+                    <EmptyMedia variant="icon">
                         <Image className="mx-auto mb-4 h-12 w-12 text-muted-foreground" />
-                        <h3 className="mb-1 text-lg font-medium text-foreground">
-                            Tidak ada slider ditemukan
-                        </h3>
-                        <p className="text-muted-foreground">
+                    </EmptyMedia>
+                    <EmptyHeader>
+                        <EmptyTitle>Tidak ada slider</EmptyTitle>
+                        <EmptyDescription>
                             Coba ubah filter pencarian atau tambah slider baru.
-                        </p>
-                    </CardContent>
-                </Card>
+                        </EmptyDescription>
+                    </EmptyHeader>
+                </Empty>
             )}
 
             <PaginationPage
