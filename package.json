@@ -40,6 +40,8 @@
         "clsx": "^2.1.1",
         "cn": "^0.5.2",
         "concurrently": "^10.0.3",
+        "embla-carousel-autoplay": "^8.6.0",
+        "embla-carousel-react": "^8.6.0",
         "laravel-vite-plugin": "^3.0.0",
         "lucide-react": "^0.475.0",
         "radix-ui": "^1.8.1",

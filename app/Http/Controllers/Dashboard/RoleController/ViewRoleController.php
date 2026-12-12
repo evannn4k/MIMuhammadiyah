@@ -51,7 +51,7 @@ class ViewRoleController
             'total_module' => count($groupedPermissions),
         ];
 
-        return Inertia::render('role/page', [
+        return Inertia::render('dashboard/role/page', [
             'roles' => $roles,
             'permissions' => $groupedPermissions,
             'filters' => $request->only(['search', 'tier', 'sort', 'direction', 'page', 'per_page']),
@@ -61,6 +61,6 @@ class ViewRoleController
 
     public function show(string $role): Response
     {
-        return Inertia::render('role/show', ['id' => $role]);
+        return Inertia::render('dashboard/role/show', ['id' => $role]);
     }
 }

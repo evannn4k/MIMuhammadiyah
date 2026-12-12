@@ -12,7 +12,9 @@
 /resources/js/wayfinder
 /vendor
 /stitch-export
-.DS_Store 
+/graphify-out
+/example-design
+.DS_Store
 .env
 .env.backup
 .env.production

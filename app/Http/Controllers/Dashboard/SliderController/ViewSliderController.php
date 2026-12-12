@@ -36,7 +36,7 @@ class ViewSliderController
 
         $data = PaginationFormatter::format($sliders);
 
-        return Inertia::render('slider/page', [
+        return Inertia::render('dashboard/slider/page', [
             'data' => $data,
             'filters' => $request->only([
                 'search',
@@ -53,6 +53,6 @@ class ViewSliderController
     {
         $data = $slider->append('image_url')->toArray();
 
-        return Inertia::render('slider/show', ['data' => $data]);
+        return Inertia::render('dashboard/slider/show', ['data' => $data]);
     }
 }

@@ -13,6 +13,12 @@ export interface SocialMedia {
     tiktok: string;
 }
 
+export interface SchoolProfileGeneral {
+    name: string;
+    logo_url: string | null;
+    maps_url: string | null;
+}
+
 export interface SchoolProfile {
     id: number;
     name: string;

@@ -2,7 +2,10 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\SchoolProfile;
+use App\Services\FileService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
@@ -14,7 +17,7 @@ class HandleInertiaRequests extends Middleware
      *
      * @var string
      */
-    protected $rootView = 'app';
+    protected $rootView = "app";
 
     /**
      * Determines the current asset version.
@@ -37,17 +40,55 @@ class HandleInertiaRequests extends Middleware
     {
         return [
             ...parent::share($request),
-            'name' => config('app.name'),
-            'auth' => [
-                'user' => $request->user(),
+            "name" => config("app.name"),
+            "auth" => [
+                "user" => $request->user(),
             ],
-            'sidebarOpen' => ! $request->hasCookie('sidebar_state') ||
-                $request->cookie('sidebar_state') === 'true',
-            'flash' => [
-                'success' => fn () => $request->session()->get('success'),
-                'error' => fn () => $request->session()->get('error'),
-                'timestamp' => now()->timestamp,
+            "sidebarOpen" =>
+                !$request->hasCookie("sidebar_state") ||
+                $request->cookie("sidebar_state") === "true",
+            "flash" => [
+                "success" => fn() => $request->session()->get("success"),
+                "error" => fn() => $request->session()->get("error"),
+                "timestamp" => now()->timestamp,
             ],
+            "profile" => function () {
+                $profile = $this->getProfile();
+
+                if (!$profile) {
+                    return null;
+                }
+
+                return [
+                    "name" => $profile["name"] ?? "",
+                    "logo_url" => $profile["logo_url"] ?? "",
+                    "maps_url" => $profile["maps_embed_url"] ?? "",
+                ];
+            },
         ];
+    }
+
+    public function getProfile()
+    {
+        return Cache::remember("profile", now()->addHours(24), function () {
+            $schoolProfile = SchoolProfile::first();
+
+            $fileFields = ["logo", "headmaster_photo", "org_structure_image"];
+
+            $fileService = new FileService();
+
+            foreach ($fileFields as $field) {
+                $path = $schoolProfile[$field];
+
+                if ($path) {
+                    $imageUrl = $fileService->get($path);
+                    $schoolProfile[$field . "_url"] = $imageUrl;
+                }
+
+                unset($schoolProfile[$field]);
+            }
+
+            return $schoolProfile->toArray();
+        });
     }
 }

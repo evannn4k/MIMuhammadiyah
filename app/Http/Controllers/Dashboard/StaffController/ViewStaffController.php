@@ -50,7 +50,7 @@ class ViewStaffController
 
         $data = PaginationFormatter::format($staff);
 
-        return Inertia::render('staff/page', [
+        return Inertia::render('dashboard/staff/page', [
             'data' => $data,
             'filters' => $request->only([
                 'search',
@@ -80,7 +80,7 @@ class ViewStaffController
             ->where('id', $id)
             ->firstOrFail();
 
-        return Inertia::render('staff/show', [
+        return Inertia::render('dashboard/staff/show', [
             'data' => [
                 'id' => $staff->id,
                 'name' => $staff->name,

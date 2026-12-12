@@ -6,10 +6,16 @@ use App\Services\FileService;
 use Illuminate\Database\Eloquent\Attributes\Guarded;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Builder;
 
 #[Guarded([])]
 class Achievement extends Model
 {
+    public function scopePublished(Builder $query): void
+    {
+        $query->where('is_published', true);
+    }
+
     protected function imageUrl(): Attribute
     {
         return Attribute::make(

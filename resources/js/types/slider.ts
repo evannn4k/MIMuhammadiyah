@@ -4,8 +4,8 @@ export interface Slider {
     subtitle?: string | null;
     image_path: string;
     image_url?: string;
-    sort_order: number;
-    is_active: boolean;
+    sort_order?: number;
+    is_active?: boolean;
     starts_at?: string | null;
     ends_at?: string | null;
     created_at: string;

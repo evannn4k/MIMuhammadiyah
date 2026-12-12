@@ -10,13 +10,13 @@ class ViewSocialLinkController
 {
     public function index(Request $request): Response
     {
-        return Inertia::render('social-link/page', [
+        return Inertia::render('dashboard/social-link/page', [
             'filters' => $request->only(['search', 'sort', 'direction', 'page', 'per_page']),
         ]);
     }
 
     public function show(string $social_link): Response
     {
-        return Inertia::render('social-link/show', ['id' => $social_link]);
+        return Inertia::render('dashboard/social-link/show', ['id' => $social_link]);
     }
 }

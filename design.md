@@ -1,5 +1,5 @@
 ---
-name: Academic Operations System
+name: Academic Operations System & Landing Page (Landingpage Sekolah)
 colors:
     surface: "#faf8ff"
     surface-dim: "#d2d9f4"
@@ -61,12 +61,6 @@ typography:
         fontWeight: "600"
         lineHeight: 38px
         letterSpacing: -0.02em
-    headline-lg-mobile:
-        fontFamily: Plus Jakarta Sans
-        fontSize: 24px
-        fontWeight: "600"
-        lineHeight: 32px
-        letterSpacing: -0.015em
     headline-md:
         fontFamily: Plus Jakarta Sans
         fontSize: 20px
@@ -94,23 +88,6 @@ typography:
         fontSize: 12px
         fontWeight: "400"
         lineHeight: 16px
-    label-md:
-        fontFamily: Inter
-        fontSize: 13px
-        fontWeight: "500"
-        lineHeight: 18px
-    label-sm:
-        fontFamily: Inter
-        fontSize: 11px
-        fontWeight: "600"
-        lineHeight: 14px
-        letterSpacing: 0.025em
-    tabular-data:
-        fontFamily: Inter
-        fontSize: 13px
-        fontWeight: "400"
-        lineHeight: 20px
-        letterSpacing: -0.005em
 rounded:
     sm: 0.125rem
     DEFAULT: 0.25rem
@@ -118,99 +95,20 @@ rounded:
     lg: 0.5rem
     xl: 0.75rem
     full: 9999px
-spacing:
-    gutter: 1.25rem
-    gutter-desktop: 1.5rem
-    margin: 1rem
-    margin-tablet: 1.5rem
-    margin-desktop: 2rem
-    space-xs: 0.25rem
-    space-sm: 0.5rem
-    space-md: 1rem
-    space-lg: 1.5rem
-    space-xl: 2rem
 ---
 
-## Brand & Style
+## 13 Sections Landing Page (Figma Node 785:1640)
 
-The design system is crafted for institutional efficiency, high information density, and cognitive clarity. Built to serve school administrators, registrars, and department heads, the system balances executive authority with modern SaaS precision. It communicates trust, architectural rigor, and frictionless productivity.
-
-The design movement combines **Minimalism** with modern **Utility-First UI Architecture** (inspired by Tailwind and Radix/Shadcn design primitives). Surfaces rely on flat structural panels, razor-thin outlines, precise micro-geometry, and intentional negative space rather than decorative flourishes. The visual tone is structured, objective, and quiet—allowing high-volume tabular records, student timelines, and administrative workflows to take precedence.
-
-## Colors
-
-The color palette centers on a disciplined neutral spine paired with an authoritative indigo primary accent and functional semantic markers.
-
-- **Primary Canvas & Surfaces**: Light mode relies on a pure canvas (`#FFFFFF`) layered with subtle off-white workspace panels (`#F8FAFC`). Dark mode inverses this structure using deep zinc/slate tones (`#09090B` foundation with `#18181B` surface tiers).
-- **Borders & Dividers**: High-precision, low-contrast hairline borders using `#E2E8F0` (light) and `#27272A` (dark).
-- **Primary & Interactive**: Vibrant Indigo (`#4F46E5`) paired with Cobalt Blue (`#2563EB`) strictly reserved for focused states, call-to-actions, active navigation highlights, and interactive triggers.
-- **Semantic Badges**:
-    - **Success**: Muted emerald container (`#ECFDF5`) with structured text (`#047857`) for completed terms, paid tuition, and attendance benchmarks.
-    - **Warning**: Warm amber tint (`#FFFBEB`) with dark amber text (`#B45309`) for probation notices, pending transfers, and unsaved grading sheets.
-    - **Destructive**: Rose tint (`#FFF1F2`) with crisp crimson text (`#BE123C`) for disciplinary actions, overdue accounts, and critical errors.
-
-## Typography
-
-The typographic hierarchy pairs **Plus Jakarta Sans** for headlines and key numerical KPI totals with **Inter** for data tables, form fields, and operational metadata.
-
-- **Tabular Data Treatment**: All table numeric cells, student IDs, GPA indicators, and date columns must enforce OpenType tabular figures (`font-variant-numeric: tabular-nums; tnum: 1`) to guarantee perfect vertical alignment across dense rows.
-- **Rhythm & Line Heights**: Tight line-height ratios preserve vertical real estate in enterprise panels, preventing vertical drift in wide forms and administrative sheets.
-
-## Layout & Spacing
-
-The layout is built upon an 8pt base grid with a fixed collapsible operational sidebar (64px collapsed, 260px expanded) and a fluid main dashboard panel spanning up to a maximum container constraint of 1600px.
-
-- **Grid Architecture**:
-    - **Desktop (>= 1280px)**: 12-column layout with 24px gutters. Standard KPI stat groupings occupy 3 columns each; high-density student registration tables span 8 or 12 columns.
-    - **Tablet (768px - 1279px)**: 6-column fluid structure, sidebar auto-collapses to an icon rail, and multi-column forms collapse to pairs.
-    - **Mobile (< 768px)**: 1-column responsive stack; navigation transitions into a slide-over sheet drawer.
-- **Padding Discipline**: Components rely strictly on balanced utility scales (`space-xs` through `space-xl`) to establish dense, legible breathing room around tabular sets without inflating panel heights.
-
-## Elevation & Depth
-
-This design system eschews multi-layered drop shadows in favor of **crisp hairline borders** and **low-diffusion micro-shadows**.
-
-- **Level 0 (Flat)**: Background canvas (`#F8FAFC`) directly bordered by 1px solid `#E2E8F0`.
-- **Level 1 (Cards, Data Panels)**: Neutral white surface (`#FFFFFF`) with a 1px border (`#E2E8F0`) and an ambient shadow of `0 1px 2px 0 rgba(0, 0, 0, 0.04)`.
-- **Level 2 (Popovers, Dropdowns, Selects)**: Floating above workspace surfaces with a 1px border (`#E2E8F0`) and depth of `0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.05)`.
-- **Level 3 (Modal Dialogs, Slide-over Sheets)**: Centered structural focus backed by an accessible backdrop overlay (`rgba(15, 23, 42, 0.55)` with `backdrop-filter: blur(4px)`) and elevated with `0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.04)`.
-
-## Shapes
-
-The design system enforces a disciplined geometric radius:
-
-- **Base Elements (`rounded-md` / 6px)**: Applied to text input fields, action buttons, select dropdowns, and checkboxes.
-- **Structural Containers (`rounded-lg` / 8px)**: Applied to data cards, table wrappers, metric summary tiles, and modal dialogs.
-- **Pill Shape (`rounded-full`)**: Applied strictly to analytical status badges, student avatar fallbacks, and quick-filter tag indicators.
-
-## Components
-
-### Buttons
-
-- **Primary**: Solid Indigo (`#4F46E5`), text white, subtle top border highlight. On hover: `#4338CA`. Height: 36px (default), 32px (sm), 40px (lg).
-- **Secondary / Outline**: Background transparent, border 1px solid `#E2E8F0`, text `#0F172A`. On hover: `#F1F5F9`.
-- **Destructive**: Rose background (`#BE123C`), text white. On hover: `#9F1239`.
-- **Ghost**: Zero border, text `#475569`. On hover: `#F1F5F9`.
-
-### Badges & Status Chips
-
-- Height: 22px, padding: 2px 8px, font: `label-sm`, rounded full (`rounded-full`).
-- **Enrolled / Active**: Light emerald background (`#ECFDF5`), border 1px solid `#A7F3D0`, text `#065F46`.
-- **Probation / Under Review**: Light amber background (`#FFFBEB`), border 1px solid `#FDE68A`, text `#92400E`.
-- **Suspended / Unpaid**: Light rose background (`#FFF1F2`), border 1px solid `#FECDD3`, text `#9F1239`.
-
-### Data Tables
-
-- Flush borders with outer card boundary.
-- **Header Row**: `#F8FAFC` background, height 40px, uppercase `label-sm` text color `#64748B`, bottom border 1px solid `#E2E8F0`.
-- **Row**: Height 52px, text `tabular-data` color `#0F172A`, bottom border 1px solid `#F1F5F9`. On hover: subtle `#F8FAFC` row highlight with immediate 150ms transition.
-
-### Input Fields & Controls
-
-- **Text Inputs**: Height 36px, background `#FFFFFF`, border 1px solid `#CBD5E1`. Placeholder `#94A3B8`. Focused state: border `#4F46E5` with `ring-2 ring-indigo-500/20`.
-- **Checkboxes**: 16x16px, border 1px solid `#CBD5E1`, rounded (4px). Checked state: solid `#4F46E5` with sharp white tick icon.
-
-### Cards & Metrics
-
-- Background `#FFFFFF`, border 1px solid `#E2E8F0`, padding 20px (`space-lg`), shadow level 1.
-- Top section houses category label (`label-sm` in slate-500) alongside contextual micro-icon; mid-section displays primary KPI metric (`Plus Jakarta Sans`, 28px, semi-bold); bottom row contains trend pill (e.g., `+4.2% vs last semester`).
+1. **Header (site-header)**: Logo sekolah, nama madrasah, navigasi menu (Beranda, Profil, Berita, Pengumuman, Program, Kontak), tombol primary "Daftar Sekarang".
+2. **Hero (auto-slide)**: Slider otomatis dengan background foto kegiatan, headline "Mewujudkan Generasi Cerdas, Kreatif dan Berakhlak Mulia", deskripsi singkat, tombol CTA, indikator slide.
+3. **Stats (hero-stats)**: Bar statistik pencapaian (Akreditasi A, 30+ Tenaga Pendidik, 120+ Siswa Aktif, 90+ Prestasi Diraih).
+4. **Profil / Visi-Misi (profile-section)**: Section header "Profil Sekolah" & "Mengenal Lebih Dekat", card visi & misi dengan styling border/rounded khas.
+5. **Berita (news-section)**: Section header "Berita & Artikel", grid / carousel berita utama dengan gambar, tanggal, judul, deskripsi, dan tautan "Selengkapnya".
+6. **Pengumuman (announcement-section)**: Section header "Pengumuman", 3 card pengumuman dengan ikon, tanggal, judul, dan link rincian.
+7. **Program (programs-section)**: Section header "Program Unggulan", grid 6 program madrasah (Tahfidz, ISMUBA, dll) dengan ikon dan deskripsi.
+8. **Ekskul (ekskul-section)**: Section header "Ekstrakurikuler", grid kegiatan ekstrakurikuler siswa (Memanah, Drumband, Tapak Suci, dll).
+9. **Galeri (gallery-section)**: Section header "Galeri Kegiatan", carousel foto aktivitas madrasah dengan overlay judul/nama kegiatan.
+10. **PPDB (ppdb-section)**: Section informasi pendaftaran siswa baru, card informasi jalur pendaftaran dan persyaratan.
+11. **FAQ (faq-section)**: Section header "Pertanyaan yang Sering Diajukan", list accordion interaktif untuk tanya jawab pendaftaran dan kegiatan.
+12. **CTA (cta-section)**: Card ajakan bergabung dengan latar belakang kontras, teks ajakan, dan tombol aksi pendaftaran.
+13. **Footer (site-footer)**: Identitas madrasah, deskripsi, tautan media sosial (IG, TikTok, YouTube, FB), tautan navigasi cepat, alamat, jam operasional, kontak telepon, dan email.

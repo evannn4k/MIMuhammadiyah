@@ -54,7 +54,7 @@ class ViewPostController
 
         $data = PaginationFormatter::format($posts);
 
-        return Inertia::render('post/page', [
+        return Inertia::render('dashboard/post/page', [
             'data' => $data,
             'filters' => $request->only([
                 'search',
@@ -73,6 +73,6 @@ class ViewPostController
             ->append('image_url')
             ->toArray();
 
-        return Inertia::render('post/show', ['data' => $data]);
+        return Inertia::render('dashboard/post/show', ['data' => $data]);
     }
 }

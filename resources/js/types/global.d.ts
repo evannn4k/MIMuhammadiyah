@@ -1,4 +1,5 @@
 import type { Auth } from '@/types/auth';
+import { SchoolProfileGeneral } from './school-profile';
 
 declare module 'react' {
     interface InputHTMLAttributes<T> {
@@ -20,6 +21,7 @@ declare module '@inertiajs/core' {
             sidebarOpen: boolean;
             flash: Flash;
             [key: string]: unknown;
+            profile: SchoolProfileGeneral;
         };
     }
 }

@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+import { Link } from "@inertiajs/react";
 import {
     BookOpen,
     Building2,
@@ -15,11 +15,11 @@ import {
     ShieldCheck,
     Trophy,
     Users,
-} from 'lucide-react';
-import AppLogo from '@/components/app-logo';
-import { NavFooter } from '@/components/nav-footer';
-import { NavMain } from '@/components/nav-main';
-import { NavUser } from '@/components/nav-user';
+} from "lucide-react";
+import AppLogo from "@/components/app-logo";
+import { NavFooter } from "@/components/nav-footer";
+import { NavMain } from "@/components/nav-main";
+import { NavUser } from "@/components/nav-user";
 import {
     Sidebar,
     SidebarContent,
@@ -28,14 +28,15 @@ import {
     SidebarMenu,
     SidebarMenuButton,
     SidebarMenuItem,
-} from '@/components/ui/sidebar';
-import { dashboard } from '@/routes';
-import dashboardRoutes from '@/routes/dashboard';
-import type { NavItem } from '@/types';
+} from "@/components/ui/sidebar";
+import { dashboard } from "@/routes";
+import dashboardRoutes from "@/routes/dashboard";
+import type { NavItem } from "@/types";
+import { edit as profileEdit } from "@/routes/profile";
 
 const homeNavItems: NavItem[] = [
     {
-        title: 'Dashboard',
+        title: "Dashboard",
         href: dashboard(),
         icon: LayoutGrid,
     },
@@ -43,12 +44,12 @@ const homeNavItems: NavItem[] = [
 
 const managementNavItems: NavItem[] = [
     {
-        title: 'Pengguna',
+        title: "Pengguna",
         href: dashboardRoutes.user.index(),
         icon: Users,
     },
     {
-        title: 'Peran',
+        title: "Peran",
         href: dashboardRoutes.role.index(),
         icon: ShieldCheck,
     },
@@ -56,22 +57,22 @@ const managementNavItems: NavItem[] = [
 
 const contentNavItems: NavItem[] = [
     {
-        title: 'Berita',
+        title: "Berita",
         href: dashboardRoutes.post.index(),
         icon: Newspaper,
     },
     {
-        title: 'Prestasi',
+        title: "Prestasi",
         href: dashboardRoutes.achievement.index(),
         icon: Trophy,
     },
     {
-        title: 'Galeri',
+        title: "Galeri",
         href: dashboardRoutes.gallery.index(),
         icon: Images,
     },
     {
-        title: 'Slider',
+        title: "Slider",
         href: dashboardRoutes.slider.index(),
         icon: GalleryThumbnails,
     },
@@ -79,17 +80,17 @@ const contentNavItems: NavItem[] = [
 
 const schoolNavItems: NavItem[] = [
     {
-        title: 'Guru & Staff',
+        title: "Guru & Staff",
         href: dashboardRoutes.staff.index(),
         icon: GraduationCap,
     },
     {
-        title: 'Fasilitas',
+        title: "Fasilitas",
         href: dashboardRoutes.facility.index(),
         icon: Building2,
     },
     {
-        title: 'Profil Sekolah',
+        title: "Profil Sekolah",
         href: dashboardRoutes.schoolProfile.index(),
         icon: School,
     },
@@ -97,32 +98,19 @@ const schoolNavItems: NavItem[] = [
 
 const systemNavItems: NavItem[] = [
     {
-        title: 'Pesan',
+        title: "Pesan",
         href: dashboardRoutes.contactMessage.index(),
         icon: Mail,
     },
     {
-        title: 'Media Sosial',
+        title: "Media Sosial",
         href: dashboardRoutes.socialLink.index(),
         icon: Share2,
     },
     {
-        title: 'Pengaturan',
-        href: dashboardRoutes.setting.index(),
+        title: "Pengaturan",
+        href: profileEdit.url(),
         icon: Settings,
-    },
-];
-
-const footerNavItems: NavItem[] = [
-    {
-        title: 'Repository',
-        href: 'https://github.com/laravel/react-starter-kit',
-        icon: FolderGit2,
-    },
-    {
-        title: 'Documentation',
-        href: 'https://laravel.com/docs/starter-kits#react',
-        icon: BookOpen,
     },
 ];
 
@@ -150,7 +138,6 @@ export function AppSidebar() {
             </SidebarContent>
 
             <SidebarFooter>
-                {/* <NavFooter items={footerNavItems} className="mt-auto" /> */}
                 <NavUser />
             </SidebarFooter>
         </Sidebar>

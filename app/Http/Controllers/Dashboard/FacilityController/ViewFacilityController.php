@@ -57,7 +57,7 @@ class ViewFacilityController
 
         $data = PaginationFormatter::format($facilities);
 
-        return Inertia::render("facility/page", [
+        return Inertia::render("dashboard/facility/page", [
             "data" => $data,
             "filters" => $request->only([
                 "search",
@@ -83,7 +83,7 @@ class ViewFacilityController
             ->where("id", $id)
             ->firstOrFail();
 
-        return Inertia::render("facility/show", [
+        return Inertia::render("dashboard/facility/show", [
             "data" => [
                 "id" => $facility->id,
                 "name" => $facility->name,

@@ -40,7 +40,7 @@ class ViewUserController
             ')
             ->selectSub(User::role('admin')->selectRaw('COUNT(*)'), 'admin')->first();
 
-        return Inertia::render('user/page', [
+        return Inertia::render('dashboard/user/page', [
             'roles' => $roles,
             'data' => UserResource::collection($users),
             'summary' => $summary,
@@ -49,6 +49,6 @@ class ViewUserController
 
     public function show(User $user): Response
     {
-        return Inertia::render('user/show', ['user' => $user]);
+        return Inertia::render('dashboard/user/show', ['user' => $user]);
     }
 }

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Storage;
 
 class Slider extends Model
@@ -28,6 +29,11 @@ class Slider extends Model
     protected $appends = [
         'image_url',
     ];
+
+    public function scopePublished(Builder $query): void
+    {
+        $query->where('is_active', true);
+    }
 
     protected function imageUrl(): Attribute
     {

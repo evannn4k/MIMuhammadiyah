@@ -1,8 +1,8 @@
-import AppLayoutTemplate from '@/layouts/app/app-sidebar-layout';
-import type { BreadcrumbItem } from '@/types';
-import { usePage } from '@inertiajs/react';
-import { useEffect } from 'react';
-import { toast } from 'sonner';
+import AppLayoutTemplate from "@/layouts/app/app-sidebar-layout";
+import type { BreadcrumbItem } from "@/types";
+import { Head, usePage } from "@inertiajs/react";
+import { useEffect } from "react";
+import { toast } from "sonner";
 
 export default function AppLayout({
     breadcrumbs = [],
@@ -11,7 +11,7 @@ export default function AppLayout({
     breadcrumbs?: BreadcrumbItem[];
     children: React.ReactNode;
 }) {
-    const { flash } = usePage().props;
+    const { flash, profile } = usePage().props;
 
     useEffect(() => {
         if (flash.success) {
@@ -23,8 +23,19 @@ export default function AppLayout({
     }, [flash.timestamp]);
 
     return (
-        <AppLayoutTemplate breadcrumbs={breadcrumbs}>
-            {children}
-        </AppLayoutTemplate>
+        <>
+            {profile.logo_url && (
+                <Head>
+                    <link
+                        rel="icon"
+                        href={profile.logo_url}
+                        head-key="favicon"
+                    />
+                </Head>
+            )}
+            <AppLayoutTemplate breadcrumbs={breadcrumbs}>
+                {children}
+            </AppLayoutTemplate>
+        </>
     );
 }

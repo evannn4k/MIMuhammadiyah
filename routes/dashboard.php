@@ -43,202 +43,206 @@ use App\Http\Controllers\Dashboard\UserController\ViewUserController;
 use Illuminate\Support\Facades\Route;
 
 // TODO(backend): auth middleware
-Route::middleware(['auth', 'verified'])->group(function () {
+Route::middleware(["auth", "verified"])->group(function () {
     // User
-    Route::prefix('user')
-        ->name('user.')
+    Route::prefix("user")
+        ->name("user.")
         ->group(function () {
-            Route::get('', [ViewUserController::class, 'index'])->name('index');
-            Route::post('', CreateUserController::class)->name('create');
+            Route::get("", [ViewUserController::class, "index"])->name("index");
+            Route::post("", CreateUserController::class)->name("create");
 
-            Route::get('{user}', [ViewUserController::class, 'show'])->name(
-                'show',
+            Route::get("{user}", [ViewUserController::class, "show"])->name(
+                "show",
             );
-            Route::put('{user}', UpdateUserController::class)->name('update');
-            Route::delete('{user}', DeleteUserController::class)->name(
-                'delete',
+            Route::put("{user}", UpdateUserController::class)->name("update");
+            Route::delete("{user}", DeleteUserController::class)->name(
+                "delete",
             );
         });
 
     // Role
-    Route::prefix('role')
-        ->name('role.')
+    Route::prefix("role")
+        ->name("role.")
         ->group(function () {
-            Route::get('', [ViewRoleController::class, 'index'])->name('index');
-            Route::get('{role}', [ViewRoleController::class, 'show'])->name(
-                'show',
+            Route::get("", [ViewRoleController::class, "index"])->name("index");
+            Route::get("{role}", [ViewRoleController::class, "show"])->name(
+                "show",
             );
-            Route::post('/', CreateRoleController::class)->name('create');
+            Route::post("/", CreateRoleController::class)->name("create");
 
-            Route::put('{role}', UpdateRoleController::class)->name('update');
-            Route::delete('{role}', DeleteRoleController::class)->name(
-                'delete',
+            Route::put("{role}", UpdateRoleController::class)->name("update");
+            Route::delete("{role}", DeleteRoleController::class)->name(
+                "delete",
             );
             Route::put(
-                '/sync/permission/{role}',
+                "/sync/permission/{role}",
                 SyncPermissionRoleController::class,
-            )->name('sync');
+            )->name("sync");
         });
 
     // Post (News/Berita)
-    Route::prefix('berita')
-        ->name('post.')
+    Route::prefix("berita")
+        ->name("post.")
         ->group(function () {
-            Route::get('', [ViewPostController::class, 'index'])->name('index');
-            Route::get('{slug}', [ViewPostController::class, 'show'])->name(
-                'show',
+            Route::get("", [ViewPostController::class, "index"])->name("index");
+            Route::get("{slug}", [ViewPostController::class, "show"])->name(
+                "show",
             );
 
-            Route::post('', CreatePostController::class)->name('create');
-            Route::put('{slug}', UpdatePostController::class)->name('update');
-            Route::delete('{slug}', DeletePostController::class)->name(
-                'delete',
+            Route::post("", CreatePostController::class)->name("create");
+            Route::put("{slug}", UpdatePostController::class)->name("update");
+            Route::delete("{slug}", DeletePostController::class)->name(
+                "delete",
             );
         });
 
     // Achievement (Prestasi)
-    Route::prefix('prestasi')
-        ->name('achievement.')
+    Route::prefix("prestasi")
+        ->name("achievement.")
         ->group(function () {
-            Route::get('', [ViewAchievementController::class, 'index'])->name(
-                'index',
+            Route::get("", [ViewAchievementController::class, "index"])->name(
+                "index",
             );
-            Route::get('{achievement}', [
+            Route::get("{achievement}", [
                 ViewAchievementController::class,
-                'show',
-            ])->name('show');
+                "show",
+            ])->name("show");
 
-            Route::post('', CreateAchievementController::class)->name('create');
+            Route::post("", CreateAchievementController::class)->name("create");
             Route::put(
-                '{achievement}',
+                "{achievement}",
                 UpdateAchievementController::class,
-            )->name('update');
+            )->name("update");
             Route::patch(
-                '{achievement}',
+                "{achievement}",
                 TogglePublicationAchievementController::class,
-            )->name('publication');
+            )->name("publication");
             Route::delete(
-                '{achievement}',
+                "{achievement}",
                 DeleteAchievementController::class,
-            )->name('delete');
+            )->name("delete");
         });
 
     // Gallery (Galeri)
-    Route::prefix('galeri')
-        ->name('gallery.')
+    Route::prefix("galeri")
+        ->name("gallery.")
         ->group(function () {
-            Route::get('', [ViewGalleryController::class, 'index'])->name(
-                'index',
+            Route::get("", [ViewGalleryController::class, "index"])->name(
+                "index",
             );
-            Route::get('{gallery}', [
+            Route::get("{gallery}", [
                 ViewGalleryController::class,
-                'show',
-            ])->name('show');
+                "show",
+            ])->name("show");
 
-            Route::post('', CreateGalleryController::class)->name('create');
-            Route::put('{gallery}', UpdateGalleryController::class)->name(
-                'update',
+            Route::post("", CreateGalleryController::class)->name("create");
+            Route::put("{gallery}", UpdateGalleryController::class)->name(
+                "update",
             );
-            Route::delete('{gallery}', DeleteGalleryController::class)->name(
-                'delete',
+            Route::delete("{gallery}", DeleteGalleryController::class)->name(
+                "delete",
             );
         });
 
     // Staff (Guru & Staff)
-    Route::prefix('guru-staff')
-        ->name('staff.')
+    Route::prefix("guru-staff")
+        ->name("staff.")
         ->group(function () {
-            Route::get('', [ViewStaffController::class, 'index'])->name(
-                'index',
+            Route::get("", [ViewStaffController::class, "index"])->name(
+                "index",
             );
-            Route::get('{staff}', [ViewStaffController::class, 'show'])->name(
-                'show',
+            Route::get("{staff}", [ViewStaffController::class, "show"])->name(
+                "show",
             );
-            Route::post('', CreateStaffController::class)->name('create');
-            Route::put('{staff}', UpdateStaffController::class)->name('update');
-            Route::delete('{staff}', DeleteStaffController::class)->name('delete');
+            Route::post("", CreateStaffController::class)->name("create");
+            Route::put("{staff}", UpdateStaffController::class)->name("update");
+            Route::delete("{staff}", DeleteStaffController::class)->name(
+                "delete",
+            );
         });
 
     // Facility (Fasilitas)
-    Route::prefix('fasilitas')
-        ->name('facility.')
+    Route::prefix("fasilitas")
+        ->name("facility.")
         ->group(function () {
-            Route::get('', [ViewFacilityController::class, 'index'])->name(
-                'index',
+            Route::get("", [ViewFacilityController::class, "index"])->name(
+                "index",
             );
-            Route::get('{facility}', [
+            Route::get("{facility}", [
                 ViewFacilityController::class,
-                'show',
-            ])->name('show');
+                "show",
+            ])->name("show");
 
-            Route::post('', CreateFacilityController::class)->name('create');
-            Route::put('{facility}', UpdateFacilityController::class)->name('update');
-            Route::delete('{facility}', DeleteFacilityController::class)->name('delete');
+            Route::post("", CreateFacilityController::class)->name("create");
+            Route::put("{facility}", UpdateFacilityController::class)->name(
+                "update",
+            );
+            Route::delete("{facility}", DeleteFacilityController::class)->name(
+                "delete",
+            );
         });
 
     // Slider
-    Route::prefix('slider')
-        ->name('slider.')
+    Route::prefix("slider")
+        ->name("slider.")
         ->group(function () {
-            Route::get('', [ViewSliderController::class, 'index'])->name(
-                'index',
+            Route::get("", [ViewSliderController::class, "index"])->name(
+                "index",
             );
-            Route::get('{slider}', [ViewSliderController::class, 'show'])->name(
-                'show',
+            Route::get("{slider}", [ViewSliderController::class, "show"])->name(
+                "show",
             );
 
-            Route::post('', CreateSliderController::class)->name('create');
-            Route::patch('{slider}', TogglePublicationSliderController::class)->name('publication');
-            Route::put('{slider}', UpdateSliderController::class)->name('update');
-            Route::delete('{slider}', DeleteSliderController::class)->name('delete');
+            Route::post("", CreateSliderController::class)->name("create");
+            Route::patch(
+                "{slider}",
+                TogglePublicationSliderController::class,
+            )->name("publication");
+            Route::put("{slider}", UpdateSliderController::class)->name(
+                "update",
+            );
+            Route::delete("{slider}", DeleteSliderController::class)->name(
+                "delete",
+            );
         });
 
     // School Profile (Profil Sekolah)
-    Route::prefix('profil-sekolah')
-        ->name('school-profile.')
+    Route::prefix("profil-sekolah")
+        ->name("school-profile.")
         ->group(function () {
-            Route::get('', [ViewSchoolProfileController::class, 'index'])->name(
-                'index',
+            Route::get("", [ViewSchoolProfileController::class, "index"])->name(
+                "index",
             );
             Route::put(
-                '/{schoolProfile}',
+                "/{schoolProfile}",
                 UpdateSchoolProfileController::class,
-            )->name('update');
+            )->name("update");
         });
 
     // Contact Message (Pesan)
-    Route::prefix('pesan')
-        ->name('contact-message.')
+    Route::prefix("pesan")
+        ->name("contact-message.")
         ->group(function () {
-            Route::get('', [
+            Route::get("", [
                 ViewContactMessageController::class,
-                'index',
-            ])->name('index');
-            Route::get('{contact_message}', [
+                "index",
+            ])->name("index");
+            Route::get("{contact_message}", [
                 ViewContactMessageController::class,
-                'show',
-            ])->name('show');
+                "show",
+            ])->name("show");
         });
 
     // Social Link (Media Sosial)
-    Route::prefix('media-sosial')
-        ->name('social-link.')
+    Route::prefix("media-sosial")
+        ->name("social-link.")
         ->group(function () {
-            Route::get('', [ViewSocialLinkController::class, 'index'])->name(
-                'index',
+            Route::get("", [ViewSocialLinkController::class, "index"])->name(
+                "index",
             );
-            Route::get('{social_link}', [
+            Route::get("{social_link}", [
                 ViewSocialLinkController::class,
-                'show',
-            ])->name('show');
-        });
-
-    // Setting (Pengaturan)
-    Route::prefix('pengaturan')
-        ->name('setting.')
-        ->group(function () {
-            Route::get('', [ViewSettingController::class, 'index'])->name(
-                'index',
-            );
+                "show",
+            ])->name("show");
         });
 });

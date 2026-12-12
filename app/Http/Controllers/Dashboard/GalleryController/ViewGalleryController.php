@@ -63,7 +63,7 @@ class ViewGalleryController
 
         $data = PaginationFormatter::format($galleries);
 
-        return Inertia::render('gallery/page', [
+        return Inertia::render('dashboard/gallery/page', [
             'data' => $data,
             'filters' => $request->only([
                 'search',
@@ -84,6 +84,6 @@ class ViewGalleryController
             ->append('image_url')
             ->toArray();
 
-        return Inertia::render('gallery/show', ['data' => $data]);
+        return Inertia::render('dashboard/gallery/show', ['data' => $data]);
     }
 }

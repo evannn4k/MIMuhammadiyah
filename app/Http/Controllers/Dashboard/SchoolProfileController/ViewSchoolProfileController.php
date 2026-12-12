@@ -30,7 +30,7 @@ class ViewSchoolProfileController
             unset($schoolProfile[$field]);
         }
 
-        return Inertia::render('school-profile/page', [
+        return Inertia::render('dashboard/school-profile/page', [
             'data' => $schoolProfile,
         ]);
     }
