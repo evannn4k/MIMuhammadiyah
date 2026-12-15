@@ -15,8 +15,6 @@ export default function Hero({ sliders }: { sliders: Slider[] }) {
     const [current, setCurrent] = useState(0);
     const [count, setCount] = useState(0);
 
-    console.log(sliders);
-
     useEffect(() => {
         if (!api) {
             return;
@@ -68,7 +66,10 @@ export default function Hero({ sliders }: { sliders: Slider[] }) {
                             return null;
                         }
                         return (
-                            <p className="text-slate-100 text-base capitalize text-xs">
+                            <p
+                                key={slider.id}
+                                className="text-slate-100 text-base capitalize text-xs"
+                            >
                                 {slider.title}
                             </p>
                         );

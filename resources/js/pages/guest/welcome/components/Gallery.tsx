@@ -7,7 +7,7 @@ export default function Gallery({
     galleries: GalleryCardProps[];
 }) {
     return (
-        <section className="py-12 bg-white">
+        <section id="galeri" className="scroll-mt-16 py-12 bg-white">
             <div className="container mx-auto px-6">
                 <div className="text-center max-w-2xl mx-auto mb-12">
                     <span className="text-sm font-semibold text-amber-300 tracking-wider uppercase">

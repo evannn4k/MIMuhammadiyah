@@ -9,13 +9,14 @@ import {
     Award,
     Calendar,
     Shield,
+    Users,
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import FormField from "@/components/form-field";
 import type { SchoolProfile } from "@/types/school-profile";
 import { Link } from "@inertiajs/react";
-import { home } from "@/routes";
+import { welcome } from "@/routes";
 import { useState } from "react";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 
@@ -179,7 +180,7 @@ export default function SchoolProfileSidebar({
                         className="w-full justify-center gap-2"
                         asChild
                     >
-                        <Link href={home.url()}>
+                        <Link href={welcome.url()}>
                             <ExternalLink className="size-4" />
                             Lihat Halaman Publik
                         </Link>

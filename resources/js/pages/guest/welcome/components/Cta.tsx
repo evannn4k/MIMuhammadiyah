@@ -1,9 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { DEFAULT_THUMBNAIL, PAPER_PLANE } from "@/constans/app-constans";
-import { CtaSection } from "@/types/welcome";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
-export default function Cta({ cta }: { cta: CtaSection }) {
+export default function Cta() {
     return (
         <section className="py-20">
             <div className="container mx-auto px-6">
@@ -57,7 +56,7 @@ export default function Cta({ cta }: { cta: CtaSection }) {
                             <img
                                 src={PAPER_PLANE ?? DEFAULT_THUMBNAIL}
                                 alt="Kegiatan Sekolah"
-                                className="h-full w-full object-contain"
+                                className="h-full w-full object-contain rounded-3xl"
                             />
                         </div>
                     </div>

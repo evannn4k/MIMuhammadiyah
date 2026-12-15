@@ -24,11 +24,4 @@ class Post extends Model
                 : null,
         );
     }
-
-    protected function casts(): array
-    {
-        return [
-            "published_at" => "date:d-m-Y",
-        ];
-    }
 }

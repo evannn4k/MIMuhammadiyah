@@ -8,7 +8,10 @@ export default function Announcement({
     announcements: AnnouncementCard[];
 }) {
     return (
-        <section className="py-16 bg-primary border-y border-border/60">
+        <section
+            id="pengumuman"
+            className="scroll-mt-16 py-16 bg-primary border-y border-border/60"
+        >
             <div className="container mx-auto px-6">
                 <div className="text-center max-w-2xl mx-auto mb-12 text-white">
                     <span className="text-sm font-semibold text-amber-300 tracking-wider uppercase bg-primary/10 px-3 py-1 rounded-full">

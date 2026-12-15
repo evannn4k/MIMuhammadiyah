@@ -17,7 +17,10 @@ export default function Program({
     programs: ProgramCardProps[];
 }) {
     return (
-        <section className="py-16 border-y border-border/60">
+        <section
+            id="program"
+            className="scroll-mt-16 py-16 border-y border-border/60"
+        >
             <div className="container mx-auto px-6">
                 <div className="text-center max-w-2xl mx-auto mb-12">
                     <span className="text-sm font-semibold text-amber-300 tracking-wider uppercase">

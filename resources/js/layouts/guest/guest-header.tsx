@@ -1,18 +1,48 @@
 import { Link, usePage } from "@inertiajs/react";
-import { SchoolProfileGeneral } from "@/types/school-profile";
-import { Menu } from "lucide-react";
 import { DesktopNav } from "./components/desktop-nav";
 import { MobileNav } from "./components/mobile-nav";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
+import { contact, welcome } from "@/routes";
+import { post as postRoute } from "@/routes";
+import { gallery as galleryRoute } from "@/routes";
+import { achievement as achievementRoute } from "@/routes";
+import { staff as staffRoute } from "@/routes";
+import { facility as facilityRoute } from "@/routes";
+import { profile as profilePage } from "@/routes";
 
-export const navigationLinks = [
-    { label: "Beranda", url: "#" },
-    { label: "Profil", url: "#" },
-    { label: "Berita", url: "#" },
-    { label: "Pengumuman", url: "#" },
-    { label: "Program", url: "#" },
-    { label: "Kontak", url: "#" },
+type NavigationChild = {
+    label: string;
+    url?: string;
+};
+
+type NavigationLink = {
+    label: string;
+    url?: string;
+    children?: NavigationChild[];
+};
+
+export const navigationLinks: NavigationLink[] = [
+    { label: "Beranda", url: welcome.url() },
+    {
+        label: "Profil",
+        children: [
+            { label: "Profil Sekolah", url: profilePage.url() },
+            { label: "Guru & Staff", url: staffRoute.url() },
+            { label: "Fasilitas", url: facilityRoute.url() },
+        ],
+    },
+    {
+        label: "Informasi",
+        children: [
+            { label: "Berita", url: postRoute.url() },
+            { label: "Pengumuman", url: "" },
+            { label: "Prestasi", url: achievementRoute.url() },
+            { label: "Galeri", url: galleryRoute.url() },
+        ],
+    },
+    { label: "Program", url: `${welcome.url()}#program` },
+    { label: "Kontak", url: contact.url() },
 ];
 
 export default function Header() {
@@ -43,13 +73,13 @@ export default function Header() {
     return (
         <header
             className={cn(
-                "fixed border-b border-transparent inset-x-0 top-0 z-50 h-16 w-full transition-all duration-300 ease-in-out",
+                "fixed border-b border-transparent inset-x-0 top-0 z-50 w-full transition-all duration-300 ease-in-out",
                 solid
-                    ? " border-white/30 bg-white/80  backdrop-blur-lg text-slate-800"
-                    : "!text-white",
+                    ? " border-white/30 bg-white/85  backdrop-blur-lg text-slate-800 p-2"
+                    : "!text-white p-0",
             )}
         >
-            <nav className="container mx-auto flex items-center justify-between px-6 py-2 h-16">
+            <nav className="container mx-auto flex items-center justify-between px-4 h-14">
                 <div className="flex h-full items-center gap-4">
                     <Link
                         href={"/"}
@@ -74,7 +104,7 @@ export default function Header() {
 
                 <div className="flex items-center gap-4 shrink-0">
                     <Link
-                        href={""}
+                        href={"#"}
                         className="text-center text-white rounded-full bg-primary px-4 py-2 text-sm font-semibold shadow-sm transition-transform hover:scale-105 active:scale-95"
                     >
                         Daftar PPDB

@@ -1,6 +1,10 @@
 import { Head, usePage } from "@inertiajs/react";
 import Footer from "./guest-footer";
 import Header from "./guest-header";
+import AOS from "aos";
+import "aos/dist/aos.css";
+import { useEffect } from "react";
+import Cta from "@/pages/guest/welcome/components/Cta";
 
 export default function GuestLayout({
     children,
@@ -8,6 +12,14 @@ export default function GuestLayout({
     children: React.ReactNode;
 }) {
     const { profile } = usePage().props;
+
+    useEffect(() => {
+        AOS.init({ duration: 1000, once: true });
+    }, []);
+
+    useEffect(() => {
+        document.documentElement.classList.remove("dark");
+    }, []);
 
     return (
         <>
@@ -21,9 +33,10 @@ export default function GuestLayout({
                 </Head>
             )}
 
-            <div className="min-h-screen bg-white">
+            <div className="force-light min-h-screen bg-white">
                 <Header />
                 {children}
+                <Cta />
                 <Footer />
             </div>
         </>

@@ -138,14 +138,14 @@ const headmasterFields: FieldConfig[] = [
         placeholder: "Nama lengkap",
         required: true,
     },
-    {
-        name: "headmaster_greeting",
-        label: "Sambutan Kepala Sekolah",
-        type: "textarea",
-        placeholder: "Sambutan resmi kepala sekolah",
-        rows: 4,
-        className: "sm:col-span-2",
-    },
+    // {
+    //     name: "headmaster_greeting",
+    //     label: "Sambutan Kepala Sekolah",
+    //     type: "textarea",
+    //     placeholder: "Sambutan resmi kepala sekolah",
+    //     rows: 4,
+    //     className: "sm:col-span-2",
+    // },
 ];
 
 const addressFields: FieldConfig[] = [
@@ -381,6 +381,16 @@ export function SchoolProfileMainForm({
                             error={errors[field.name]}
                         />
                     ))}
+                    <RichEditor
+                        name="headmaster_greeting"
+                        label="Sambutan Kepala Sekolah"
+                        className="sm:col-span-2"
+                        value={form.headmaster_greeting ?? ""}
+                        onChange={(val) =>
+                            setData("headmaster_greeting" as any, val)
+                        }
+                        error={errors.headmaster_greeting}
+                    />
                 </FormFieldWrapper>
             </SectionCard>
 

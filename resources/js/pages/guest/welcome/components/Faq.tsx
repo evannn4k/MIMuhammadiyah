@@ -42,41 +42,9 @@ export default function Faq() {
                         </p>
                     </div>
 
-                    {/*<div className="space-y-4 mt-6">
-                        {faqs.map((faq, index) => (
-                            <div
-                                key={index}
-                                className="border-b border-slate-200 pb-4"
-                            >
-                                <button
-                                    onClick={() =>
-                                        setOpenIndex(
-                                            openIndex === index ? null : index,
-                                        )
-                                    }
-                                    className="flex w-full items-center justify-between text-left text-[20px] font-medium "
-                                >
-                                    <span>{faq.question}</span>
-                                    <ChevronDown
-                                        className={`h-6 w-6 text-white transition-transform duration-300 ${
-                                            openIndex === index
-                                                ? "rotate-180"
-                                                : ""
-                                        }`}
-                                    />
-                                </button>
-                                {openIndex === index && (
-                                    <p className="mt-4 text-sm text-slate-100 leading-relaxed">
-                                        {faq.answer}
-                                    </p>
-                                )}
-                            </div>
-                        ))}
-                    </div>*/}
-
                     <Accordion type="single" collapsible>
                         {faqs.map((faq, index) => (
-                            <AccordionItem value={String(index)}>
+                            <AccordionItem key={index} value={String(index)}>
                                 <AccordionTrigger className="text-[20px] font-medium [&>svg]:text-white">
                                     {faq.question}
                                 </AccordionTrigger>

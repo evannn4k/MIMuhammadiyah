@@ -16,6 +16,13 @@ class Achievement extends Model
         $query->where('is_published', true);
     }
 
+    protected function year(): Attribute
+    {
+        return Attribute::make(
+            get: fn (): ?int => $this->event_date ? (int) date('Y', strtotime($this->event_date)) : null,
+        );
+    }
+
     protected function imageUrl(): Attribute
     {
         return Attribute::make(

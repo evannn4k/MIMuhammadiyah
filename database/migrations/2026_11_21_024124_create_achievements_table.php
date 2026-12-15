@@ -31,7 +31,7 @@ return new class extends Migration
             ]);
             $table->string('rank', 50)->nullable();
             $table->enum('recipient_type', ['student', 'teacher', 'school']);
-            $table->string('recipient_name', 150);
+            $table->string('recipient_name',     150);
             $table->string('organizer', 150)->nullable();
             $table->year('year')->nullable()->index();
             $table->date('event_date')->nullable();

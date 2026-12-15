@@ -12,7 +12,6 @@ import { Building2, Edit } from 'lucide-react';
 import { Spinner } from '@/components/ui/spinner';
 import { useEffect, useState } from 'react';
 import { update } from '@/routes/dashboard/school-profile';
-import { router } from '@inertiajs/react';
 
 interface SchoolProfilePageProps {
     data: SchoolProfile;
@@ -40,7 +39,6 @@ export default function SchoolProfilePage({ data }: SchoolProfilePageProps) {
         transform,
         processing,
         errors,
-        clearErrors,
     } = useForm<SchoolProfile>(data);
 
     useEffect(() => {

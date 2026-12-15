@@ -107,13 +107,6 @@ export default function PostShow({ data }: PostShowProps) {
         });
     };
 
-    const statusLabel =
-        post.status === "published"
-            ? "Terbit"
-            : post.status === "draft"
-              ? "Draft"
-              : "Diarsipkan";
-
     return (
         <>
             <Head title={`${post.title} - Detail Berita`} />

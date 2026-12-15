@@ -11,32 +11,23 @@ import {
     type AnnouncementSection,
     type ProgramSection,
     type EkskulSection,
-    type CtaSection,
     type GalleryCardProps,
 } from "@/types/welcome";
-import { DEFAULT_THUMBNAIL } from "@/constans/app-constans";
 import { Post as PostType } from "@/types/post";
 import Post from "./components/Post";
 import { Head, usePage } from "@inertiajs/react";
 import { Slider } from "@/types/slider";
 
-const fallbackCta: CtaSection = {
-    title: "Mari Bergabung",
-    primaryCta: "Daftar Sekarang",
-    secondaryCta: "Pelajari Lebih Lanjut",
-    image: DEFAULT_THUMBNAIL,
-};
-
 type WelcomePageComponentProps = {
     sliders: Slider[];
     posts: PostType[];
     galleries: GalleryCardProps[];
-    announcements: AnnouncementSection;
+    announcements: AnnouncementSection;items
     programs: ProgramSection;
     ekskul: EkskulSection;
 };
 
-export default function Welcome({
+export default function WelcomePage({
     sliders,
     posts,
     galleries,
@@ -59,7 +50,6 @@ export default function Welcome({
                 <Ekskul ekskuls={ekskul.cards} />
                 <Gallery galleries={galleries} />
                 <Faq />
-                <Cta cta={fallbackCta} />
             </main>
         </>
     );

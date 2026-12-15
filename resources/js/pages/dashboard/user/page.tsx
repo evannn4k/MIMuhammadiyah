@@ -3,10 +3,8 @@ import { dashboard } from "@/routes";
 import dashboardRoutes from "@/routes/dashboard";
 import { useModal } from "@/hooks/use-modal";
 import { useQueryParams } from "@/hooks/use-query-params";
-import { queryMock, summaryMock } from "./mock";
 import type { User, UserSummary } from "@/types/user";
 import { RoleName } from "@/types/role";
-import { Pagination } from "@/types/pagination";
 import { DeleteAlert } from "@/components/delete-alert";
 import { deleteMethod } from "@/routes/dashboard/user";
 import UserHeaderSection from "./components/user-header-section";
@@ -15,9 +13,10 @@ import UserToolbar from "./components/user-toolbar";
 import UserTable from "./components/user-table";
 import UserFormModal from "./components/user-form-modal";
 import UserDeleteModal from "./components/user-delete-modal";
+import { LaravelPagination } from "@/types/pagination";
 
 interface UserPageProps {
-    data: Pagination<User>;
+    data: LaravelPagination<User>;
     roles: RoleName[];
     summary: UserSummary;
 }

@@ -1,4 +1,5 @@
 import { usePage } from "@inertiajs/react";
+import { contact } from "@/routes";
 
 export default function Footer() {
     const { profile } = usePage().props;
@@ -17,7 +18,7 @@ export default function Footer() {
             { label: "Berita", href: "#" },
             { label: "Pengumuman", href: "#" },
             { label: "Program", href: "#" },
-            { label: "Kontak", href: "#" },
+            { label: "Kontak", href: contact.url() },
         ],
     };
 
@@ -122,8 +123,8 @@ export default function Footer() {
                                 {category}
                             </h3>
                             <ul className="space-y-2">
-                                {links.map((link) => (
-                                    <li key={link.href}>
+                                {links.map((link, i) => (
+                                    <li key={i}>
                                         <a
                                             href={link.href}
                                             className="text-sm text-slate-400 hover:text-white transition-colors"

@@ -1,13 +1,13 @@
 export interface Staff {
     id: number;
     name: string;
-    nip_nuptk: string;
+    nip_nuptk: string | null;
     type: "leadership" | "teacher" | "staff";
     position: string;
-    education: string;
-    image_path?: string;
-    image_url?: string;
-    bio: string;
+    education: string | null;
+    image_path: string | null;
+    image_url?: string | null;
+    bio: string | null;
     is_active: boolean;
 }
 
