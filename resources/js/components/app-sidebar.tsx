@@ -11,13 +11,11 @@ import {
     Newspaper,
     School,
     Settings,
-    Share2,
     ShieldCheck,
     Trophy,
     Users,
 } from "lucide-react";
 import AppLogo from "@/components/app-logo";
-import { NavFooter } from "@/components/nav-footer";
 import { NavMain } from "@/components/nav-main";
 import { NavUser } from "@/components/nav-user";
 import {
@@ -101,11 +99,6 @@ const systemNavItems: NavItem[] = [
         title: "Pesan",
         href: dashboardRoutes.contactMessage.index(),
         icon: Mail,
-    },
-    {
-        title: "Media Sosial",
-        href: dashboardRoutes.socialLink.index(),
-        icon: Share2,
     },
     {
         title: "Pengaturan",

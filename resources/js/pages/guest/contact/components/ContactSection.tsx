@@ -7,12 +7,14 @@ import {
     Music2,
     Send,
     Youtube,
+    Loader2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import FormField from "@/components/form-field";
 import { FormFieldWrapper } from "@/components/form-field-wrapper";
-import type { ContactInfo, ContactMessageForm } from "@/types/contact";
+import type { ContactInfo } from "@/types/contact";
+import { store } from "@/routes/contact";
 
 const subjectOptions = [
     { label: "Pendaftaran Siswa Baru", value: "Pendaftaran Siswa Baru" },
@@ -34,7 +36,7 @@ interface ContactSectionProps {
 }
 
 export default function ContactSection({ contact }: ContactSectionProps) {
-    const { data, setData, errors } = useForm<ContactMessageForm>({
+    const { data, setData, post, processing, errors, reset } = useForm({
         name: "",
         email: "",
         phone: "",
@@ -44,16 +46,17 @@ export default function ContactSection({ contact }: ContactSectionProps) {
 
     const submit = (event: React.FormEvent) => {
         event.preventDefault();
-        // TODO(backend): kirim data ke endpoint store pesan kontak.
-        toast.info("Fitur pengiriman pesan akan segera tersedia.");
+        post(store.url(), {
+            onSuccess: () => {
+                reset();
+            },
+        });
     };
 
     const socialLinks = Object.entries(contact.social_links).filter(
         (entry): entry is [keyof typeof socialIcons, string] =>
             Boolean(entry[1]),
     );
-
-    const mapsSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contact.address)}`;
 
     return (
         <section className="py-20 bg-slate-100/60" data-aos="fade-up">
@@ -142,9 +145,19 @@ export default function ContactSection({ contact }: ContactSectionProps) {
                                 <Button
                                     type="submit"
                                     className="self-start gap-2"
+                                    disabled={processing}
                                 >
-                                    <Send className="size-4" />
-                                    Kirim Pesan
+                                    {processing ? (
+                                        <>
+                                            <Loader2 className="size-4 animate-spin" />
+                                            Mengirim...
+                                        </>
+                                    ) : (
+                                        <>
+                                            <Send className="size-4" />
+                                            Kirim Pesan
+                                        </>
+                                    )}
                                 </Button>
                             </form>
                         </CardContent>
@@ -172,15 +185,6 @@ export default function ContactSection({ contact }: ContactSectionProps) {
                                             sekolah kami.
                                         </p>
                                     </div>
-                                    <Button asChild variant="outline">
-                                        <a
-                                            href={mapsSearchUrl}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                        >
-                                            Buka di Google Maps
-                                        </a>
-                                    </Button>
                                 </div>
                             )}
                         </Card>

@@ -26,7 +26,7 @@ export default function PostPage({ data, filters }: PostPageProps) {
                 <section className="py-16">
                     <div className="container mx-auto px-6">
                         <PostToolbar query={query} updateQuery={updateQuery} />
-                        <PostGrid data={data} updateQuery={updateQuery} />
+                        <PostGrid data={data} />
                     </div>
                 </section>
             </main>

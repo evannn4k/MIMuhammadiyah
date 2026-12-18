@@ -17,31 +17,31 @@ class UpdateFacilityController extends Controller
         $credentials = $request->validated();
 
         try {
-            if ($request->hasFile("image_path")) {
-                ["file_path" => $pathName] = $this->fileService->save(
-                    "facility",
-                    $credentials["image_path"],
+            if ($request->hasFile('image_path')) {
+                ['file_path' => $pathName] = $this->fileService->save(
+                    'facility',
+                    $credentials['image_path'],
                     $facility->image_path,
                 );
 
-                $credentials["image_path"] = $pathName;
+                $credentials['image_path'] = $pathName;
             } else {
-                unset($credentials["image_path"]);
+                unset($credentials['image_path']);
             }
 
             $facility->update($credentials);
 
             return redirect()
                 ->back()
-                ->with("success", "Berhasil memperbarui data fasilitas.");
+                ->with('success', 'Berhasil memperbarui data fasilitas.');
         } catch (\Exception $e) {
-            Log::error("Error : " . $e->getMessage());
+            Log::error('Error : '.$e->getMessage());
 
             return redirect()
                 ->back()
                 ->with(
-                    "error",
-                    "Terjadi kesalahan sistem. Silahkan coba lagi.",
+                    'error',
+                    'Terjadi kesalahan sistem. Silahkan coba lagi.',
                 );
         }
     }

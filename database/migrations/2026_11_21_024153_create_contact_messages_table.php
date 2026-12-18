@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('phone', 20)->nullable();
             $table->string('subject', 150);
             $table->text('message');
-            $table->enum('status', ['new', 'read', 'replied'])->default('new');
+            $table->enum('status', ['new', 'read'])->default('new');
             $table->timestamp('read_at')->nullable();
             $table->string('ip_address', 45)->nullable();
             $table->timestamps();

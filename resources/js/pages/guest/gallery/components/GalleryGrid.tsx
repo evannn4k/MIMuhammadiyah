@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { FileText } from "lucide-react";
 import type { LaravelPagination } from "@/types/pagination";
 import type { Gallery } from "@/types/gallery";
@@ -10,6 +11,7 @@ import {
 } from "@/components/ui/empty";
 import { GalleryCard } from "@/pages/guest/welcome/components/GalleryCard";
 import { GuestPagination } from "@/components/guest-pagination";
+import GalleryDetailDialog from "@/components/shared/gallery-detail-dialog";
 
 interface GalleryGridProps {
     data: LaravelPagination<Gallery>;
@@ -21,17 +23,31 @@ export default function GalleryGrid({
     updateQuery,
 }: GalleryGridProps) {
     const existsData: boolean = data.data.length > 0;
+    const [selectedGallery, setSelectedGallery] = useState<Gallery | null>(null);
+
+    const handleOpenDetail = (gallery: Gallery) => {
+        setSelectedGallery(gallery);
+    };
+
+    const handleCloseDetail = () => {
+        setSelectedGallery(null);
+    };
 
     return (
         <div className="flex flex-col gap-10">
             {existsData ? (
                 <div className="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-4">
                     {data.data.map((gallery) => (
-                        <GalleryCard
+                        <div
                             key={gallery.id}
-                            image={gallery.image_url ?? null}
-                            title={gallery.caption || "Tanpa Caption"}
-                        />
+                            onClick={() => handleOpenDetail(gallery)}
+                            className="cursor-pointer"
+                        >
+                            <GalleryCard
+                                image={gallery.image_url ?? null}
+                                title={gallery.caption || "Tanpa Caption"}
+                            />
+                        </div>
                     ))}
                 </div>
             ) : (
@@ -55,6 +71,12 @@ export default function GalleryGrid({
                     meta={data.meta}
                 />
             )}
+
+            <GalleryDetailDialog
+                gallery={selectedGallery}
+                isOpen={Boolean(setSelectedGallery)}
+                onClose={handleCloseDetail}
+            />
         </div>
     );
 }

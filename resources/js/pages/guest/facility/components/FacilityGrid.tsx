@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Building2 } from "lucide-react";
 import type { LaravelPagination } from "@/types/pagination";
 import type { Facility } from "@/types/facility";
@@ -10,20 +11,38 @@ import {
 } from "@/components/ui/empty";
 import FacilityCard from "./FacilityCard";
 import { GuestPagination } from "@/components/guest-pagination";
+import FacilityDetailDialog from "@/components/shared/facility-detail-dialog";
 
 interface FacilityGridProps {
     data: LaravelPagination<Facility>;
 }
 
 export default function FacilityGrid({ data }: FacilityGridProps) {
+    const [selectedFacility, setSelectedFacility] = useState<Facility | null>(null);
     const existsData: boolean = data.data.length > 0;
+
+    const handleOpenDetail = (facility: Facility) => {
+        setSelectedFacility(facility);
+    };
+
+    const handleCloseDetail = () => {
+        setSelectedFacility(null);
+    };
 
     return (
         <div className="flex flex-col gap-10">
             {existsData ? (
                 <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
                     {data.data.map((facility) => (
-                        <FacilityCard key={facility.id} facility={facility} />
+                        <div
+                            key={facility.id}
+                            onClick={() => handleOpenDetail(facility)}
+                            className="cursor-pointer"
+                        >
+                            <FacilityCard
+                                facility={facility}
+                            />
+                        </div>
                     ))}
                 </div>
             ) : (
@@ -47,6 +66,12 @@ export default function FacilityGrid({ data }: FacilityGridProps) {
                     meta={data.meta}
                 />
             )}
+
+            <FacilityDetailDialog
+                facility={selectedFacility}
+                isOpen={!!selectedFacility}
+                onClose={handleCloseDetail}
+            />
         </div>
     );
 }

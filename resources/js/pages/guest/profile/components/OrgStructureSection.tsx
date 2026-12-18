@@ -13,17 +13,17 @@ import {
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 
 interface OrgStructureSectionProps {
-    org_structure_image_link?: string | null;
+    org_structure_image_url?: string | null;
     name?: string;
 }
 
 export default function OrgStructureSection({
-    org_structure_image_link,
+    org_structure_image_url,
     name = "Madrasah",
 }: OrgStructureSectionProps) {
     const [isOpen, setIsOpen] = useState(false);
 
-    const imageUrl = org_structure_image_link || null;
+    const imageUrl = org_structure_image_url || null;
 
     return (
         <section className="py-20" data-aos="fade-up" data-aos-delay="350">

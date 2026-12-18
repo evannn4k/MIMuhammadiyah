@@ -17,7 +17,7 @@ class HandleInertiaRequests extends Middleware
      *
      * @var string
      */
-    protected $rootView = "app";
+    protected $rootView = 'app';
 
     /**
      * Determines the current asset version.
@@ -40,29 +40,32 @@ class HandleInertiaRequests extends Middleware
     {
         return [
             ...parent::share($request),
-            "name" => config("app.name"),
-            "auth" => [
-                "user" => $request->user(),
+            'name' => config('app.name'),
+            'auth' => [
+                'user' => $request->user(),
             ],
-            "sidebarOpen" =>
-                !$request->hasCookie("sidebar_state") ||
-                $request->cookie("sidebar_state") === "true",
-            "flash" => [
-                "success" => fn() => $request->session()->get("success"),
-                "error" => fn() => $request->session()->get("error"),
-                "timestamp" => now()->timestamp,
+            'sidebarOpen' => ! $request->hasCookie('sidebar_state') ||
+                $request->cookie('sidebar_state') === 'true',
+            'flash' => [
+                'success' => fn () => $request->session()->get('success'),
+                'error' => fn () => $request->session()->get('error'),
+                'timestamp' => now()->timestamp,
             ],
-            "profile" => function () {
+            'profile' => function () {
                 $profile = $this->getProfile();
 
-                if (!$profile) {
+                if (! $profile) {
                     return null;
                 }
 
                 return [
-                    "name" => $profile["name"] ?? "",
-                    "logo_url" => $profile["logo_url"] ?? "",
-                    "maps_url" => $profile["maps_embed_url"] ?? "",
+                    'name' => $profile['name'] ?? '',
+                    'logo_url' => $profile['logo_url'] ?? '',
+                    'address' => $profile['address'] ?? '',
+                    'phone' => $profile['phone'] ?? '',
+                    'whatsapp' => $profile['whatsapp'] ?? '',
+                    'email' => $profile['email'] ?? '',
+                    'social_links' => $profile['social_links'] ?? '',
                 ];
             },
         ];
@@ -70,19 +73,19 @@ class HandleInertiaRequests extends Middleware
 
     public function getProfile()
     {
-        return Cache::remember("profile", now()->addHours(24), function () {
+        return Cache::remember('profile', now()->addHours(24), function () {
             $schoolProfile = SchoolProfile::first();
 
-            $fileFields = ["logo", "headmaster_photo", "org_structure_image"];
+            $fileFields = ['logo', 'headmaster_photo', 'org_structure_image'];
 
-            $fileService = new FileService();
+            $fileService = new FileService;
 
             foreach ($fileFields as $field) {
                 $path = $schoolProfile[$field];
 
                 if ($path) {
                     $imageUrl = $fileService->get($path);
-                    $schoolProfile[$field . "_url"] = $imageUrl;
+                    $schoolProfile[$field.'_url'] = $imageUrl;
                 }
 
                 unset($schoolProfile[$field]);

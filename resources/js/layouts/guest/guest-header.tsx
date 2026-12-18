@@ -47,6 +47,7 @@ export const navigationLinks: NavigationLink[] = [
 
 export default function Header() {
     const { profile } = usePage().props;
+
     const [solid, setSolid] = useState(true);
 
     useEffect(() => {

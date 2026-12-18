@@ -21,11 +21,11 @@ export function DetailData({ title, value, icon }: DetailDataProps) {
                     <span className="text-primary">{icon}</span>
                 </ItemMedia>
             )}
-            <ItemContent className="gap-0">
-                <ItemTitle className="text-xs font-medium text-muted-foreground ">
+            <ItemContent className="gap-1">
+                <ItemTitle className="text-xs font-medium text-muted-foreground">
                     {title}
                 </ItemTitle>
-                <ItemDescription className="text-2xl font-bold text-foreground/80">
+                <ItemDescription className="text-base text-foreground/80 text-wrap line-clamp-none">
                     {value}
                 </ItemDescription>
             </ItemContent>

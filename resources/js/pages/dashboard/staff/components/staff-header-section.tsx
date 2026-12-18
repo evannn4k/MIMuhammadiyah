@@ -12,7 +12,7 @@ export default function StaffHeaderSection({
         <div className="flex flex-col gap-4 rounded-xl">
             <div className="flex flex-col gap-4 pt-1 lg:flex-row lg:items-center lg:justify-between">
                 <div className="flex max-w-3xl flex-col">
-                    <h1 className="text-2xl font-bold tracking-tight text-foreground">
+                    <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
                         Manajemen Direktori Guru & Tenaga Kependidikan
                     </h1>
                     <p className="mt-1 text-sm leading-relaxed text-muted-foreground">

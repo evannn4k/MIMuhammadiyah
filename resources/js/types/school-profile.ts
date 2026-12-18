@@ -6,17 +6,14 @@ export interface SchoolProfileFilter {
     per_page?: string;
 }
 
-export interface SocialMedia {
-    facebook: string;
-    instagram: string;
-    youtube: string;
-    tiktok: string;
-}
-
 export interface SchoolProfileGeneral {
     name: string;
     logo_url: string | null;
-    maps_url: string | null;
+    address: string | null;
+    phone: string | null;
+    whatsapp: string | null;
+    email: string | null;
+    social_links: SocialMedia;
 }
 
 export interface SchoolProfile {
@@ -57,8 +54,8 @@ export interface SchoolProfile {
 }
 
 export interface SocialMedia {
-    facebook: string;
-    instagram: string;
-    youtube: string;
-    tiktok: string;
+    facebook: string | null;
+    instagram: string | null;
+    youtube: string | null;
+    tiktok: string | null;
 }

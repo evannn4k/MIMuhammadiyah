@@ -1,23 +1,48 @@
 import { usePage } from "@inertiajs/react";
-import { contact } from "@/routes";
+import {
+    contact,
+    welcome,
+    profile as profileRoute,
+    post,
+    gallery,
+    achievement,
+    facility,
+    staff,
+} from "@/routes";
 
 export default function Footer() {
     const { profile } = usePage().props;
 
     const socialLinks = [
-        { label: "Facebook", icon: "facebook", href: "#" },
-        { label: "Instagram", icon: "instagram", href: "#" },
-        { label: "TikTok", icon: "tiktok", href: "#" },
-        { label: "YouTube", icon: "youtube", href: "#" },
+        {
+            label: "Facebook",
+            icon: "facebook",
+            href: profile.social_links.facebook,
+        },
+        {
+            label: "Instagram",
+            icon: "instagram",
+            href: profile.social_links.instagram,
+        },
+        { label: "TikTok", icon: "tiktok", href: profile.social_links.tiktok },
+        {
+            label: "YouTube",
+            icon: "youtube",
+            href: profile.social_links.youtube,
+        },
     ];
 
     const footerLinks = {
         Navigasi: [
-            { label: "Beranda", href: "#" },
-            { label: "Profil", href: "#" },
-            { label: "Berita", href: "#" },
-            { label: "Pengumuman", href: "#" },
-            { label: "Program", href: "#" },
+            { label: "Beranda", href: welcome.url() },
+            { label: "Profil", href: profileRoute.url() },
+            { label: "Berita", href: post.url() },
+            { label: "Galeri", href: gallery.url() },
+            { label: "Prestasi", href: achievement.url() },
+            { label: "Fasilitas", href: facility.url() },
+            { label: "Guru & Staff", href: staff.url() },
+            { label: "Pengumuman", href: profileRoute.url() },
+            { label: "Program", href: profileRoute.url() },
             { label: "Kontak", href: contact.url() },
         ],
     };
@@ -25,8 +50,7 @@ export default function Footer() {
     const contactInfo = [
         {
             title: "Lokasi",
-            content:
-                "Jl. Bahari, Desa Gempolsewu, RT 04/RW 09, Kecamatan Rowosari, Kabupaten Kendal \n\n Opening Hours: Senin - Jumat, 07.00 - 16.00 WIB",
+            content: profile.address ?? "-",
         },
         {
             title: "Hubungi Kami",
@@ -63,7 +87,7 @@ export default function Footer() {
                             {socialLinks.map((social) => (
                                 <a
                                     key={social.icon}
-                                    href={social.href}
+                                    href={social.href ?? "#"}
                                     aria-label={social.label}
                                     className="h-11 w-11 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 transition-colors hover:bg-primary hover:text-white"
                                 >

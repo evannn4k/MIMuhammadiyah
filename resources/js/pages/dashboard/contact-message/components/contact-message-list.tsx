@@ -1,93 +1,82 @@
-import type { Message } from '@/types/contact-message';
-import { Star } from 'lucide-react';
+import type { Message } from "@/types/contact-message";
+import { Mail } from "lucide-react";
+import type { LinkPagination, MetaPagination } from "@/types/pagination";
+import { ContactMessagePagination } from "./contact-message-pagination";
+import { formatDate } from "@/lib/utils";
 
 interface ContactMessageListProps {
     messages: Message[];
     selectedId: number | null;
     onSelect: (id: number) => void;
+    links: LinkPagination;
+    meta: MetaPagination;
 }
 
 export default function ContactMessageList({
     messages,
     selectedId,
     onSelect,
+    links,
+    meta,
 }: ContactMessageListProps) {
-    // Dummy messages if none provided
-    const displayMessages =
-        messages && messages.length > 0
-            ? messages
-            : [
-                  {
-                      id: 1,
-                      sender_name: 'Bpk. Hendra Gunawan',
-                      sender_email: 'hendra.g@gmail.com',
-                      subject: 'Informasi Mutasi Siswa Masuk Semester Genap',
-                      message_body:
-                          'Selamat pagi admin TU SMA 1 Prestasi, mohon panduan dan prosedur resmi terkait kepindahan putra kami...',
-                      created_at: '10 mnt lalu',
-                      is_read: false,
-                      is_new: true,
-                  },
-                  {
-                      id: 2,
-                      sender_name: 'Nabila Az-Zahra',
-                      sender_email: 'nabila.zz@gmail.com',
-                      subject: 'Klarifikasi Sertifikat Juara Olimpiade',
-                      message_body:
-                          'Halo panitia, mohon maaf untuk data nama di sertifikat lomba sains kemarin terdapat kesalahan penulisan...',
-                      created_at: '45 mnt lalu',
-                      is_read: false,
-                      is_new: false,
-                  },
-                  {
-                      id: 3,
-                      sender_name: 'Ibu Siti Aminah',
-                      sender_email: 'siti.aminah@yahoo.co.id',
-                      subject: 'Jadwal Pengambilan Ijazah Alumni 2024',
-                      message_body:
-                          'Assalamu’alaikum, ingin menanyakan apakah ijazah kelulusan tahun ajaran 2023/2024 sudah dapat diambil di ruang tata usaha?',
-                      created_at: '2 jam lalu',
-                      is_read: true,
-                      is_new: false,
-                  },
-              ];
-
     return (
-        <div className="space-y-2">
-            {displayMessages.map((msg) => {
-                const isSelected = selectedId === msg.id;
-                return (
-                    <div
-                        key={msg.id}
-                        onClick={() => onSelect(msg.id)}
-                        className={`cursor-pointer rounded-lg border p-3 transition-all ${
-                            isSelected
-                                ? 'border-primary bg-muted shadow-sm'
-                                : 'border-border bg-card hover:bg-muted/50'
-                        }`}
-                    >
-                        <div className="flex items-start justify-between gap-2">
-                            <div className="flex min-w-0 items-center gap-2">
-                                {!msg.is_read && (
-                                    <span className="h-2 w-2 flex-shrink-0 animate-pulse rounded-full bg-primary" />
-                                )}
-                                <span className="truncate text-sm font-semibold text-foreground">
-                                    {msg.sender_name}
-                                </span>
-                            </div>
-                            <span className="flex-shrink-0 text-xs text-muted-foreground">
-                                {msg.created_at}
-                            </span>
-                        </div>
-                        <p className="mt-1 truncate text-xs font-semibold text-foreground">
-                            {msg.subject}
-                        </p>
-                        <p className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">
-                            {msg.message_body}
+        <div className="flex flex-col h-full">
+            <div className="flex-1 overflow-y-auto p-4">
+                {messages.length === 0 ? (
+                    <div className="flex flex-col items-center justify-center h-full text-center py-12">
+                        <Mail className="size-12 text-muted-foreground mb-4" />
+                        <h3 className="text-lg font-semibold text-foreground mb-1">
+                            Belum ada pesan
+                        </h3>
+                        <p className="text-sm text-muted-foreground">
+                            Belum ada pesan kontak yang masuk.
                         </p>
                     </div>
-                );
-            })}
+                ) : (
+                    <div className="space-y-2">
+                        {messages.map((msg) => {
+                            const isSelected = selectedId === msg.id;
+                            const isNew = msg.status === "new";
+
+                            return (
+                                <button
+                                    key={msg.id}
+                                    type="button"
+                                    onClick={() => onSelect(msg.id)}
+                                    className={`w-full rounded-lg border px-4 py-3 text-left transition-all ${
+                                        isSelected
+                                            ? "border-primary bg-primary/10"
+                                            : "border-border bg-card hover:bg-muted/50"
+                                    }`}
+                                >
+                                    <div className="flex items-start justify-between gap-2">
+                                        <div className="flex min-w-0 items-center gap-2">
+                                            {isNew && (
+                                                <span className="flex h-2.5 w-2.5 shrink-0 animate-pulse rounded-full bg-primary" />
+                                            )}
+                                            <span className="truncate text-sm font-semibold text-foreground">
+                                                {msg.name}
+                                            </span>
+                                        </div>
+                                        <span className="flex-shrink-0 text-xs text-muted-foreground">
+                                            {formatDate(msg.created_at)}
+                                        </span>
+                                    </div>
+                                    <p className="mt-1 truncate text-sm font-medium text-foreground">
+                                        {msg.subject}
+                                    </p>
+                                    <p className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">
+                                        {msg.message}
+                                    </p>
+                                </button>
+                            );
+                        })}
+                    </div>
+                )}
+            </div>
+            {meta.total > 0 && meta.total > meta.per_page && (
+                <ContactMessagePagination links={links} meta={meta} />
+            )}
         </div>
     );
 }

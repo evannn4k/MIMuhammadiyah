@@ -22,7 +22,7 @@ type WelcomePageComponentProps = {
     sliders: Slider[];
     posts: PostType[];
     galleries: GalleryCardProps[];
-    announcements: AnnouncementSection;items
+    announcements: AnnouncementSection;
     programs: ProgramSection;
     ekskul: EkskulSection;
 };

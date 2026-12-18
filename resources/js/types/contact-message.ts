@@ -1,17 +1,18 @@
 export interface Message {
     id: number;
-    sender_name: string;
-    sender_email: string;
+    name: string;
+    email: string | null;
+    phone: string | null;
     subject: string;
-    message_body: string;
+    message: string;
+    status: 'new' | 'read';
+    read_at: string | null;
     created_at: string;
-    is_read: boolean;
-    is_new: boolean;
 }
 
 export interface ContactMessageFilters {
     search?: string;
-    is_read?: 'read' | 'unread' | 'all';
+    status?: 'all' | 'new' | 'read';
     page?: number;
     per_page?: number;
     sort?: string;
@@ -20,6 +21,6 @@ export interface ContactMessageFilters {
 
 export interface ContactMessageSummary {
     total_messages: number;
-    unread_count: number;
+    new_count: number;
     read_count: number;
 }

@@ -21,16 +21,16 @@ class DeleteStaffController extends Controller
             $staff->delete();
 
             return redirect()
-                ->route("dashboard.staff.index")
-                ->with("success", "Berhasil menghapus data guru & staf.");
+                ->route('dashboard.staff.index')
+                ->with('success', 'Berhasil menghapus data guru & staf.');
         } catch (\Exception $e) {
-            Log::error("Error : " . $e->getMessage());
+            Log::error('Error : '.$e->getMessage());
 
             return redirect()
-                ->route("dashboard.staff.index")
+                ->route('dashboard.staff.index')
                 ->with(
-                    "error",
-                    "Terjadi kesalahan sistem. Silahkan coba lagi.",
+                    'error',
+                    'Terjadi kesalahan sistem. Silahkan coba lagi.',
                 );
         }
     }

@@ -13,13 +13,13 @@ export default function ContactPage({ contact }: ContactPageProps) {
     return (
         <>
             <Head title="Kontak" />
-            <main className="bg-slate-50 min-h-screen">
+            <main className="min-h-screen">
                 <GuestPageHeader
                     title="Hubungi Kami"
                     description="Sampaikan pertanyaan, saran, atau kebutuhan informasi Anda kepada MI Muhammadiyah Gempolsewu."
                 />
                 <section className="py-16">
-                    <div className="container mx-auto px-6">
+                    <div>
                         <ContactInfoSection contact={contact} />
                         <ContactSection contact={contact} />
                         <Faq />

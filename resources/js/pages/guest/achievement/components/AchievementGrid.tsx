@@ -18,6 +18,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { GuestPagination } from "@/components/guest-pagination";
 import { DEFAULT_THUMBNAIL } from "@/constans/app-constans";
+import { AspectRatio } from "@/components/ui/aspect-ratio";
 
 interface AchievementGridProps {
     data: LaravelPagination<Achievement>;
@@ -55,16 +56,18 @@ export default function AchievementGrid({
                         >
                             <ItemMedia
                                 variant="image"
-                                className="size-24 md:size-32 aspect-[4/3] rounded-xl shrink-0"
+                                className="size-24 md:size-32 shrink-0"
                             >
-                                <img
-                                    src={
-                                        achievement.image_url ||
-                                        DEFAULT_THUMBNAIL
-                                    }
-                                    alt={achievement.title}
-                                    className="size-full object-cover"
-                                />
+                                <AspectRatio ratio={4 / 3} className="rounded-xl overflow-hidden">
+                                    <img
+                                        src={
+                                            achievement.image_url ||
+                                            DEFAULT_THUMBNAIL
+                                        }
+                                        alt={achievement.title}
+                                        className="size-full object-cover"
+                                    />
+                                </AspectRatio>
                             </ItemMedia>
                             <ItemContent className="flex flex-1 flex-col gap-2">
                                 <div className="flex flex-wrap items-center gap-2">

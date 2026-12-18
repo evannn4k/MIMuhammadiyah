@@ -12,59 +12,59 @@ class ViewFacilityController
 {
     public function index(Request $request): Response
     {
-        $search = $request->input("search");
-        $condition = $request->input("condition");
-        $status = $request->input("status");
-        $perPage = $request->input("per_page") ?? 10;
+        $search = $request->input('search');
+        $condition = $request->input('condition');
+        $status = $request->input('status');
+        $perPage = $request->input('per_page') ?? 10;
 
         $facilities = Facility::select([
-            "id",
-            "name",
-            "description",
-            "image_path",
-            "capacity",
-            "condition",
-            "is_active",
-            "created_at",
+            'id',
+            'name',
+            'description',
+            'image_path',
+            'capacity',
+            'condition',
+            'is_active',
+            'created_at',
         ])
             ->when(
                 $search,
-                fn($query) => $query->where(function ($q) use ($search) {
-                    $q->where("name", "ilike", "%{$search}%")->orWhere(
-                        "description",
-                        "ilike",
+                fn ($query) => $query->where(function ($q) use ($search) {
+                    $q->where('name', 'ilike', "%{$search}%")->orWhere(
+                        'description',
+                        'ilike',
                         "%{$search}%",
                     );
                 }),
             )
             ->when(
-                $condition && $condition !== "all",
-                fn($query) => $query->where("condition", $condition),
+                $condition && $condition !== 'all',
+                fn ($query) => $query->where('condition', $condition),
             )
             ->when(
-                $status !== null && $status !== "all",
-                fn($query) => $query->where(
-                    "is_active",
-                    $status === "baik" ||
-                        $status === "1" ||
-                        $status === "active",
+                $status !== null && $status !== 'all',
+                fn ($query) => $query->where(
+                    'is_active',
+                    $status === 'baik' ||
+                        $status === '1' ||
+                        $status === 'active',
                 ),
             )
-            ->orderBy("created_at", "desc")
+            ->orderBy('created_at', 'desc')
             ->paginate($perPage)
             ->withQueryString()
-            ->through(fn(Facility $facility) => $facility->append("image_url"));
+            ->through(fn (Facility $facility) => $facility->append('image_url'));
 
         $data = PaginationFormatter::format($facilities);
 
-        return Inertia::render("dashboard/facility/page", [
-            "data" => $data,
-            "filters" => $request->only([
-                "search",
-                "condition",
-                "status",
-                "page",
-                "per_page",
+        return Inertia::render('dashboard/facility/page', [
+            'data' => $data,
+            'filters' => $request->only([
+                'search',
+                'condition',
+                'status',
+                'page',
+                'per_page',
             ]),
         ]);
     }
@@ -72,26 +72,26 @@ class ViewFacilityController
     public function show(string $id): Response
     {
         $facility = Facility::select([
-            "id",
-            "name",
-            "description",
-            "image_path",
-            "capacity",
-            "condition",
-            "is_active",
+            'id',
+            'name',
+            'description',
+            'image_path',
+            'capacity',
+            'condition',
+            'is_active',
         ])
-            ->where("id", $id)
+            ->where('id', $id)
             ->firstOrFail();
 
-        return Inertia::render("dashboard/facility/show", [
-            "data" => [
-                "id" => $facility->id,
-                "name" => $facility->name,
-                "description" => $facility->description,
-                "image_path" => $facility->image_path,
-                "capacity" => $facility->capacity,
-                "condition" => $facility->condition,
-                "is_active" => $facility->is_active,
+        return Inertia::render('dashboard/facility/show', [
+            'data' => [
+                'id' => $facility->id,
+                'name' => $facility->name,
+                'description' => $facility->description,
+                'image_path' => $facility->image_path,
+                'capacity' => $facility->capacity,
+                'condition' => $facility->condition,
+                'is_active' => $facility->is_active,
             ],
         ]);
     }

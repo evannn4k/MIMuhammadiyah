@@ -7,8 +7,8 @@ import HeadmasterSection from "./components/HeadmasterSection";
 import LocationSection from "./components/LocationSection";
 import OrgStructureSection from "./components/OrgStructureSection";
 
-export default function ProfilePage({ profile }: { profile?: any }) {
-    // Ambil data dari Inertia props (from backend controller), fallback ke data statis prototype
+export default function ProfilePage({ profile }: { profile?: any }) {    
+    console.log(profile)
     return (
         <main className="bg-slate-50 min-h-screen">
             <GuestPageHeader
@@ -41,13 +41,13 @@ export default function ProfilePage({ profile }: { profile?: any }) {
                 headmaster_name={profile.headmaster_name}
             />
             <HeadmasterSection
-                photo={profile.headmaster_photo_link}
+                photo={profile.headmaster_photo_url}
                 name={profile.headmaster_name}
                 greeting={profile.headmaster_greeting}
             />
             <LocationSection maps_embed_url={profile.maps_embed_url} />
             <OrgStructureSection
-                org_structure_image_link={profile.org_structure_image_link}
+                org_structure_image_url={profile.org_structure_image_url}
                 name={profile.name}
             />
         </main>

@@ -21,16 +21,16 @@ class DeleteFacilityController extends Controller
             $facility->delete();
 
             return redirect()
-                ->route("dashboard.facility.index")
-                ->with("success", "Berhasil menghapus data fasilitas.");
+                ->route('dashboard.facility.index')
+                ->with('success', 'Berhasil menghapus data fasilitas.');
         } catch (\Exception $e) {
-            Log::error("Error : " . $e->getMessage());
+            Log::error('Error : '.$e->getMessage());
 
             return redirect()
-                ->route("dashboard.facility.index")
+                ->route('dashboard.facility.index')
                 ->with(
-                    "error",
-                    "Terjadi kesalahan sistem. Silahkan coba lagi.",
+                    'error',
+                    'Terjadi kesalahan sistem. Silahkan coba lagi.',
                 );
         }
     }

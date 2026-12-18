@@ -8,15 +8,14 @@ import {
     EmptyMedia,
     EmptyTitle,
 } from "@/components/ui/empty";
-import NewsCard from "@/components/shared/news-card";
 import { GuestPagination } from "@/components/guest-pagination";
+import NewsCard from "@/components/shared/news-card";
 
 interface PostGridProps {
     data: LaravelPagination<Post>;
-    updateQuery: (params: Record<string, any>) => void;
 }
 
-export default function PostGrid({ data, updateQuery }: PostGridProps) {
+export default function PostGrid({ data }: PostGridProps) {
     const existsData: boolean = data.data.length > 0;
 
     return (
@@ -35,8 +34,7 @@ export default function PostGrid({ data, updateQuery }: PostGridProps) {
                     <EmptyHeader>
                         <EmptyTitle>Belum ada berita</EmptyTitle>
                         <EmptyDescription>
-                            Belum ada berita yang sesuai dengan pencarian atau
-                            filter Anda.
+                            Belum ada berita yang sesuai dengan pencarian atau filter Anda.
                         </EmptyDescription>
                     </EmptyHeader>
                 </Empty>

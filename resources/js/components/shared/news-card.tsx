@@ -2,17 +2,37 @@ import { Card, CardContent } from "@/components/ui/card";
 import { DEFAULT_THUMBNAIL } from "@/constans/app-constans";
 import { Post } from "@/types/post";
 import { Calendar, ArrowRight } from "lucide-react";
+import { Link, router } from "@inertiajs/react";
+import { show } from "@/routes/post";
 
-export default function NewsCard({ post }: { post: Post }) {
+export default function NewsCard({
+    post,
+    withoutImage = false,
+}: {
+    post: Post;
+    withoutImage?: boolean;
+}) {
+    const url = post.slug ? show.url(post.slug) : null;
+
+    const visitPost = () => {
+        if (!url) return;
+        router.visit(url);
+    };
+
     return (
-        <Card className="p-0 gap-0 border-white/30 rounded-3xl md:rounded-4xl bg-white shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden flex flex-col justify-between">
-            <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100">
-                <img
-                    src={post.image_url || DEFAULT_THUMBNAIL}
-                    alt={post.title}
-                    className="h-full w-full object-cover hover:scale-105 transition-transform duration-500"
-                />
-            </div>
+        <Card
+            onClick={visitPost}
+            className="p-0 gap-0 border-white/30 cursor-pointer rounded-3xl md:rounded-4xl bg-white shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden flex flex-col justify-between"
+        >
+            {!withoutImage && (
+                <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100">
+                    <img
+                        src={post.image_url || DEFAULT_THUMBNAIL}
+                        alt={post.title}
+                        className="h-full w-full object-cover hover:scale-105 transition-transform duration-500"
+                    />
+                </div>
+            )}
 
             <CardContent className="p-6 flex flex-col gap-4 flex-1 justify-between">
                 <div className="flex flex-col items-start gap-2.5">
@@ -32,13 +52,13 @@ export default function NewsCard({ post }: { post: Post }) {
                 </div>
 
                 <div className="pt-4 border-t border-slate-100 mt-2">
-                    <a
-                        href="#"
+                    <Link
+                        href={url ?? "#"}
                         className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary/80 transition-colors"
                     >
                         <span>Selengkapnya</span>
                         <ArrowRight className="w-4 h-4" />
-                    </a>
+                    </Link>
                 </div>
             </CardContent>
         </Card>

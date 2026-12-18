@@ -5,14 +5,24 @@ import AOS from "aos";
 import "aos/dist/aos.css";
 import { useEffect } from "react";
 import Cta from "@/pages/guest/welcome/components/Cta";
+import { toast } from "sonner";
 
 export default function GuestLayout({
     children,
 }: {
     children: React.ReactNode;
 }) {
-    const { profile } = usePage().props;
+    const { flash, profile } = usePage().props;
 
+    useEffect(() => {
+        if (flash.success) {
+            toast.success(flash.success);
+        }
+        if (flash.error) {
+            toast.error(flash.error);
+        }
+    }, [flash.timestamp]);
+    
     useEffect(() => {
         AOS.init({ duration: 1000, once: true });
     }, []);

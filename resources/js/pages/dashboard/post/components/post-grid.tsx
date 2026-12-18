@@ -79,7 +79,7 @@ export default function PostGrid({ data, query, updateQuery }: PostTableProps) {
                                     </div>
                                     <CardContent className="flex flex-1 flex-col gap-2 p-4">
                                         <div className="flex items-center justify-between gap-2">
-                                            <CardTitle className="line-clamp-2 text-wrap">
+                                            <CardTitle className="line-clamp-2 text-wrap leading-relaxed md:text-lg">
                                                 {post.title}
                                             </CardTitle>
                                             <div className="flex items-center gap-2">

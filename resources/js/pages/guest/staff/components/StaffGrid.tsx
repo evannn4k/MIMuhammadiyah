@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Users } from "lucide-react";
 import type { LaravelPagination } from "@/types/pagination";
 import type { Staff } from "@/types/staff";
@@ -10,6 +11,7 @@ import {
 } from "@/components/ui/empty";
 import StaffCard from "./StaffCard";
 import { GuestPagination } from "@/components/guest-pagination";
+import StaffDetailDialog from "@/components/shared/staff-detail-dialog";
 
 interface StaffGridProps {
     data: LaravelPagination<Staff>;
@@ -17,6 +19,7 @@ interface StaffGridProps {
 }
 
 export default function StaffGrid({ data, updateQuery }: StaffGridProps) {
+    const [selectedStaff, setSelectedStaff] = useState<Staff | null>(null);
     const existsData: boolean = data.data.length > 0;
 
     return (
@@ -24,7 +27,13 @@ export default function StaffGrid({ data, updateQuery }: StaffGridProps) {
             {existsData ? (
                 <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 lg:gap-6">
                     {data.data.map((staff) => (
-                        <StaffCard key={staff.id} staff={staff} />
+                        <div
+                            key={staff.id}
+                            onClick={() => setSelectedStaff(staff)}
+                            className="cursor-pointer"
+                        >
+                            <StaffCard staff={staff} />
+                        </div>
                     ))}
                 </div>
             ) : (
@@ -48,6 +57,12 @@ export default function StaffGrid({ data, updateQuery }: StaffGridProps) {
                     meta={data.meta}
                 />
             )}
+
+            <StaffDetailDialog
+                staff={selectedStaff}
+                isOpen={!!selectedStaff}
+                onClose={() => setSelectedStaff(null)}
+            />
         </div>
     );
 }

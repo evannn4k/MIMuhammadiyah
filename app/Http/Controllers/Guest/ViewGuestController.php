@@ -162,23 +162,23 @@ class ViewGuestController
 
         $profileData = $schoolProfile ? $schoolProfile->toArray() : [];
 
-        $fileFields = ['logo', 'headmaster_photo', 'org_structure_image'];
+        $fileFields = ["logo", "headmaster_photo", "org_structure_image"];
 
         foreach ($fileFields as $field) {
             $path = $profileData[$field] ?? null;
 
             if ($path) {
                 $imageUrl = $this->fileService->get($path);
-                $profileData[$field.'_link'] = $imageUrl;
+                $profileData[$field . "_url"] = $imageUrl;
             } else {
-                $profileData[$field.'_link'] = null;
+                $profileData[$field . "_url"] = null;
             }
 
             unset($profileData[$field]);
         }
 
-        return Inertia::render('guest/profile/page', [
-            'profile' => $profileData,
+        return Inertia::render("guest/profile/page", [
+            "profile" => $profileData,
         ]);
     }
 
@@ -214,7 +214,6 @@ class ViewGuestController
     {
         $search = $request->input("search");
         $category = $request->input("category");
-        $perPage = 10;
 
         $posts = Post::select([
             "id",
@@ -222,6 +221,7 @@ class ViewGuestController
             "slug",
             "excerpt",
             "category",
+            
             "image_path",
             "published_at",
             "status",
@@ -246,7 +246,8 @@ class ViewGuestController
             )
             ->orderByDesc("is_pinned")
             ->orderByDesc("published_at")
-            ->paginate($perPage)
+            ->paginate(9)
+            ->onEachSide(1)
             ->withQueryString()
             ->through(fn(Post $post) => $post->append("image_url"));
 
@@ -286,6 +287,7 @@ class ViewGuestController
             ->orderByDesc("taken_at")
             ->orderByDesc("created_at")
             ->paginate($perPage)
+            ->onEachSide(1)
             ->withQueryString()
             ->through(fn(Gallery $gallery) => $gallery->append("image_url"));
 
@@ -300,13 +302,21 @@ class ViewGuestController
     public function staff(Request $request): Response
     {
         $type = $request->input("type");
-        $perPage = 12;
 
-        $staff = Staff::select(["id", "name", "type", "image_path"])
+        $staff = Staff::select([
+            "id",
+            "name",
+            "nip_nuptk",
+            "type",
+            "image_path",
+            "position",
+            "education",
+            "bio",
+        ])
             ->where("is_active", true)
             ->when($type, fn($query) => $query->where("type", $type))
             ->orderBy("name")
-            ->paginate($perPage)
+            ->paginate(8)
             ->withQueryString()
             ->through(fn(Staff $staff) => $staff->append("image_url"));
 
@@ -322,7 +332,6 @@ class ViewGuestController
     {
         $search = $request->input("search");
         $condition = $request->input("condition");
-        $perPage = 10;
 
         $facilities = Facility::select([
             "id",
@@ -348,7 +357,8 @@ class ViewGuestController
                 fn($query) => $query->where("condition", $condition),
             )
             ->orderBy("name")
-            ->paginate($perPage)
+            ->paginate(8)
+            ->onEachSide(1)
             ->withQueryString()
             ->through(fn(Facility $facility) => $facility->append("image_url"));
 
@@ -365,7 +375,6 @@ class ViewGuestController
         $search = $request->input("search");
         $category = $request->input("category");
         $year = $request->input("year");
-        $perPage = 10;
 
         $achievements = Achievement::select([
             "id",
@@ -398,7 +407,8 @@ class ViewGuestController
             ->when($year, fn($query) => $query->whereYear("event_date", $year))
             ->where("is_published", true)
             ->orderByDesc("event_date")
-            ->paginate($perPage)
+            ->paginate(10)
+            ->onEachSide(1)
             ->withQueryString()
             ->through(
                 fn(Achievement $achievement) => $achievement->append(
@@ -412,6 +422,33 @@ class ViewGuestController
         return Inertia::render("guest/achievement/page", [
             "data" => $data,
             "filters" => $request->only(["search", "category", "year", "page"]),
+        ]);
+    }
+
+    public function showPost(string $slug): Response
+    {
+        $post = Post::with(["author" => fn($q) => $q->select(["id", "name"])])
+            ->where("slug", $slug)
+            ->where("status", "published")
+            ->firstOrFail();
+
+        $post->increment("views_count");
+        $post->append("image_url");
+
+        $otherPosts = Post::with([
+            "author" => fn($q) => $q->select(["id", "name"]),
+        ])
+            ->select(["id", "title", "slug", "excerpt", "published_at"])
+            ->where("status", "published")
+            ->where("slug", "!=", $slug)
+            ->orderByDesc("published_at")
+            ->take(3)
+            ->get()
+            ->each->append("image_url");
+
+        return Inertia::render("guest/post/show", [
+            "post" => $post,
+            "otherPosts" => $otherPosts,
         ]);
     }
 }

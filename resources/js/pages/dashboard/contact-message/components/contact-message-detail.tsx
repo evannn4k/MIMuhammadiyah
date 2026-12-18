@@ -1,23 +1,25 @@
-import { useState } from 'react';
-import type { Message } from '@/types/contact-message';
+import type { Message } from "@/types/contact-message";
 import {
     Mail,
     Phone,
     Printer,
-    Trash2,
-    Check,
-    RefreshCw,
-    Send,
-} from 'lucide-react';
-import { Card, CardContent } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Textarea } from '@/components/ui/textarea';
+    CheckCircle,
+    Calendar,
+    Clock,
+    User,
+} from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { useModalType } from "@/types/modal";
+import { DeleteAlert } from "@/components/delete-alert";
+import { DetailData } from "@/components/shared/detail-data";
 
 interface ContactMessageDetailProps {
     message: Message;
     onBack: () => void;
-    onMarkAsRead: (id: number) => void;
+    onMarkAsRead?: (id: number) => void;
     onDelete: (id: number) => void;
+    modal: useModalType;
 }
 
 export default function ContactMessageDetail({
@@ -25,40 +27,27 @@ export default function ContactMessageDetail({
     onBack,
     onMarkAsRead,
     onDelete,
+    modal,
 }: ContactMessageDetailProps) {
-    const [replyMode, setReplyMode] = useState<'email' | 'wa'>('email');
-    const [replyText, setReplyText] = useState('');
-    const [sending, setSending] = useState(false);
-    const [sentSuccess, setSentSuccess] = useState(false);
-
-    const handleSend = () => {
-        setSending(true);
-        setTimeout(() => {
-            setSending(false);
-            setSentSuccess(true);
-            setTimeout(() => setSentSuccess(false), 2000);
-        }, 900);
+    const handleConfirmDelete = () => {
+        onDelete(message.id);
     };
 
-    const handleCanned = (type: string) => {
-        if (type === 'mutasi') {
-            setReplyText(
-                'Yth. Bpk/Ibu,\n\nUntuk mutasi masuk semester genap:\n1. Membawa Surat Rekomendasi Sekolah Asal.\n2. Rapor legalisir semester 1-3.\n3. Mengikuti asesmen penempatan.',
-            );
-        } else if (type === 'ppdb') {
-            setReplyText(
-                'Halo,\n\nPendaftaran PPDB Tahun Ajaran baru dibuka resmi mulai Mei mendatang secara serentak.',
-            );
-        } else {
-            setReplyText(
-                'Terima kasih telah menghubungi kami. Pertanyaan Anda telah diteruskan ke Bagian Terkait.',
-            );
-        }
+    const formatDate = (dateString: string | null) => {
+        if (!dateString) return "-";
+        return new Date(dateString).toLocaleDateString("id-ID", {
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+        });
     };
 
     return (
         <Card className="flex h-full flex-col space-y-4 bg-muted/50 p-4">
             <CardContent className="flex flex-1 flex-col space-y-4 p-0">
+                {/* Header Section */}
                 <div className="flex flex-col justify-between gap-3 border-b pb-3 sm:flex-row sm:items-center">
                     <div className="flex items-center gap-3">
                         <Mail className="size-6 text-primary" />
@@ -71,180 +60,113 @@ export default function ContactMessageDetail({
                             </p>
                         </div>
                     </div>
-                    <div className="flex items-center gap-2">
-                        <Button variant="outline" size="sm" className="gap-1.5">
-                            <Printer className="size-3.5 text-muted-foreground" />
-                            <span>Cetak</span>
-                        </Button>
-                        <Button
-                            variant="outline"
-                            size="sm"
-                            className="gap-1.5 border-destructive/30 text-destructive hover:bg-destructive/10"
-                            onClick={() => onDelete(message.id)}
-                        >
-                            <Trash2 className="size-3.5" />
-                            <span>Hapus</span>
-                        </Button>
-                    </div>
+                    <Button variant="outline" size="sm" onClick={onBack}>
+                        Kembali
+                    </Button>
                 </div>
 
+                {/* Data Fields using DetailData with Icons */}
                 <div className="grid grid-cols-1 gap-4 rounded-xl border bg-background p-4 md:grid-cols-2">
-                    <div className="space-y-2">
-                        <div>
-                            <span className="block text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                                Nama Pengirim
-                            </span>
-                            <span className="text-base font-semibold text-foreground">
-                                {message.sender_name}
-                            </span>
-                        </div>
-                        <div className="space-y-1">
-                            <span className="block text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                                Kontak Pengirim
-                            </span>
-                            <div className="flex items-center gap-2 text-sm text-foreground">
-                                <Mail className="size-4 text-muted-foreground" />
+                    <DetailData
+                        title="Nama Pengirim"
+                        icon={<User className="size-4 text-primary" />}
+                        value={message.name}
+                    />
+                    <DetailData
+                        title="Waktu Diterima"
+                        icon={<Calendar className="size-4 text-primary" />}
+                        value={formatDate(message.created_at)}
+                    />
+                    <DetailData
+                        title="Email"
+                        icon={<Mail className="size-4 text-primary" />}
+                        value={
+                            message.email ? (
                                 <a
-                                    href={`mailto:${message.sender_email}`}
-                                    className="text-primary hover:underline"
+                                    href={`mailto:${message.email}`}
+                                    className="text-primary hover:underline transition-colors"
                                 >
-                                    {message.sender_email}
+                                    {message.email}
                                 </a>
+                            ) : (
+                                "-"
+                            )
+                        }
+                    />
+                    <DetailData
+                        title="Telepon"
+                        icon={<Phone className="size-4 text-primary" />}
+                        value={
+                            message.phone ? (
+                                <a
+                                    href={`tel:${message.phone}`}
+                                    className="text-muted-foreground hover:text-foreground transition-colors"
+                                >
+                                    {message.phone}
+                                </a>
+                            ) : (
+                                "-"
+                            )
+                        }
+                    />
+                    <DetailData
+                        title="Status"
+                        icon={<CheckCircle className="size-4 text-primary" />}
+                        value={
+                            <div className="flex items-center gap-2">
+                                {message.status === "new" ? (
+                                    <span className="flex items-center gap-1.5 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">
+                                        <span className="size-1.5 animate-pulse rounded-full bg-primary" />{" "}
+                                        Belum Dibaca
+                                    </span>
+                                ) : (
+                                    <span className="flex items-center gap-1.5 rounded-full bg-secondary/10 px-2 py-0.5 text-xs font-semibold">
+                                        <CheckCircle className="size-3" /> Sudah
+                                        Dibaca
+                                    </span>
+                                )}
+                                {message.read_at && (
+                                    <span className="ml-2 text-xs text-muted-foreground">
+                                        (Dibaca: {formatDate(message.read_at)})
+                                    </span>
+                                )}
                             </div>
-                            <div className="flex items-center gap-2 text-sm text-foreground">
-                                <Phone className="size-4 text-muted-foreground" />
-                                <span>+62 812-3456-7890</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div className="space-y-2">
-                        <div>
-                            <span className="block text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                                Waktu Diterima
-                            </span>
-                            <span className="text-sm text-foreground">
-                                {message.created_at} (Hari ini, 08:30 WIB)
-                            </span>
-                        </div>
-                        <div>
-                            <span className="block text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                                Subjek Pesan
-                            </span>
-                            <span className="text-sm font-medium text-foreground">
-                                {message.subject}
-                            </span>
-                        </div>
-                    </div>
+                        }
+                    />
                 </div>
 
-                <div className="flex-1 space-y-2 rounded-xl border bg-background p-4">
-                    <span className="block text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                        Isi Pesan / Pertanyaan
+                <DetailData title="Subjek Pesan" value={message.subject} />
+
+                <div className="flex-1 space-y-3 rounded-xl border bg-background p-4">
+                    <span className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                        Isi Pesan
                     </span>
                     <p className="text-sm leading-relaxed whitespace-pre-wrap text-foreground">
-                        {message.message_body}
+                        {message.message}
                     </p>
                 </div>
 
-                {/* Reply section */}
-                <div className="space-y-3 rounded-xl border bg-background p-4">
-                    <div className="flex items-center justify-between">
-                        <span className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                            Balas Pesan
-                        </span>
-                        <div className="flex items-center gap-1 rounded-lg bg-muted p-1">
-                            <button
-                                type="button"
-                                className={`rounded px-3 py-1 text-xs font-semibold transition-colors ${
-                                    replyMode === 'email'
-                                        ? 'bg-primary text-primary-foreground'
-                                        : 'text-muted-foreground hover:text-foreground'
-                                }`}
-                                onClick={() => setReplyMode('email')}
-                            >
-                                Email
-                            </button>
-                            <button
-                                type="button"
-                                className={`rounded px-3 py-1 text-xs font-semibold transition-colors ${
-                                    replyMode === 'wa'
-                                        ? 'bg-emerald-600 text-white'
-                                        : 'text-muted-foreground hover:text-foreground'
-                                }`}
-                                onClick={() => setReplyMode('wa')}
-                            >
-                                WhatsApp
-                            </button>
-                        </div>
-                    </div>
-
-                    <div className="flex flex-wrap gap-1.5">
-                        <span className="mr-1 self-center text-xs text-muted-foreground">
-                            Canned:
-                        </span>
+                {message.status === "new" && (
+                    <div className="flex gap-2">
                         <Button
                             variant="outline"
                             size="sm"
-                            onClick={() => handleCanned('mutasi')}
-                            className="h-7 text-xs"
+                            onClick={() =>
+                                onMarkAsRead && onMarkAsRead(message.id)
+                            }
                         >
-                            Mutasi Siswa
-                        </Button>
-                        <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={() => handleCanned('ppdb')}
-                            className="h-7 text-xs"
-                        >
-                            Info PPDB
-                        </Button>
-                        <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={() => handleCanned('tu')}
-                            className="h-7 text-xs"
-                        >
-                            Jam Operasional TU
+                            <CheckCircle className="mr-2 size-4" />
+                            Tandai Sudah Dibaca
                         </Button>
                     </div>
-
-                    <Textarea
-                        placeholder={
-                            replyMode === 'email'
-                                ? 'Tuliskan respon resmi via Email...'
-                                : 'Tuliskan pesan singkat WhatsApp...'
-                        }
-                        value={replyText}
-                        onChange={(e) => setReplyText(e.target.value)}
-                        rows={4}
-                    />
-
-                    <div className="flex justify-end gap-2">
-                        <Button
-                            onClick={handleSend}
-                            disabled={sending}
-                            className={`gap-1.5 ${sentSuccess ? 'bg-emerald-600' : ''}`}
-                        >
-                            {sending ? (
-                                <>
-                                    <RefreshCw className="size-4 animate-spin" />
-                                    <span>Mengirim...</span>
-                                </>
-                            ) : sentSuccess ? (
-                                <>
-                                    <Check className="size-4" />
-                                    <span>Terkirim!</span>
-                                </>
-                            ) : (
-                                <>
-                                    <Send className="size-4" />
-                                    <span>Kirim Respon</span>
-                                </>
-                            )}
-                        </Button>
-                    </div>
-                </div>
+                )}
             </CardContent>
+            <DeleteAlert
+                modal={modal}
+                title="Konfirmasi Hapus Pesan"
+                description={`Anda yakin ingin menghapus pesan dari ${message.name} dengan subjek "${message.subject}"? Tindakan ini tidak dapat dibatalkan.`}
+                handleDelete={handleConfirmDelete}
+            />
         </Card>
     );
 }

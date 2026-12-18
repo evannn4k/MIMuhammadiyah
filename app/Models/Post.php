@@ -5,12 +5,14 @@ namespace App\Models;
 use App\Services\FileService;
 use Illuminate\Database\Eloquent\Attributes\Guarded;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Builder;
 
 #[Guarded([])]
 class Post extends Model
 {
+    use HasFactory;
+
     public function author()
     {
         return $this->belongsTo(User::class, "author_id");
@@ -23,5 +25,12 @@ class Post extends Model
                 ? FileService::get($this->image_path)
                 : null,
         );
+    }
+
+    protected function casts()
+    {
+        return [
+            "published_at" => "date:Y-m-d",
+        ];
     }
 }

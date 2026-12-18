@@ -46,7 +46,7 @@ export default function GalleryPage({ data, filters }: GalleryPageProps) {
             <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
                 <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
                     <div className="space-y-1">
-                        <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+                        <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
                             Manajemen Lampiran Foto & Dokumentasi
                         </h1>
                         <p className="text-sm leading-relaxed text-muted-foreground">

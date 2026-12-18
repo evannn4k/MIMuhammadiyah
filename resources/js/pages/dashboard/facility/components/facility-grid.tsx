@@ -33,14 +33,7 @@ import {
 } from "@/components/ui/empty";
 import { DEFAULT_THUMBNAIL } from "@/constans/app-constans";
 
-const conditionBadgeClass: Record<
-    "baik" | "cukup" | "perlu_perbaikan",
-    string
-> = {
-    baik: "bg-emerald-500 text-emerald-100",
-    cukup: "bg-amber-500 text-amber-100",
-    perlu_perbaikan: "bg-destructive text-destructive-100",
-};
+// Badge variants are handled via Badge component's 'variant' prop
 
 interface FacilityGridProps {
     data: LaravelPagination<Facility>;
@@ -80,7 +73,14 @@ export default function FacilityGrid({
                                     />
                                     {facility.condition && (
                                         <Badge
-                                            className={`absolute top-2 left-2 rounded px-2 py-0.5 text-[10px] font-bold ${conditionBadgeClass[facility.condition]}`}
+                                            className="absolute top-2 left-2 rounded-full px-2 py-0.5 text-[10px] font-bold"
+                                            variant={
+                                                facility.condition === "baik"
+                                                    ? "success"
+                                                    : facility.condition === "cukup"
+                                                      ? "warning"
+                                                      : "destructive"
+                                            }
                                         >
                                             {facility.condition === "baik"
                                                 ? "Baik"
@@ -89,10 +89,11 @@ export default function FacilityGrid({
                                                   : "Perlu Perbaikan"}
                                         </Badge>
                                     )}
-                                    <Badge className="absolute top-2 right-2 rounded bg-secondary/20 px-2 py-0.5 text-[10px] font-bold text-secondary">
-                                        {facility.is_active
-                                            ? "Aktif"
-                                            : "Nonaktif"}
+                                    <Badge
+                                        className="absolute top-2 right-2 rounded-full px-2 py-0.5 text-[10px] font-bold"
+                                        variant={facility.is_active ? "success" : "destructive"}
+                                    >
+                                        {facility.is_active ? "Aktif" : "Nonaktif"}
                                     </Badge>
                                 </div>
 

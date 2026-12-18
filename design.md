@@ -112,3 +112,29 @@ rounded:
 11. **FAQ (faq-section)**: Section header "Pertanyaan yang Sering Diajukan", list accordion interaktif untuk tanya jawab pendaftaran dan kegiatan.
 12. **CTA (cta-section)**: Card ajakan bergabung dengan latar belakang kontras, teks ajakan, dan tombol aksi pendaftaran.
 13. **Footer (site-footer)**: Identitas madrasah, deskripsi, tautan media sosial (IG, TikTok, YouTube, FB), tautan navigasi cepat, alamat, jam operasional, kontak telepon, dan email.
+
+## Detail Berita (Figma Node 1085:985)
+
+Halaman detail berita memakai `GuestLayout` yang sama dengan halaman daftar berita dan profil. Referensi ini berbeda dari `example-design/detail-berita.html`: Figma tidak memuat hero gelap, komentar, tags, galeri artikel, author box, atau tombol share.
+
+1. **Header dan footer**: memakai `GuestLayout` yang sudah ada.
+2. **Area artikel**: latar `bg-slate-50`, padding halaman 80 px pada desktop, dua kolom dengan rasio artikel 760 px dan sidebar 452 px, jarak 68 px.
+3. **Kolom artikel**:
+   - Tautan kembali di atas judul.
+   - Judul berita 32 px, semibold, warna primer.
+   - Baris metadata `Penulis: {nama} | {tanggal}` dengan ukuran 20 px.
+   - Divider horizontal.
+   - Gambar utama 760 x 450 px, sudut membulat besar, object cover.
+   - Isi artikel 20 px, line height normal, rata kiri atau justify pada desktop.
+4. **Sidebar "Berita Lainnya"**:
+   - Judul 20 px, medium, warna primer.
+   - Divider.
+   - 5 kartu berita tanpa gambar: tanggal 12 px, judul 16 px, tautan "Selengkapnya".
+   - Kartu memakai border tipis, latar terang, dan sudut membulat.
+5. **CTA dan footer**: Figma menyertakan CTA landing page sebelum footer. CTA tidak dipakai di halaman detail karena tautannya khusus landing page dan tidak relevan dengan konteks artikel.
+
+Catatan implementasi:
+
+- Warna dan font Figma (Poppins, biru) tidak diterapkan. Ikuti tema shadcn dan halaman guest yang sudah ada sesuai `AGENTS.md`.
+- Kategori berita, tombol share, jumlah views, read time, komentar, tags, dan galeri artikel tidak ada di Figma. Kategori dan share hanya ditambahkan bila diminta eksplisit.
+- Data yang tampil: `title`, `author.name`, `published_at`, `image_url` dengan fallback `DEFAULT_THUMBNAIL`, `content`, dan daftar berita lain dari query terbaru.
