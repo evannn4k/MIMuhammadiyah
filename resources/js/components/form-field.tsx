@@ -39,6 +39,7 @@ export interface FormFieldProps {
         | "switch"
         | "group";
     defaultValue?: string | number | readonly string[] | undefined | boolean;
+    defaultChecked?: undefined | boolean;
     value?: string | number | readonly string[] | undefined | boolean;
     onChange?: (
         value: string | number | readonly string[] | File | boolean | null,
@@ -60,6 +61,7 @@ export default function FormField({
     label,
     type = "text",
     defaultValue,
+    defaultChecked,
     value,
     onChange,
     onCheckedChange,
@@ -173,7 +175,7 @@ export default function FormField({
                         name={name}
                         checked={isControlled ? Boolean(value) : undefined}
                         defaultChecked={
-                            !isControlled ? Boolean(defaultValue) : undefined
+                            !isControlled ? defaultChecked : undefined
                         }
                         onCheckedChange={onCheckedChange}
                         disabled={disabled}

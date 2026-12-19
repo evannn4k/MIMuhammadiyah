@@ -229,6 +229,9 @@ export default function SliderFormModal({ modal }: SliderFormModalProps) {
                                     name="is_active"
                                     type="switch"
                                     label="Aktif"
+                                    defaultChecked={Boolean(
+                                        data?.is_active ?? false,
+                                    )}
                                     onCheckedChange={(checked) =>
                                         setData("is_active", checked)
                                     }

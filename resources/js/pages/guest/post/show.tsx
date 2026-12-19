@@ -24,7 +24,7 @@ export default function PostShow({ post, otherPosts }: ShowPageProps) {
     return (
         <main className="mt-18">
             <div className="container mx-auto px-6">
-                <div className="flex p-6">
+                <div className="flex py-6 md:px-6">
                     <Button
                         asChild
                         variant="ghost"
@@ -39,14 +39,14 @@ export default function PostShow({ post, otherPosts }: ShowPageProps) {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div className="col-span-1 md:col-span-2">
                         {/* --- Header: Back Button, Title & Metadata --- */}
-                        <header className="px-6 pb-6 flex flex-col items-start gap-4">
+                        <header className="md:px-6 pb-6 flex flex-col items-start gap-4">
                             {/* Title - centered on mobile, left on desktop */}
                             <h1 className="text-2xl lg:text-3xl font-bold tracking-tight text-foreground flex-1">
                                 {post.title}
                             </h1>
 
                             {/* Metadata bar: Penulis | Tanggal | Views - right aligned on desktop */}
-                            <div className="w-full h-6 flex-col md:flex-row flex items-start md:items-center justify-start gap-4 text-sm text-slate-600 flex-1">
+                            <div className="w-full h-6 flex-col md:flex-row flex items-start md:items-center justify-start gap-2 md:gap-4 text-sm text-slate-600 flex-1">
                                 <span className="flex items-center gap-2">
                                     Penulis : {authorName}
                                 </span>
@@ -65,7 +65,7 @@ export default function PostShow({ post, otherPosts }: ShowPageProps) {
 
                         {/* --- Excerpt Section: Above Main Image --- */}
                         {hasExcerpt && (
-                            <section className="px-6 pb-4 mx-auto mb-8">
+                            <section className="md:px-6 pb-4 mx-auto mb-8">
                                 <p className="text-base text-slate-600 leading-relaxed">
                                     {post.excerpt}
                                 </p>
@@ -91,7 +91,7 @@ export default function PostShow({ post, otherPosts }: ShowPageProps) {
                         )}
 
                         {/* --- Article Content --- */}
-                        <section className="px-6 pb-12 mx-auto">
+                        <section className="md:px-6 pb-12 mx-auto">
                             {post.content && (
                                 <div
                                     className="prose prose-slate text-slate-600 leading-relaxed text-base lg:text-lg"
@@ -106,7 +106,7 @@ export default function PostShow({ post, otherPosts }: ShowPageProps) {
                     {/* --- "Berita Lainnya" Section --- */}
                     <div className="col-span-1 ">
                         {otherPosts && otherPosts.length > 0 ? (
-                            <section className="px-6 pb-12">
+                            <section className="md:px-6 pb-12">
                                 <h2 className="text-xl font-medium text-primary mb-6">
                                     Berita Lainnya
                                 </h2>

@@ -13,7 +13,7 @@ export default function ContactMessageHeaderSection({
     return (
         <div className="flex flex-col gap-4 rounded-xl">
             <div className="flex flex-col gap-4 pt-1 lg:flex-row lg:items-center lg:justify-between">
-                <div className="flex flex-1 gap-3 md:flex-col md:gap-2">
+                <div className="flex flex-1 gap-3 flex-col md:gap-2">
                     <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
                         Pesan Masuk
                     </h1>

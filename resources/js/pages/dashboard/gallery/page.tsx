@@ -1,4 +1,4 @@
-import { Head, router } from "@inertiajs/react";
+import { Head } from "@inertiajs/react";
 import { dashboard } from "@/routes";
 import { useModal } from "@/hooks/use-modal";
 import { useQueryParams } from "@/hooks/use-query-params";
@@ -6,11 +6,11 @@ import GalleryFormModal from "./components/gallery-form-modal";
 import GalleryDeleteModal from "./components/gallery-delete-modal";
 import {
     index as galleryIndex,
-    show as galleryShow,
 } from "@/routes/dashboard/gallery";
 import { Button } from "@/components/ui/button";
 import GalleryToolbar from "./components/gallery-toolbar";
 import GalleryGrid from "./components/gallery-grid";
+import GalleryDetailDialog from "@/components/shared/gallery-detail-dialog";
 import { LaravelPagination } from "@/types/pagination";
 import { Gallery } from "@/types/gallery";
 import { Plus } from "lucide-react";
@@ -34,7 +34,7 @@ export default function GalleryPage({ data, filters }: GalleryPageProps) {
     };
 
     const handleView = (item: any) => {
-        router.visit(galleryShow({ gallery: item.id }).url);
+        modal.openView(item);
     };
 
     return (
@@ -42,6 +42,11 @@ export default function GalleryPage({ data, filters }: GalleryPageProps) {
             <Head title="Manajemen Lampiran Foto & Dokumentasi" />
             <GalleryFormModal modal={modal} />
             <GalleryDeleteModal modal={modal} />
+            <GalleryDetailDialog
+                gallery={modal.isOpen("view") ? (modal.data as Gallery) : null}
+                isOpen={modal.isOpen("view")}
+                onClose={() => modal.openModal("close", null)}
+            />
 
             <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
                 <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">

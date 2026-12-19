@@ -11,6 +11,7 @@ import StaffToolbar from './components/staff-toolbar';
 import StaffTable from './components/staff-table';
 import StaffFormModal from './components/staff-form-modal';
 import StaffDeleteModal from './components/staff-delete-modal';
+import StaffDetailDialog from '@/components/shared/staff-detail-dialog';
 
 interface StaffPageProps {
     data: LaravelPagination<Staff>;
@@ -28,13 +29,17 @@ export default function StaffPage({ data }: StaffPageProps) {
             <Head title="Manajemen Guru & Staf" />
             <StaffFormModal modal={modal} />
             <StaffDeleteModal modal={modal} />
+            <StaffDetailDialog
+                staff={modal.isOpen("view") ? (modal.data as Staff) : null}
+                isOpen={modal.isOpen("view")}
+                onClose={() => modal.openModal("close", null)}
+            />
             <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
                 <StaffHeaderSection onCreate={modal.openCreate} />
 
                 <StaffToolbar
                     query={query}
                     updateQuery={updateQuery}
-                    onCreate={modal.openCreate}
                 />
 
                 <StaffTable
@@ -43,6 +48,7 @@ export default function StaffPage({ data }: StaffPageProps) {
                     updateQuery={updateQuery}
                     onEdit={modal.openEdit}
                     onDelete={modal.openDelete}
+                    onView={modal.openView}
                 />
             </div>
         </>

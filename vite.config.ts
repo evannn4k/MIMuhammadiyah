@@ -38,6 +38,12 @@ export default defineConfig({
                 "**/vendor/**",
             ],
         },
+        host: "0.0.0.0",
+        port: 5173,
+        hmr: {
+            host: "192.168.10.41",
+        },
+        cors: true,
     },
     lint: {
         ignorePatterns: [

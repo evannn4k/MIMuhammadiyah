@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { router } from '@inertiajs/react';
+import { useState } from "react";
+import { router } from "@inertiajs/react";
 
 export function useQueryParams(
     url: string,
@@ -7,7 +7,10 @@ export function useQueryParams(
 ) {
     const [query, setQuery] = useState(initialQuery);
 
-    const updateQuery = (params: Record<string, any>) => {
+    const updateQuery = (
+        params: Record<string, any>,
+        options?: Record<string, any>,
+    ) => {
         const updated = { ...query, ...params };
 
         setQuery(updated as any);
@@ -16,6 +19,7 @@ export function useQueryParams(
             preserveState: true,
             preserveScroll: true,
             replace: true,
+            ...options,
         });
     };
 

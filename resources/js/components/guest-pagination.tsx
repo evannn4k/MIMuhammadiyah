@@ -47,6 +47,7 @@ export function GuestPagination({
                                         </span>
                                     ) : (
                                         <Link
+                                            preserveScroll
                                             className="flex items-center gap-2"
                                             href={links.first ?? "#"}
                                         >
@@ -69,6 +70,7 @@ export function GuestPagination({
                                         </span>
                                     ) : (
                                         <Link
+                                            preserveScroll
                                             className="flex items-center gap-2"
                                             href={links.prev ?? "#"}
                                         >
@@ -101,6 +103,7 @@ export function GuestPagination({
                                         </span>
                                     ) : (
                                         <Link
+                                            preserveScroll
                                             className="flex items-center gap-1"
                                             href={links.next ?? "#"}
                                         >
@@ -127,6 +130,7 @@ export function GuestPagination({
                                         </span>
                                     ) : (
                                         <Link
+                                            preserveScroll
                                             className="flex items-center gap-1"
                                             href={links.last ?? "#"}
                                         >

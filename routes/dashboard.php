@@ -131,11 +131,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::get('', [ViewGalleryController::class, 'index'])->name(
                 'index',
             );
-            Route::get('{gallery}', [
-                ViewGalleryController::class,
-                'show',
-            ])->name('show');
-
             Route::post('', CreateGalleryController::class)->name('create');
             Route::put('{gallery}', UpdateGalleryController::class)->name(
                 'update',
@@ -152,9 +147,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::get('', [ViewStaffController::class, 'index'])->name(
                 'index',
             );
-            Route::get('{staff}', [ViewStaffController::class, 'show'])->name(
-                'show',
-            );
             Route::post('', CreateStaffController::class)->name('create');
             Route::put('{staff}', UpdateStaffController::class)->name('update');
             Route::delete('{staff}', DeleteStaffController::class)->name(
@@ -169,11 +161,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::get('', [ViewFacilityController::class, 'index'])->name(
                 'index',
             );
-            Route::get('{facility}', [
-                ViewFacilityController::class,
-                'show',
-            ])->name('show');
-
             Route::post('', CreateFacilityController::class)->name('create');
             Route::put('{facility}', UpdateFacilityController::class)->name(
                 'update',

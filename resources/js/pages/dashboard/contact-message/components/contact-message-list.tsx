@@ -3,6 +3,7 @@ import { Mail } from "lucide-react";
 import type { LinkPagination, MetaPagination } from "@/types/pagination";
 import { ContactMessagePagination } from "./contact-message-pagination";
 import { formatDate } from "@/lib/utils";
+import { Badge } from "@/components/ui/badge";
 
 interface ContactMessageListProps {
     messages: Message[];
@@ -43,7 +44,7 @@ export default function ContactMessageList({
                                     key={msg.id}
                                     type="button"
                                     onClick={() => onSelect(msg.id)}
-                                    className={`w-full rounded-lg border px-4 py-3 text-left transition-all ${
+                                    className={`w-full flex flex-col gap-3 rounded-lg border px-4 py-3 text-left transition-all ${
                                         isSelected
                                             ? "border-primary bg-primary/10"
                                             : "border-border bg-card hover:bg-muted/50"
@@ -58,15 +59,15 @@ export default function ContactMessageList({
                                                 {msg.name}
                                             </span>
                                         </div>
-                                        <span className="flex-shrink-0 text-xs text-muted-foreground">
-                                            {formatDate(msg.created_at)}
-                                        </span>
+                                        <Badge className="text-xs flex-shrink-0">
+                                            {msg.subject}
+                                        </Badge>
                                     </div>
-                                    <p className="mt-1 truncate text-sm font-medium text-foreground">
-                                        {msg.subject}
-                                    </p>
-                                    <p className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">
+                                    <p className="line-clamp-2 text-xs text-muted-foreground">
                                         {msg.message}
+                                    </p>
+                                    <p className="text-xs text-muted-foreground">
+                                        {formatDate(msg.created_at)}
                                     </p>
                                 </button>
                             );

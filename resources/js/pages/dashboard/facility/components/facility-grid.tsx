@@ -164,11 +164,11 @@ export default function FacilityGrid({
                             </Card>
                         ))}
                         <div className="col-span-full mt-4">
-                            <PaginationPage
+                            {/*<PaginationPage
                                 meta={data.meta}
                                 links={data.links}
                                 updateQuery={updateQuery}
-                            />
+                            />*/}
                         </div>
                     </>
                 ) : (

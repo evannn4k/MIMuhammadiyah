@@ -68,31 +68,4 @@ class ViewFacilityController
             ]),
         ]);
     }
-
-    public function show(string $id): Response
-    {
-        $facility = Facility::select([
-            'id',
-            'name',
-            'description',
-            'image_path',
-            'capacity',
-            'condition',
-            'is_active',
-        ])
-            ->where('id', $id)
-            ->firstOrFail();
-
-        return Inertia::render('dashboard/facility/show', [
-            'data' => [
-                'id' => $facility->id,
-                'name' => $facility->name,
-                'description' => $facility->description,
-                'image_path' => $facility->image_path,
-                'capacity' => $facility->capacity,
-                'condition' => $facility->condition,
-                'is_active' => $facility->is_active,
-            ],
-        ]);
-    }
 }

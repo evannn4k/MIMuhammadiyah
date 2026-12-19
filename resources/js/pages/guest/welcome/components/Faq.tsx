@@ -44,7 +44,7 @@ export default function Faq() {
 
                     <Accordion type="single" collapsible>
                         {faqs.map((faq, index) => (
-                            <AccordionItem key={index} value={String(index)}>
+                            <AccordionItem className="m-4" key={index} value={String(index)}>
                                 <AccordionTrigger className="text-[20px] font-medium [&>svg]:text-white">
                                     {faq.question}
                                 </AccordionTrigger>

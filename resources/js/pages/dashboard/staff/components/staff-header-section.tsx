@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { UserPlus } from "lucide-react";
+import { Plus } from "lucide-react";
 
 interface StaffHeaderSectionProps {
     onCreate: () => void;
@@ -23,8 +23,8 @@ export default function StaffHeaderSection({
                     </p>
                 </div>
                 <Button size="sm" className="h-9 gap-2" onClick={onCreate}>
-                    <UserPlus className="size-4" />
-                    <span>Tambah Pendidik / Staf</span>
+                    <Plus />
+                    <span>Tambah Staff</span>
                 </Button>
             </div>
         </div>

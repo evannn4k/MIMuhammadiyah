@@ -1,4 +1,3 @@
-import { Link } from "@inertiajs/react";
 import {
     MoreHorizontal,
     Eye,
@@ -22,8 +21,13 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import type { LaravelPagination } from "@/types/pagination";
 import type { Gallery } from "@/types/gallery";
 import { PaginationPage } from "@/components/pagination-page";
-import { show as galleryShow } from "@/routes/dashboard/gallery";
-import { Empty, EmptyMedia, EmptyTitle, EmptyDescription, EmptyHeader } from "@/components/ui/empty";
+import {
+    Empty,
+    EmptyMedia,
+    EmptyTitle,
+    EmptyDescription,
+    EmptyHeader,
+} from "@/components/ui/empty";
 
 function getPublishedBadge(isPublished: boolean): any {
     if (isPublished) {
@@ -65,16 +69,15 @@ export default function GalleryGrid({
     onView: (item: Gallery) => void;
 }) {
     return (
-        <Card className="overflow-hidden bg-card bg-white dark:bg-gray-900 pb-0">
+        <Card className="overflow-hidden bg-card pb-0">
             <CardContent className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
                 {data.data && data.data.length > 0 ? (
                     data.data.map((item: Gallery) => (
                         <Card
                             key={item.id}
-                            className="relative flex h-full flex-col gap-0 overflow-hidden bg-white dark:bg-gray-900 p-0 rounded-xl shadow-sm"
+                            className="relative flex h-full flex-col gap-0 overflow-hidden p-0 rounded-xl shadow-sm"
                         >
-                            {/* Image section - full width, larger */}
-                            <div className="relative aspect-[4/3] overflow-hidden bg-muted dark:bg-gray-800">
+                            <div className="relative aspect-[4/3] overflow-hidden">
                                 {item.image_url ? (
                                     <img
                                         className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
@@ -88,59 +91,11 @@ export default function GalleryGrid({
                                 )}
                             </div>
 
-                            {/* Status badge on image */}
                             <div className="absolute top-2 left-2">
                                 {getPublishedBadge(item.is_published)}
                             </div>
 
-                            <div className="absolute top-2 right-2">
-                                <DropdownMenu>
-                                    <DropdownMenuTrigger asChild>
-                                        <Button
-                                            variant="ghost"
-                                            size="icon"
-                                            className="h-8 w-8 shrink-0 bg-muted/50"
-                                            title="Aksi Lainnya"
-                                        >
-                                            <MoreHorizontal className="size-4" />
-                                        </Button>
-                                    </DropdownMenuTrigger>
-                                    <DropdownMenuContent align="end">
-                                        <DropdownMenuLabel>
-                                            Aksi
-                                        </DropdownMenuLabel>
-                                        <DropdownMenuSeparator />
-                                        <DropdownMenuItem asChild>
-                                            <Link
-                                                href={
-                                                    galleryShow({
-                                                        gallery: item.id,
-                                                    }).url
-                                                }
-                                            >
-                                                <Eye className="mr-2 size-4" />
-                                                Detail
-                                            </Link>
-                                        </DropdownMenuItem>
-                                        <DropdownMenuItem
-                                            onClick={() => onEdit(item)}
-                                        >
-                                            <Edit className="mr-2 size-4" />
-                                            Edit
-                                        </DropdownMenuItem>
-                                        <DropdownMenuItem
-                                            variant="destructive"
-                                            onClick={() => onDelete(item)}
-                                        >
-                                            <Trash2 className="mr-2 size-4" />
-                                            Hapus
-                                        </DropdownMenuItem>
-                                    </DropdownMenuContent>
-                                </DropdownMenu>
-                            </div>
-
-                            {/* Content section - below image */}
-                            <CardContent className="flex-1 space-y-1 p-4">
+                            <CardContent className="flex-1 space-y-1 p-4 flex flex-col justify-between">
                                 <h3
                                     className="line-clamp-2 font-medium text-wrap text-foreground"
                                     title={item.caption}
@@ -161,7 +116,6 @@ export default function GalleryGrid({
                                 </div>
                             </CardContent>
 
-                            {/* Actions footer */}
                             <CardFooter className="flex items-center justify-between gap-1 border-t p-2">
                                 <div className="flex flex-1 items-center justify-between gap-1">
                                     <Button
@@ -176,17 +130,43 @@ export default function GalleryGrid({
                                             Preview
                                         </span>
                                     </Button>
-                                    <Button
-                                        variant="ghost"
-                                        size="sm"
-                                        className="h-8 px-2 text-xs"
-                                        title="Unduh Foto"
-                                    >
-                                        <Download />
-                                        <span className="hidden lg:inline">
-                                            Unduh
-                                        </span>
-                                    </Button>
+                                    <DropdownMenu>
+                                        <DropdownMenuTrigger asChild>
+                                            <Button
+                                                variant="ghost"
+                                                size="icon"
+                                                className="h-8 w-8 shrink-0 bg-muted/50"
+                                                title="Aksi Lainnya"
+                                            >
+                                                <MoreHorizontal className="size-4" />
+                                            </Button>
+                                        </DropdownMenuTrigger>
+                                        <DropdownMenuContent align="end">
+                                            <DropdownMenuLabel>
+                                                Aksi
+                                            </DropdownMenuLabel>
+                                            <DropdownMenuSeparator />
+                                            <DropdownMenuItem
+                                                onClick={() => onView(item)}
+                                            >
+                                                <Eye className="mr-2 size-4" />
+                                                Detail
+                                            </DropdownMenuItem>
+                                            <DropdownMenuItem
+                                                onClick={() => onEdit(item)}
+                                            >
+                                                <Edit className="mr-2 size-4" />
+                                                Edit
+                                            </DropdownMenuItem>
+                                            <DropdownMenuItem
+                                                variant="destructive"
+                                                onClick={() => onDelete(item)}
+                                            >
+                                                <Trash2 className="mr-2 size-4" />
+                                                Hapus
+                                            </DropdownMenuItem>
+                                        </DropdownMenuContent>
+                                    </DropdownMenu>
                                 </div>
                             </CardFooter>
                         </Card>
@@ -205,7 +185,6 @@ export default function GalleryGrid({
                     </Empty>
                 )}
             </CardContent>
-            {/* Pagination */}
             <PaginationPage
                 updateQuery={updateQuery}
                 links={data.links}

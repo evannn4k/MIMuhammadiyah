@@ -40,7 +40,7 @@ export function PaginationPage({
             className={cn('w-full rounded-none p-2', className)}
             variant="muted"
         >
-            <ItemContent className="flex flex-row items-center justify-between gap-6 p-0">
+            <ItemContent className="flex flex-col md:flex-row items-center justify-start md:justify-between gap-6 p-0">
                 <Field orientation="horizontal" className="w-fit">
                     <Select
                         defaultValue="10"

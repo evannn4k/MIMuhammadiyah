@@ -7,8 +7,6 @@ import { contact, welcome } from "@/routes";
 import { post as postRoute } from "@/routes";
 import { gallery as galleryRoute } from "@/routes";
 import { achievement as achievementRoute } from "@/routes";
-import { staff as staffRoute } from "@/routes";
-import { facility as facilityRoute } from "@/routes";
 import { profile as profilePage } from "@/routes";
 
 type NavigationChild = {
@@ -26,11 +24,7 @@ export const navigationLinks: NavigationLink[] = [
     { label: "Beranda", url: welcome.url() },
     {
         label: "Profil",
-        children: [
-            { label: "Profil Sekolah", url: profilePage.url() },
-            { label: "Guru & Staff", url: staffRoute.url() },
-            { label: "Fasilitas", url: facilityRoute.url() },
-        ],
+        url: profilePage.url(),
     },
     {
         label: "Informasi",
@@ -74,10 +68,10 @@ export default function Header() {
     return (
         <header
             className={cn(
-                "fixed border-b border-transparent inset-x-0 top-0 z-50 w-full transition-all duration-300 ease-in-out",
+                "fixed border-b inset-x-0 top-0 z-50 w-full transition-all duration-300 ease-in-out",
                 solid
-                    ? " border-white/30 bg-white/85  backdrop-blur-lg text-slate-800 p-2"
-                    : "!text-white p-0",
+                    ? "bg-white/85  backdrop-blur-lg text-slate-800 p-2"
+                    : "!text-white p-0 border-none",
             )}
         >
             <nav className="container mx-auto flex items-center justify-between px-4 h-14">
@@ -110,7 +104,12 @@ export default function Header() {
                     >
                         Daftar PPDB
                     </Link>
-
+                    <Link
+                        href="/login"
+                        className="text-center text-white rounded-full bg-primary px-4 py-2 text-sm font-semibold shadow-sm transition-transform hover:scale-105 active:scale-95"
+                    >
+                        LOGIN ADMIN
+                    </Link>
                     <MobileNav />
                 </div>
             </nav>

@@ -23,10 +23,7 @@ export default function Cta() {
                             </h2>
 
                             <p className="text-white/80 text-base lg:text-lg leading-relaxed max-w-xl">
-                                Bergabunglah bersama kami menjadi bagian dari
-                                keluarga besar MI Muhammadiyah Gempolsewu.
-                                Wujudkan generasi cerdas, kreatif, dan berakhlak
-                                mulia.
+                                Jadilah bagian dari keluarga besar MI Muhammadiyah Gempolsewu untuk memulai perjalanan menuju masa depan yang cerdas, kreatif dan religius.
                             </p>
 
                             <div className="flex flex-wrap items-center gap-4 pt-2">

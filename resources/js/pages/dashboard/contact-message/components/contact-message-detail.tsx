@@ -47,7 +47,6 @@ export default function ContactMessageDetail({
     return (
         <Card className="flex h-full flex-col space-y-4 bg-muted/50 p-4">
             <CardContent className="flex flex-1 flex-col space-y-4 p-0">
-                {/* Header Section */}
                 <div className="flex flex-col justify-between gap-3 border-b pb-3 sm:flex-row sm:items-center">
                     <div className="flex items-center gap-3">
                         <Mail className="size-6 text-primary" />
@@ -65,7 +64,6 @@ export default function ContactMessageDetail({
                     </Button>
                 </div>
 
-                {/* Data Fields using DetailData with Icons */}
                 <div className="grid grid-cols-1 gap-4 rounded-xl border bg-background p-4 md:grid-cols-2">
                     <DetailData
                         title="Nama Pengirim"

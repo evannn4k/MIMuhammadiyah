@@ -76,14 +76,4 @@ class ViewGalleryController
             ]),
         ]);
     }
-
-    public function show(Gallery $gallery): Response
-    {
-        $data = $gallery
-            ->load('uploader:id,name')
-            ->append('image_url')
-            ->toArray();
-
-        return Inertia::render('dashboard/gallery/show', ['data' => $data]);
-    }
 }

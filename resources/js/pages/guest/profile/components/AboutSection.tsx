@@ -3,9 +3,14 @@ import { CheckCircle2 } from "lucide-react";
 interface AboutSectionProps {
     name: string;
     tagline: string;
+    logo: string;
 }
 
-export default function AboutSection({ name, tagline }: AboutSectionProps) {
+export default function AboutSection({
+    name,
+    tagline,
+    logo,
+}: AboutSectionProps) {
     return (
         <section className="py-20" data-aos="fade-up" data-aos-delay="100">
             <div className="container mx-auto px-6">
@@ -37,9 +42,9 @@ export default function AboutSection({ name, tagline }: AboutSectionProps) {
                     </div>
 
                     <div className="lg:w-2/5 w-full">
-                        <div className="overflow-hidden rounded-3xl shadow-md aspect-video lg:aspect-square">
+                        <div className="overflow-hidden aspect-video lg:aspect-square">
                             <img
-                                src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=600&h=600&fit=crop"
+                                src={logo}
                                 alt="Sekolah"
                                 className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                             />

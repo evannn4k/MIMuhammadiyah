@@ -1,15 +1,6 @@
 import { useState } from "react";
 import { Search } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
-} from "@/components/ui/select";
-import { Input } from "@/components/ui/input";
-import { Card, CardContent } from "@/components/ui/card";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import {
     InputGroup,
     InputGroupAddon,
@@ -47,7 +38,7 @@ export default function ContactMessageToolbar({
 
     return (
         <div className="p-4 border-b bg-muted/50">
-            <div className="flex items-center flex-row lg:flex-col gap-4">
+            <div className="flex items-center flex-col gap-4">
                 <InputGroup className="max-w-xs">
                     <InputGroupAddon align="inline-start">
                         <Search className="h-4 w-4 text-muted-foreground" />
@@ -72,21 +63,19 @@ export default function ContactMessageToolbar({
                     )}
                 </InputGroup>
 
-                <Select
+                <Tabs
                     value={query.status ?? "all"}
                     onValueChange={(v) => handleStatusChange(v)}
+                    className="w-full"
                 >
-                    <SelectTrigger className="w-full max-w-xs">
-                        <SelectValue placeholder="Semua Status" />
-                    </SelectTrigger>
-                    <SelectContent>
+                    <TabsList className="w-full justify-start overflow-x-auto sm:w-auto">
                         {statusOptions.map((opt) => (
-                            <SelectItem key={opt.value} value={opt.value}>
+                            <TabsTrigger key={opt.value} value={opt.value}>
                                 {opt.label}
-                            </SelectItem>
+                            </TabsTrigger>
                         ))}
-                    </SelectContent>
-                </Select>
+                    </TabsList>
+                </Tabs>
             </div>
         </div>
     );

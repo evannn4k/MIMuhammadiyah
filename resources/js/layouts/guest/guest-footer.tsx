@@ -6,8 +6,6 @@ import {
     post,
     gallery,
     achievement,
-    facility,
-    staff,
 } from "@/routes";
 
 export default function Footer() {
@@ -39,8 +37,8 @@ export default function Footer() {
             { label: "Berita", href: post.url() },
             { label: "Galeri", href: gallery.url() },
             { label: "Prestasi", href: achievement.url() },
-            { label: "Fasilitas", href: facility.url() },
-            { label: "Guru & Staff", href: staff.url() },
+            { label: "Fasilitas", href: `${profileRoute.url()}#fasilitas` },
+            { label: "Guru & Staff", href: `${profileRoute.url()}#guru-staff` },
             { label: "Pengumuman", href: profileRoute.url() },
             { label: "Program", href: profileRoute.url() },
             { label: "Kontak", href: contact.url() },
@@ -177,7 +175,7 @@ export default function Footer() {
                     ))}
                 </div>
 
-                <div className="mt-8 border-t border-slate-800 pt-8 text-center text-sm text-slate-400">
+                <div className="mt-8 border-t border-slate-800 pt-8 text-sm text-slate-400">
                     <p>
                         &copy; {new Date().getFullYear()} MI Muhammadiyah
                         Gempolsewu. All rights reserved.

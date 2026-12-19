@@ -1,6 +1,5 @@
 "use client";
 
-import { Link } from "@inertiajs/react";
 import {
     FileText,
     MoreHorizontal,
@@ -29,7 +28,6 @@ import {
 } from "@/components/ui/table";
 import { formatDate, getInitials } from "@/lib/utils";
 import type { Staff } from "@/types/staff";
-import { show } from "@/routes/dashboard/staff";
 import { PaginationPage } from "@/components/pagination-page";
 import { LaravelPagination } from "@/types/pagination";
 
@@ -45,12 +43,14 @@ export default function StaffTable({
     updateQuery,
     onEdit,
     onDelete,
+    onView,
 }: {
     data: LaravelPagination<Staff>;
     query: Record<string, any>;
     updateQuery: (params: Record<string, any>) => void;
     onEdit: (staff: Staff) => void;
     onDelete: (staff: Staff) => void;
+    onView: (staff: Staff) => void;
 }) {
     return (
         <div className="overflow-hidden rounded-xl border shadow-sm">
@@ -148,19 +148,18 @@ export default function StaffTable({
                                 </TableCell>
                                 <TableCell className="pr-4 text-right">
                                     <div className="flex items-center justify-end gap-1">
-                                        <Link href={show(staff.id)}>
-                                            <Button
-                                                variant="ghost"
-                                                size="icon"
-                                                title="Lihat Tampilan Profil Publik"
-                                            >
-                                                {staff.is_active ? (
-                                                    <Eye className="size-4" />
-                                                ) : (
-                                                    <EyeOff className="size-4" />
-                                                )}
-                                            </Button>
-                                        </Link>
+                                        <Button
+                                            variant="ghost"
+                                            size="icon"
+                                            title="Lihat Detail Staff"
+                                            onClick={() => onView(staff)}
+                                        >
+                                            {staff.is_active ? (
+                                                <Eye className="size-4" />
+                                            ) : (
+                                                <EyeOff className="size-4" />
+                                            )}
+                                        </Button>
                                         <DropdownMenu>
                                             <DropdownMenuTrigger asChild>
                                                 <Button
@@ -176,11 +175,11 @@ export default function StaffTable({
                                                     Aksi
                                                 </DropdownMenuLabel>
                                                 <DropdownMenuSeparator />
-                                                <DropdownMenuItem asChild>
-                                                    <Link href={show(staff.id)}>
-                                                        <FileText className="mr-2 size-4" />
-                                                        Detail
-                                                    </Link>
+                                                <DropdownMenuItem asChild
+                                                    onClick={() => onView(staff)}
+                                                >
+                                                    <FileText className="mr-2 size-4" />
+                                                    Detail
                                                 </DropdownMenuItem>
                                                 <DropdownMenuItem
                                                     onClick={() =>

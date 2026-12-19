@@ -63,35 +63,4 @@ class ViewStaffController
             ]),
         ]);
     }
-
-    public function show(string $id): Response
-    {
-        $staff = Staff::select([
-            'id',
-            'name',
-            'nip_nuptk',
-            'type',
-            'position',
-            'education',
-            'image_path',
-            'bio',
-            'is_active',
-        ])
-            ->where('id', $id)
-            ->firstOrFail();
-
-        return Inertia::render('dashboard/staff/show', [
-            'data' => [
-                'id' => $staff->id,
-                'name' => $staff->name,
-                'nip_nuptk' => $staff->nip_nuptk,
-                'type' => $staff->type,
-                'position' => $staff->position,
-                'education' => $staff->education,
-                'image_path' => $staff->image_path,
-                'bio' => $staff->bio,
-                'is_active' => $staff->is_active,
-            ],
-        ]);
-    }
 }

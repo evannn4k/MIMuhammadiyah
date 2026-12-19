@@ -29,5 +29,8 @@ export function useModal(): useModalType {
         openDelete: (value: any) => {
             openModal('delete', value);
         },
+        openView: (value: any) => {
+            openModal('view', value);
+        },
     };
 }

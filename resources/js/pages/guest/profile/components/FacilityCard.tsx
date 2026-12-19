@@ -19,7 +19,7 @@ export default function FacilityCard({ facility }: { facility: Facility }) {
         : null;
 
     return (
-        <Card className="flex flex-col gap-0 overflow-hidden rounded-3xl p-0 shadow-sm transition-shadow duration-300 hover:shadow-md md:flex-row">
+        <Card className="h-full flex flex-col gap-0 overflow-hidden rounded-3xl p-0 shadow-sm transition-shadow duration-300 hover:shadow-md md:flex-row">
             <div className="aspect-[4/3] w-full shrink-0 overflow-hidden bg-slate-100 md:aspect-auto md:w-2/5">
                 <img
                     src={facility.image_url || DEFAULT_THUMBNAIL}

@@ -9,6 +9,7 @@ import {
 import { useEffect, useRef, useState } from "react";
 import Autoplay from "embla-carousel-autoplay";
 import { Slider } from "@/types/slider";
+import { ArrowRight } from "lucide-react";
 
 export default function Hero({ sliders }: { sliders: Slider[] }) {
     const [api, setApi] = useState<CarouselApi>();
@@ -33,7 +34,7 @@ export default function Hero({ sliders }: { sliders: Slider[] }) {
     return (
         <section
             data-hero
-            className="relative min-h-dvh w-full overflow-hidden flex items-center"
+            className="relative min-h-dvh w-full overflow-hidden flex items-center bg-primary"
         >
             <div className="absolute z-10 inset-0 bg-gradient-to-l from-transparent to-slate-900 opacity-95 pointer-events-none" />
             <div className="relative w-full w-full">
@@ -114,24 +115,12 @@ export default function Hero({ sliders }: { sliders: Slider[] }) {
                     <div className="flex flex-col lg:flex-row items-start gap-4 pt-2">
                         <Button
                             asChild
-                            className="pointer-events-auto w-auto !p-5 text-lg font-semibold rounded-full transition-transform active:scale-95 shadow-lg"
+                            variant="default"
+                            className="!px-8 py-6 text-base !bg-white text-primary font-semibold rounded-full "
                         >
                             <a href="#ppdb" className="flex items-center gap-2">
-                                Daftar Sekarang
-                                <svg
-                                    className="h-5 w-5"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    viewBox="0 0 24 24"
-                                    aria-hidden="true"
-                                >
-                                    <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        strokeWidth={2}
-                                        d="M13 7l5 5m0 0l-5 5m5-5H6"
-                                    />
-                                </svg>
+                                <span>Daftar Sekarang</span>
+                                <ArrowRight className="w-4 h-4" />
                             </a>
                         </Button>
                     </div>

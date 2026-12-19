@@ -43,3 +43,9 @@ export interface LaravelPaginationDefault<T> {
     to: number | null;
     total: number;
 }
+
+export interface SimplePagination {
+    current_page: number
+    last_page: number
+    next_page_url: string | null
+}

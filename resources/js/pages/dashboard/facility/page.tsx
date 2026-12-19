@@ -12,6 +12,7 @@ import FacilityToolbar from "./components/facility-toolbar";
 import FacilityGrid from "./components/facility-grid";
 import FacilityFormModal from "./components/facility-form-modal";
 import FacilityDeleteModal from "./components/facility-delete-modal";
+import FacilityDetailDialog from "@/components/shared/facility-detail-dialog";
 
 interface FacilityPageProps {
     filters: Record<string, any>;
@@ -35,7 +36,7 @@ export default function FacilityPage({ filters, data }: FacilityPageProps) {
     };
 
     const handleView = (facility: Facility) => {
-        router.visit(facilityRoutes.show({ facility: facility.id }).url);
+        modal.openView(facility);
     };
 
     return (
@@ -43,6 +44,11 @@ export default function FacilityPage({ filters, data }: FacilityPageProps) {
             <Head title="Manajemen Fasilitas Sekolah" />
             <FacilityFormModal modal={modal} />
             <FacilityDeleteModal modal={modal} />
+            <FacilityDetailDialog
+                facility={modal.isOpen("view") ? (modal.data as Facility) : null}
+                isOpen={modal.isOpen("view")}
+                onClose={() => modal.openModal("close", null)}
+            />
             <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
                 <FacilityHeaderSection onCreate={modal.openCreate} />
 

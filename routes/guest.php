@@ -12,5 +12,3 @@ Route::get('/berita', [ViewGuestController::class, 'post'])->name('post');
 Route::get('/berita/{slug}', [ViewGuestController::class, 'showPost'])->name('post.show');
 Route::get('/galeri', [ViewGuestController::class, 'gallery'])->name('gallery');
 Route::get('/prestasi', [ViewGuestController::class, 'achievement'])->name('achievement');
-Route::get('/guru-staff', [ViewGuestController::class, 'staff'])->name('staff');
-Route::get('/fasilitas', [ViewGuestController::class, 'facility'])->name('facility');

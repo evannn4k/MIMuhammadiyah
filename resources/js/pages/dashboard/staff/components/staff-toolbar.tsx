@@ -20,7 +20,6 @@ import { Card, CardContent } from "@/components/ui/card";
 interface StaffToolbarProps {
     query: Record<string, any>;
     updateQuery: (params: Record<string, any>) => void;
-    onCreate: () => void;
 }
 
 const typeOptions = [

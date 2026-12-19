@@ -1,7 +1,7 @@
 import { Head } from '@inertiajs/react';
 import { dashboard } from '@/routes';
 import dashboardRoutes from '@/routes/dashboard';
-import StaffDetail from './components/staff-detail';
+import StaffDetailDialog from "@/components/shared/staff-detail-dialog";
 import type { Staff } from '@/types/staff';
 
 interface StaffShowProps {

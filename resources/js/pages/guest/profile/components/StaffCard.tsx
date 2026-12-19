@@ -10,7 +10,7 @@ const typeLabels: Record<Staff["type"], string> = {
 
 export default function StaffCard({ staff }: { staff: Staff }) {
     return (
-        <Card className="gap-0 overflow-hidden rounded-3xl p-0 shadow-sm transition-shadow duration-300 hover:shadow-md">
+        <Card className="gap-0 h-full overflow-hidden rounded-3xl p-0 shadow-sm transition-shadow duration-300 hover:shadow-md">
             <div className="aspect-[3/4] w-full overflow-hidden bg-slate-100">
                 <img
                     src={staff.image_url || DEFAULT_THUMBNAIL}
