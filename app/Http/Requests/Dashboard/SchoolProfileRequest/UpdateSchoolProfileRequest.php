@@ -38,7 +38,6 @@ class UpdateSchoolProfileRequest extends FormRequest
             'headmaster_name' => 'nullable|string|max:100',
             'headmaster_photo' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
             'headmaster_greeting' => 'nullable|string',
-            'org_structure_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:10240',
             'address' => 'nullable|string',
             'village' => 'nullable|string|max:100',
             'district' => 'nullable|string|max:100',

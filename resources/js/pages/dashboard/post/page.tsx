@@ -40,7 +40,7 @@ export default function PostPage({ filters, data, summary }: PostPageProps) {
     return (
         <>
             <Head title="Manajemen Berita & Informasi" />
-            <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
+            <div className="flex h-full flex-1 flex-col gap-4 md:gap-6 overflow-x-auto rounded-xl p-4 md:p-6">
                 <PostHeaderSection
                     processing={processing}
                     onCreatePost={handleCreate}

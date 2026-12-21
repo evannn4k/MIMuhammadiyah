@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Search } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import {
     InputGroup,
@@ -50,17 +50,6 @@ export default function ContactMessageToolbar({
                         onChange={(e) => handleSearchChange(e.target.value)}
                         placeholder="Cari pengirim, subjek..."
                     />
-                    {searchValue && (
-                        <InputGroupAddon align="inline-end">
-                            <button
-                                type="button"
-                                className="text-muted-foreground hover:text-foreground"
-                                onClick={() => setSearchValue("")}
-                            >
-                                <Search className="h-4 w-4" />
-                            </button>
-                        </InputGroupAddon>
-                    )}
                 </InputGroup>
 
                 <Tabs

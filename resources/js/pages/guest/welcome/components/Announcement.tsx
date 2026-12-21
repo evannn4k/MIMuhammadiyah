@@ -21,8 +21,8 @@ export default function Announcement({
             <div className="container mx-auto px-6">
                 <SectionHeader
                     badge="Pengumuman"
-                    title="Pengumuman Terbaru Madrasah"
-                    description="Informasi penting dan pengumuman resmi bagi wali murid serta siswa-siswi."
+                    title="Jangan Lewatkan Kabar Terbaru"
+                    description="Temukan pemberitahuan penting terkait jadwal, kegiatan dan informasi resmi dari sekolah."
                 />
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

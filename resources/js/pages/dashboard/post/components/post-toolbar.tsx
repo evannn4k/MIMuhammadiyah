@@ -76,26 +76,16 @@ export default function PostToolbar({
                                 </button>
                             </InputGroupAddon>
                             <InputGroupInput
+                                type="search"
                                 placeholder="Cari judul artikel, penulis, atau kata kunci..."
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
                             />
-                            {search && (
-                                <InputGroupAddon align="inline-end">
-                                    <button
-                                        type="button"
-                                        className="text-muted-foreground transition-colors hover:text-foreground"
-                                        onClick={() => setSearch("")}
-                                    >
-                                        <X className="size-4" />
-                                    </button>
-                                </InputGroupAddon>
-                            )}
                         </InputGroup>
                     </div>
                 </form>
 
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex items-center gap-2">
                     <Select
                         value={query.category || "all"}
                         onValueChange={handleCategoryChange}

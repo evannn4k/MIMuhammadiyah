@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Dashboard\AnnouncementController;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Dashboard\AnnouncementRequest\UpdateAnnouncementRequest;
 use App\Models\Announcement;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 
 class UpdateAnnouncementController extends Controller
@@ -21,7 +20,7 @@ class UpdateAnnouncementController extends Controller
                 ->route('dashboard.announcement.index')
                 ->with('success', 'Berhasil mengedit pengumuman.');
         } catch (\Exception $e) {
-            Log::error('Error : ' . $e->getMessage());
+            Log::error('Error : '.$e->getMessage());
 
             return redirect()
                 ->back()

@@ -14,14 +14,9 @@ export function GuestPageHeader({
     return (
         <section className="bg-gradient-to-b from-slate-900 to-slate-800 pb-14 pt-28 text-white">
             <div className="container mx-auto px-6 text-center">
-                {icon && (
-                    <div className="mb-4 flex justify-center">
-                        {icon}
-                    </div>
-                )}
+                {icon && <div className="mb-4 flex justify-center">{icon}</div>}
                 {badge && (
                     <span className="text-amber-600 font-semibold text-sm tracking-wider uppercase block mb-2 flex items-center justify-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
                         {badge}
                     </span>
                 )}

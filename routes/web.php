@@ -1,9 +1,13 @@
 <?php
 
+use App\Http\Controllers\Dashboard\DashboardController\ViewDashboardController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::inertia('dashboard', 'dashboard')->name('dashboard');
+    Route::get('dashboard', [
+        ViewDashboardController::class,
+        'index',
+    ])->name('dashboard');
 });
 
 require __DIR__.'/settings.php';

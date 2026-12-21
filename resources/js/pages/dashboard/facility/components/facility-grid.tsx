@@ -54,7 +54,7 @@ export default function FacilityGrid({
 }: FacilityGridProps) {
     return (
         <Card>
-            <CardContent className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <CardContent className="grid grid-cols-1 gap-4 md:gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {data.data && data.data.length > 0 ? (
                     <>
                         {data.data.map((facility: Facility) => (

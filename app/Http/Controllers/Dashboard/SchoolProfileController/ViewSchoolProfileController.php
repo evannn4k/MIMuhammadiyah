@@ -14,10 +14,9 @@ class ViewSchoolProfileController
 
     public function index(Request $request): Response
     {
-        // TODO(backend): replace with actual database query
         $schoolProfile = SchoolProfile::first()->toArray();
 
-        $fileFields = ['logo', 'headmaster_photo', 'org_structure_image'];
+        $fileFields = ['logo', 'headmaster_photo'];
 
         foreach ($fileFields as $field) {
             $path = $schoolProfile[$field];

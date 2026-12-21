@@ -98,22 +98,6 @@ export default function AchievementToolbar({
                             }
                             placeholder="Cari nama kompetisi, judul prestasi, atau nama siswa / guru..."
                         />
-                        {query.search && (
-                            <InputGroupAddon align="inline-end">
-                                <button
-                                    type="button"
-                                    className="text-muted-foreground transition-colors hover:text-foreground"
-                                    onClick={() =>
-                                        updateQuery({
-                                            search: undefined,
-                                            page: 1,
-                                        })
-                                    }
-                                >
-                                    <X className="size-4" />
-                                </button>
-                            </InputGroupAddon>
-                        )}
                     </InputGroup>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">

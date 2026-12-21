@@ -54,7 +54,7 @@ export default function PostGrid({ data, query, updateQuery }: PostTableProps) {
     return (
         <Card className="overflow-hidden bg-muted/50 pb-0">
             <CardContent>
-                <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 2xl:grid-cols-3">
+                <div className="grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-2 2xl:grid-cols-3">
                     {existsData ? (
                         data.data.map((post) => (
                             <Link

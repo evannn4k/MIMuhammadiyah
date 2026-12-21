@@ -17,7 +17,7 @@ interface DetailDataProps {
 
 export function DetailData({ title, value, icon, className }: DetailDataProps) {
     return (
-        <Item className={cn(className, "p-0")}>
+        <Item className={cn("p-0", className)}>
             {icon && (
                 <ItemMedia variant="icon">
                     <span className="text-primary">{icon}</span>

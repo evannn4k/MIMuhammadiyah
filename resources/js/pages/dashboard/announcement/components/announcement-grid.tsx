@@ -63,7 +63,7 @@ export default function AnnouncementGrid({
     return (
         <Card className="overflow-hidden bg-muted/50 pb-0">
             <CardContent>
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+                <div className="grid grid-cols-1 gap-4 md:gap-6 md:grid-cols-2 xl:grid-cols-3">
                     {existsData ? (
                         data.data.map((announcement) => (
                             <Card

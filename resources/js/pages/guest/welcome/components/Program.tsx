@@ -1,22 +1,12 @@
 import { Card, CardContent } from "@/components/ui/card";
-import { ProgramCardProps } from "@/types/welcome";
-import {
-    BookOpen,
-    Award,
-    Shield,
-    Activity,
-    Heart,
-    Sparkles,
-} from "lucide-react";
 import { SectionHeader } from "@/components/shared/section-header";
+import { programs } from "@/constants/programs";
+import { BookOpen, Award, Shield, Activity, Heart, Sparkles } from "lucide-react";
+import ProgramCard from "@/components/shared/ProgramCard";
 
 const icons = [BookOpen, Award, Shield, Activity, Heart, Sparkles];
 
-export default function Program({
-    programs,
-}: {
-    programs: ProgramCardProps[];
-}) {
+export default function Program() {
     return (
         <section
             id="program"
@@ -24,9 +14,9 @@ export default function Program({
         >
             <div className="container mx-auto px-6">
                 <SectionHeader
-                    badge="Program Unggulan"
-                    title="Program Unggulan Madrasah"
-                    description="Berbagai program pembentukan karakter dan keunggulan akademik serta spiritual."
+                    badge="Program"
+                    title="Belajar dan Bertumbuh Melalui Rutinitas"
+                    description="Siswa didorong untuk mengoptimalkan potensi dan mengamalkan kebaikan dalam kehidupan sehari-hari melalui berbagai pembiasaan positf."
                     secondary
                 />
 
@@ -34,22 +24,12 @@ export default function Program({
                     {programs.map((program, index) => {
                         const IconComponent = icons[index % icons.length];
                         return (
-                            <Card
+                            <ProgramCard
                                 key={program.id}
-                                className="border-white/30 rounded-4xl bg-white shadow-sm hover:shadow-md transition-all duration-300 p-6 flex flex-col items-center text-center group"
-                            >
-                                <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-4 group-hover:scale-110 transition-transform duration-300">
-                                    <IconComponent className="w-7 h-7" />
-                                </div>
-                                <CardContent className="p-0 flex flex-col gap-2">
-                                    <h3 className="text-lg font-semibold text-slate-900 font-sans">
-                                        {program.title}
-                                    </h3>
-                                    <p className="text-sm text-slate-600 line-clamp-2 leading-relaxed">
-                                        {program.description}
-                                    </p>
-                                </CardContent>
-                            </Card>
+                                title={program.title}
+                                description={program.description}
+                                Icon={IconComponent}
+                            />
                         );
                     })}
                 </div>

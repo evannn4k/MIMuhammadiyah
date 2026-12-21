@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Award, Calendar, Trophy, User } from "lucide-react";
 import type { LaravelPagination } from "@/types/pagination";
 import type { Achievement } from "@/types/achievement";
@@ -19,123 +20,107 @@ import { Badge } from "@/components/ui/badge";
 import { GuestPagination } from "@/components/guest-pagination";
 import { DEFAULT_THUMBNAIL } from "@/constans/app-constans";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
+import AchievementDetailDialog from "@/components/shared/achievement-detail-dialog";
 
 interface AchievementGridProps {
     data: LaravelPagination<Achievement>;
     updateQuery: (params: Record<string, any>) => void;
 }
 
+interface AchievementGridState {
+    selectedAchievement: Achievement | null;
+    isDetailOpen: boolean;
+}
+
 export default function AchievementGrid({
     data,
     updateQuery,
 }: AchievementGridProps) {
+    const [state, setState] = useState<AchievementGridState>({
+        selectedAchievement: null,
+        isDetailOpen: false,
+    });
+
     const existsData: boolean = data.data.length > 0;
 
-    const getLevelBadgeVariant = (level: string) => {
-        switch (level) {
-            case "nasional":
-            case "internasional":
-                return "success";
-            case "provinsi":
-            case "kabupaten":
-                return "info";
-            default:
-                return "secondary";
-        }
+    const handleOpenDetail = (achievement: Achievement) => {
+        setState({ selectedAchievement: achievement, isDetailOpen: true });
+    };
+
+    const handleCloseDetail = () => {
+        setState({ selectedAchievement: null, isDetailOpen: false });
     };
 
     return (
         <div className="flex flex-col gap-10">
-            {existsData ? (
-                <div className="flex flex-col gap-4">
-                    {data.data.map((achievement) => (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {existsData ? (
+                    data.data.map((achievement) => (
                         <Item
                             key={achievement.id}
                             variant="outline"
-                            className="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col md:flex-row items-start md:items-center gap-6"
+                            className="bg-white rounded-3xl p-4 shadow-sm hover:shadow-md transition-shadow cursor-pointer"
+                            onClick={() => handleOpenDetail(achievement)}
                         >
                             <ItemMedia
                                 variant="image"
-                                className="size-24 md:size-32 shrink-0"
+                                className="!aspect-4/3 md:w-32 h-full shrink-0 rounded-xl"
                             >
-                                <AspectRatio ratio={4 / 3} className="rounded-xl overflow-hidden">
-                                    <img
-                                        src={
-                                            achievement.image_url ||
-                                            DEFAULT_THUMBNAIL
-                                        }
-                                        alt={achievement.title}
-                                        className="size-full object-cover"
-                                    />
-                                </AspectRatio>
+                                <img
+                                    src={
+                                        achievement.image_url ||
+                                        DEFAULT_THUMBNAIL
+                                    }
+                                    alt={achievement.title}
+                                    className="size-full object-cover"
+                                />
                             </ItemMedia>
-                            <ItemContent className="flex flex-1 flex-col gap-2">
-                                <div className="flex flex-wrap items-center gap-2">
-                                    <Badge
-                                        variant={getLevelBadgeVariant(
-                                            achievement.level,
-                                        )}
-                                    >
-                                        {achievement.level.toUpperCase()}
-                                    </Badge>
-                                    <Badge
-                                        variant="outline"
-                                        className="capitalize"
-                                    >
-                                        {achievement.category.replace("_", " ")}
-                                    </Badge>
-                                    {achievement.year && (
-                                        <span className="text-xs text-muted-foreground flex items-center gap-1 ml-auto">
-                                            <Calendar className="size-3.5" />
-                                            {achievement.year}
-                                        </span>
-                                    )}
-                                </div>
-                                <ItemTitle className="text-lg font-bold text-slate-900">
+                            <ItemContent className="flex flex-col gap-3">
+                                <ItemTitle className="md:text-lg font-bold text-slate-900">
                                     {achievement.title}
                                 </ItemTitle>
-                                {achievement.description && (
-                                    <ItemDescription className="line-clamp-2 text-sm text-slate-600">
-                                        {achievement.description}
-                                    </ItemDescription>
-                                )}
-                                <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500 pt-1">
-                                    {achievement.rank && (
-                                        <span className="flex items-center gap-1 font-medium text-amber-600">
-                                            <Trophy className="size-3.5" />
-                                            Juara {achievement.rank}
-                                        </span>
-                                    )}
-                                    <span className="flex items-center gap-1">
-                                        <User className="size-3.5" />
-                                        {achievement.recipient_name}
-                                    </span>
-                                    {achievement.organizer && (
-                                        <span className="flex items-center gap-1">
-                                            <Award className="size-3.5" />
-                                            {achievement.organizer}
-                                        </span>
-                                    )}
+                                <div className="w-full flex items-center justify-between gap-4">
+                                    <div className="flex items-center gap-2 text-xs md:text-sm text-slate-500">
+                                        <Calendar className="size-3.5" />
+                                        {achievement.event_date
+                                            ? new Date(
+                                                  achievement.event_date,
+                                              ).toLocaleDateString("id-ID")
+                                            : achievement.year
+                                              ? `${achievement.year}`
+                                              : "-"}
+                                    </div>
+                                    <div className="text-xs flex items-center gap-1 font-medium text-amber-600">
+                                        <Trophy className="size-3.5" />
+                                        Juara {achievement.rank}
+                                    </div>
                                 </div>
                             </ItemContent>
                         </Item>
-                    ))}
-                </div>
-            ) : (
-                <Empty className="bg-white border border-slate-100 rounded-3xl lg:rounded-4xl py-16">
-                    <EmptyMedia variant="icon">
-                        <Award className="size-6 text-muted-foreground" />
-                    </EmptyMedia>
-                    <EmptyHeader>
-                        <EmptyTitle>Belum ada prestasi</EmptyTitle>
-                        <EmptyDescription>
-                            Belum ada prestasi yang sesuai dengan pencarian atau
-                            filter Anda.
-                        </EmptyDescription>
-                    </EmptyHeader>
-                </Empty>
-            )}
+                    ))
+                ) : (
+                    <Empty className="bg-white border border-slate-100 rounded-3xl lg:rounded-4xl py-16">
+                        <EmptyMedia variant="icon">
+                            <Award className="size-6 text-muted-foreground" />
+                        </EmptyMedia>
+                        <EmptyHeader>
+                            <EmptyTitle>Belum ada prestasi</EmptyTitle>
+                            <EmptyDescription>
+                                Belum ada prestasi yang sesuai dengan pencarian
+                                atau filter Anda.
+                            </EmptyDescription>
+                        </EmptyHeader>
+                    </Empty>
+                )}
 
+                {state.isDetailOpen && (
+                    <AchievementDetailDialog
+                        achievement={state.selectedAchievement}
+                        isOpen={state.isDetailOpen}
+                        onClose={handleCloseDetail}
+                    />
+                )}
+            </div>
             {existsData && (
                 <GuestPagination links={data.links} meta={data.meta} />
             )}

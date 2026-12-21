@@ -34,8 +34,6 @@ export interface SchoolProfile {
     headmaster_photo: string | null;
     headmaster_photo_link: string | null;
     headmaster_greeting: string | null;
-    org_structure_image: string | null;
-    org_structure_image_link: string | null;
     address: string;
     village: string | null;
     district: string | null;

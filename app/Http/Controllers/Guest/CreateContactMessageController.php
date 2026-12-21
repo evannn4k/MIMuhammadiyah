@@ -14,24 +14,24 @@ class CreateContactMessageController extends Controller
         $credentials = $request->validated();
 
         try {
-            $credentials["status"] = "new";
+            $credentials['status'] = 'new';
 
             ContactMessage::create($credentials);
 
             return redirect()
                 ->back()
                 ->with(
-                    "success",
-                    "Pesan Anda telah terkirim. Terima kasih telah menghubungi kami.",
+                    'success',
+                    'Pesan Anda telah terkirim. Terima kasih telah menghubungi kami.',
                 );
         } catch (\Exception $e) {
-            Log::error("Error create contact message: " . $e->getMessage());
+            Log::error('Error create contact message: '.$e->getMessage());
 
             return redirect()
                 ->back()
                 ->with(
-                    "error",
-                    "Terjadi kesalahan sistem. Silahkan coba lagi nanti.",
+                    'error',
+                    'Terjadi kesalahan sistem. Silahkan coba lagi nanti.',
                 );
         }
     }

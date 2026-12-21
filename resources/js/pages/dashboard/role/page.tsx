@@ -94,7 +94,7 @@ export default function RolePage({
             />
             <RoleFormModal modal={modal} />
 
-            <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
+            <div className="flex h-full flex-1 flex-col gap-4 md:gap-6 overflow-x-auto rounded-xl p-4 md:p-6">
                 <RoleHeaderSection
                     onCreateRole={modal.openCreate}
                     onSave={handleSavePermission}
@@ -102,7 +102,7 @@ export default function RolePage({
                     selectedPermissions={selectedPermissions}
                 />
                 <RoleCardSummary summary={summary} />
-                <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+                <div className="grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-3">
                     <div className="lg:col-span-1">
                         <Card className="bg-muted/50 p-4">
                             <CardHeader className="p-0">

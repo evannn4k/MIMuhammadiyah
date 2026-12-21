@@ -88,17 +88,6 @@ export default function FacilityToolbar({
                                 }
                                 placeholder="Cari nama fasilitas atau deskripsi..."
                             />
-                            {searchValue && (
-                                <InputGroupAddon align="inline-end">
-                                    <button
-                                        type="button"
-                                        className="text-muted-foreground transition-colors hover:text-foreground"
-                                        onClick={() => setSearchValue("")}
-                                    >
-                                        <X className="size-4" />
-                                    </button>
-                                </InputGroupAddon>
-                            )}
                         </InputGroup>
                     </div>
                 </div>

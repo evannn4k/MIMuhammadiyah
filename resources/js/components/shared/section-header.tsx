@@ -24,7 +24,7 @@ export function SectionHeader({
     const badgeColor = secondary ? "text-blue-500" : "text-amber-300";
 
     return (
-        <section className={cn("max-w-2xl mx-auto mb-16")}>
+        <section className={cn("max-w-3xl mx-auto mb-16")}>
             <div
                 className="container mx-auto px-6 text-center flex flex-col gap-4"
                 data-aos="fade-up"
@@ -52,7 +52,7 @@ export function SectionHeader({
                 {description && (
                     <p
                         className={cn(
-                            "max-w-xl mx-auto text-base lg:text-lg",
+                            "mx-auto text-base lg:text-lg",
                             descriptionClass,
                             "mt-2 leading-relaxed",
                         )}

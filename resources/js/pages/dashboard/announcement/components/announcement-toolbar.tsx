@@ -74,18 +74,6 @@ export default function AnnouncementToolbar({
                                 }
                                 placeholder="Cari judul atau isi pengumuman..."
                             />
-                            {searchValue && (
-                                <InputGroupAddon align="inline-end">
-                                    <button
-                                        type="button"
-                                        aria-label="Hapus pencarian"
-                                        className="text-muted-foreground transition-colors hover:text-foreground"
-                                        onClick={() => setSearchValue("")}
-                                    >
-                                        <X className="size-4" />
-                                    </button>
-                                </InputGroupAddon>
-                            )}
                         </InputGroup>
                     </div>
                 </div>

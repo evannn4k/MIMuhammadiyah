@@ -18,7 +18,7 @@ class DeleteAnnouncementController extends Controller
                 ->route('dashboard.announcement.index')
                 ->with('success', 'Berhasil menghapus pengumuman.');
         } catch (\Exception $e) {
-            Log::error('Error : ' . $e->getMessage());
+            Log::error('Error : '.$e->getMessage());
 
             return redirect()
                 ->route('dashboard.announcement.index')

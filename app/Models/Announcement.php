@@ -15,22 +15,22 @@ class Announcement extends Model
 
     public function author()
     {
-        return $this->belongsTo(User::class, "author_id");
+        return $this->belongsTo(User::class, 'author_id');
     }
 
     protected function casts(): array
     {
         return [
-            "start_date" => "date:Y-m-d",
-            "end_date" => "date:Y-m-d",
+            'start_date' => 'date:Y-m-d',
+            'end_date' => 'date:Y-m-d',
         ];
     }
 
     protected function contentExcerpt(): Attribute
     {
         return Attribute::make(
-            get: fn(): string => Str::limit(
-                Str::squish(strip_tags($this->content ?? "")),
+            get: fn (): string => Str::limit(
+                Str::squish(strip_tags($this->content ?? '')),
                 160,
             ),
         );

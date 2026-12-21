@@ -15,13 +15,13 @@ class Post extends Model
 
     public function author()
     {
-        return $this->belongsTo(User::class, "author_id");
+        return $this->belongsTo(User::class, 'author_id');
     }
 
     protected function imageUrl(): Attribute
     {
         return Attribute::make(
-            get: fn(): ?string => $this->image_path
+            get: fn (): ?string => $this->image_path
                 ? FileService::get($this->image_path)
                 : null,
         );
@@ -30,7 +30,7 @@ class Post extends Model
     protected function casts()
     {
         return [
-            "published_at" => "date:Y-m-d",
+            'published_at' => 'date:Y-m-d',
         ];
     }
 }

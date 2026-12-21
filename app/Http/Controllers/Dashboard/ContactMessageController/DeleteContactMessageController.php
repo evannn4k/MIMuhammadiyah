@@ -17,7 +17,7 @@ class DeleteContactMessageController extends Controller
                 ->route('dashboard.contact-message.index')
                 ->with('success', 'Berhasil menghapus data pesan kontak.');
         } catch (\Exception $e) {
-            Log::error('Error delete contact message: ' . $e->getMessage());
+            Log::error('Error delete contact message: '.$e->getMessage());
 
             return redirect()
                 ->route('dashboard.contact-message.index')

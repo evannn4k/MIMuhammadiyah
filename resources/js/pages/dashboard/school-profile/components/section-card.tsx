@@ -6,7 +6,6 @@ import {
     Globe,
     Map,
     History,
-    ImageIcon,
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
@@ -14,7 +13,6 @@ import FormField from "@/components/form-field";
 import { FormFieldWrapper } from "@/components/form-field-wrapper";
 import type { ComponentProps } from "react";
 import type { SchoolProfile, SocialMedia } from "@/types/school-profile";
-import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { RichEditor } from "@/components/rich-editor";
 import {
     FacebookIcon,
@@ -119,14 +117,6 @@ const headmasterFields: FieldConfig[] = [
         placeholder: "Nama lengkap",
         required: true,
     },
-    // {
-    //     name: "headmaster_greeting",
-    //     label: "Sambutan Kepala Sekolah",
-    //     type: "textarea",
-    //     placeholder: "Sambutan resmi kepala sekolah",
-    //     rows: 4,
-    //     className: "sm:col-span-2",
-    // },
 ];
 
 const addressFields: FieldConfig[] = [
@@ -300,7 +290,7 @@ export function SchoolProfileMainForm({
     socialMedia: SocialMedia;
 }) {
     return (
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4 md:gap-6">
             {/* Informasi Pokok Lembaga */}
             <SectionCard
                 title="Informasi Pokok Lembaga"
@@ -437,56 +427,6 @@ export function SchoolProfileMainForm({
                         />
                     </div>
                 )}
-            </SectionCard>
-
-            {/* Struktur Organisasi */}
-            <SectionCard
-                title="Struktur Organisasi"
-                description="Diagram struktur organisasi madrasah untuk tata kelola dan transparansi"
-                icon={Users}
-            >
-                <FormFieldWrapper cols={1}>
-                    <Card className="p-2">
-                        <CardContent className="p-0">
-                            <AspectRatio ratio={16 / 9}>
-                                {previewImage?.org_structure_image ||
-                                form.org_structure_image_link ? (
-                                    <img
-                                        src={
-                                            previewImage?.org_structure_image ??
-                                            (form.org_structure_image_link as string)
-                                        }
-                                        alt={
-                                            form.headmaster_name ??
-                                            "Kepala Sekolah"
-                                        }
-                                        className="h-full w-full object-cover rounded-lg"
-                                    />
-                                ) : (
-                                    <div className="flex h-full flex-col items-center justify-center gap-2 text-slate-400 dark:text-slate-500">
-                                        <ImageIcon className="size-8" />
-                                        <span className="text-sm">
-                                            Belum ada foto
-                                        </span>
-                                    </div>
-                                )}
-                            </AspectRatio>
-                        </CardContent>
-                    </Card>
-                    <FormField
-                        name="org_structure_image"
-                        label="Ganti Foto Kepala Sekolah"
-                        type="file"
-                        className="sm:col-span-2"
-                        onChange={(val) =>
-                            handleImageChange(
-                                "org_structure_image",
-                                val as File | null,
-                            )
-                        }
-                        error={errors.org_structure_image}
-                    />{" "}
-                </FormFieldWrapper>
             </SectionCard>
 
             {/* Sejarah */}

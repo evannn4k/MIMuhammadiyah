@@ -20,7 +20,7 @@ class UpdateSchoolProfileController extends Controller
         $credentials = $request->validated();
 
         try {
-            $fileFields = ['logo', 'headmaster_photo', 'org_structure_image'];
+            $fileFields = ['logo', 'headmaster_photo'];
 
             foreach ($fileFields as $field) {
                 if ($request->hasFile($field)) {

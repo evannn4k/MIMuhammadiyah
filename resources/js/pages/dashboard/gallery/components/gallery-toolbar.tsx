@@ -65,22 +65,6 @@ export default function GalleryToolbar({
                                 }
                                 placeholder="Cari berkas atau kategori..."
                             />
-                            {query.search && (
-                                <InputGroupAddon align="inline-end">
-                                    <button
-                                        type="button"
-                                        className="text-muted-foreground transition-colors hover:text-foreground"
-                                        onClick={() =>
-                                            updateQuery({
-                                                search: undefined,
-                                                page: 1,
-                                            })
-                                        }
-                                    >
-                                        <X className="size-4" />
-                                    </button>
-                                </InputGroupAddon>
-                            )}
                         </InputGroup>
                     </div>
                     <div className="md:col-span-6 flex justify-end gap-2">

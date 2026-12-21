@@ -145,6 +145,14 @@
     }
 }
 
+@utility no-scrollbar {
+    &::-webkit-scrollbar {
+        display: none;
+    }
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
 .tiptap {
     color: var(--foreground);
     opacity: 1;

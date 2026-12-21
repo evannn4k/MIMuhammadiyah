@@ -63,21 +63,11 @@ export default function SliderToolbar({
                             <Search className="size-4 text-muted-foreground" />
                         </InputGroupAddon>
                         <InputGroupInput
+                            type="search"
                             placeholder="Cari judul slider, subtitle..."
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                         />
-                        {search && (
-                            <InputGroupAddon align="inline-end">
-                                <button
-                                    type="button"
-                                    className="text-muted-foreground transition-colors hover:text-foreground"
-                                    onClick={() => setSearch("")}
-                                >
-                                    <X className="size-4" />
-                                </button>
-                            </InputGroupAddon>
-                        )}
                     </InputGroup>
                 </div>
 

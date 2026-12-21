@@ -52,9 +52,9 @@ export default function ContactMessagePage({
     return (
         <>
             <Head title="Pesan Masuk" />
-            <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
+            <div className="flex h-full flex-1 flex-col gap-4 md:gap-6 overflow-x-auto rounded-xl p-4 md:p-6">
                 <ContactMessageHeaderSection summary={summary} />
-                <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 items-start">
+                <div className="grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-12 items-start">
                     <div className="lg:col-span-4">
                         <div className="flex h-full flex-col rounded-xl border bg-card">
                             <ContactMessageToolbar

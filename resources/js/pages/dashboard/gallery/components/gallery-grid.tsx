@@ -70,7 +70,7 @@ export default function GalleryGrid({
 }) {
     return (
         <Card className="overflow-hidden bg-card pb-0">
-            <CardContent className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+            <CardContent className="grid grid-cols-1 gap-4 md:gap-6 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
                 {data.data && data.data.length > 0 ? (
                     data.data.map((item: Gallery) => (
                         <Card

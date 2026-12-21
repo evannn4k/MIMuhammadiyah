@@ -12,40 +12,40 @@ class ViewContactMessageController
 {
     public function index(Request $request): Response
     {
-        $search = $request->input("search");
-        $status = $request->input("status");
+        $search = $request->input('search');
+        $status = $request->input('status');
 
         $messages = ContactMessage::query()
             ->when(
                 $search,
-                fn($query) => $query->where(function ($q) use ($search) {
-                    $q->where("name", "like", "%{$search}%")
-                        ->orWhere("email", "like", "%{$search}%")
-                        ->orWhere("subject", "like", "%{$search}%")
-                        ->orWhere("message", "like", "%{$search}%");
+                fn ($query) => $query->where(function ($q) use ($search) {
+                    $q->where('name', 'like', "%{$search}%")
+                        ->orWhere('email', 'like', "%{$search}%")
+                        ->orWhere('subject', 'like', "%{$search}%")
+                        ->orWhere('message', 'like', "%{$search}%");
                 }),
             )
-            ->when($status, fn($query) => $query->where("status", $status))
-            ->orderBy("created_at", "desc")
+            ->when($status, fn ($query) => $query->where('status', $status))
+            ->orderBy('created_at', 'desc')
             ->paginate(10)
             ->withQueryString();
 
         $formatted = PaginationFormatter::format($messages);
 
         $summary = [
-            "total_messages" => ContactMessage::count(),
-            "new_count" => ContactMessage::where("status", "new")->count(),
-            "read_count" => ContactMessage::where("status", "read")->count(),
+            'total_messages' => ContactMessage::count(),
+            'new_count' => ContactMessage::where('status', 'new')->count(),
+            'read_count' => ContactMessage::where('status', 'read')->count(),
         ];
 
-        return Inertia::render("dashboard/contact-message/page", [
-            "data" => $formatted,
-            "summary" => $summary,
-            "filters" => $request->only([
-                "search",
-                "status",
-                "page",
-                "per_page",
+        return Inertia::render('dashboard/contact-message/page', [
+            'data' => $formatted,
+            'summary' => $summary,
+            'filters' => $request->only([
+                'search',
+                'status',
+                'page',
+                'per_page',
             ]),
         ]);
     }
@@ -54,8 +54,8 @@ class ViewContactMessageController
     {
         $message = ContactMessage::findOrFail($contact_message);
 
-        return Inertia::render("dashboard/contact-message/show", [
-            "message" => $message,
+        return Inertia::render('dashboard/contact-message/show', [
+            'message' => $message,
         ]);
     }
 }

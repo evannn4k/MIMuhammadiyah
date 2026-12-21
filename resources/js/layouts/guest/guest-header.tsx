@@ -3,7 +3,7 @@ import { DesktopNav } from "./components/desktop-nav";
 import { MobileNav } from "./components/mobile-nav";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
-import { contact, welcome } from "@/routes";
+import { contact, welcome, program } from "@/routes";
 import { post as postRoute } from "@/routes";
 import { gallery as galleryRoute } from "@/routes";
 import { achievement as achievementRoute } from "@/routes";
@@ -34,7 +34,7 @@ export const navigationLinks: NavigationLink[] = [
             { label: "Galeri", url: galleryRoute.url() },
         ],
     },
-    { label: "Program", url: `${welcome.url()}#program` },
+    { label: "Program", url: program.url() },
     { label: "Kontak", url: contact.url() },
 ];
 

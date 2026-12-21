@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Search, ChevronDown } from "lucide-react";
+import { Search, ChevronDown, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
     Select,
@@ -62,6 +62,7 @@ export default function StaffToolbar({
                 <div className="flex flex-col items-stretch justify-between gap-3 lg:flex-row lg:items-center">
                     <InputGroup className="max-w-xs">
                         <InputGroupInput
+                            type="search"
                             placeholder="Cari nama lengkap, NIP, atau posisi..."
                             value={searchValue}
                             onChange={(e) => handleSearchChange(e.target.value)}

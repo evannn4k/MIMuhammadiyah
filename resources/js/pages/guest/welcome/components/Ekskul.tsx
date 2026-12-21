@@ -20,8 +20,8 @@ export default function Ekskul({ ekskuls }: { ekskuls: EkskulCard[] }) {
             <div className="container mx-auto px-6">
                 <SectionHeader
                     badge="Ekstrakurikuler"
-                    title="Kegiatan Ekstrakurikuler Siswa"
-                    description="Wadah pengembangan bakat, minat, kedisiplinan, serta keterampilan siswa di luar jam pelajaran."
+                    title="Ruang Mengembangkan Potensi Setiap Anak"
+                    description="Kegiatan ekstrakurikuler merupakan wadah bagi siswa untuk menggali bakat, melatih keterampilan, serta menguatkan rasa percaya diri."
                 />
 
                 <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">

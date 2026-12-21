@@ -22,7 +22,7 @@ class ReadContactMessageController extends Controller
                 ->back()
                 ->with('success', 'Pesan ditandai telah dibaca.');
         } catch (\Exception $e) {
-            Log::error('Error read contact message: ' . $e->getMessage());
+            Log::error('Error read contact message: '.$e->getMessage());
 
             return redirect()
                 ->back()

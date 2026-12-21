@@ -88,9 +88,9 @@ export default function SchoolProfilePage({ data }: SchoolProfilePageProps) {
     return (
         <>
             <Head title="Profil Sekolah" />
-            <div className="p-4">
+            <div className="p-4 md:p-6">
                 <form onSubmit={submit}>
-                    <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto pb-4">
+                    <div className="flex h-full flex-1 flex-col gap-4 md:gap-6 overflow-x-auto pb-4">
                         {/* Page Header */}
                         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                             <div className="flex items-center gap-3">
@@ -132,7 +132,7 @@ export default function SchoolProfilePage({ data }: SchoolProfilePageProps) {
                         </div>
 
                         {/* Main Layout: 2/3 + 1/3 */}
-                        <div className="grid gap-4 lg:grid-cols-12">
+                        <div className="grid gap-4 md:gap-6 lg:grid-cols-12">
                             {/* Left Column - 2/3 (8 cols) */}
                             <div className="lg:col-span-8">
                                 <SchoolProfileMainForm

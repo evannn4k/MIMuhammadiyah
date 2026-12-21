@@ -45,30 +45,19 @@ export default function GalleryToolbar({
 
     return (
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between mb-10">
-            <InputGroup className="md:max-w-sm">
+            <InputGroup className="md:max-w-sm rounded-full">
                 <InputGroupAddon align="inline-start">
                     <Search className="size-4 text-muted-foreground" />
                 </InputGroupAddon>
                 <InputGroupInput
+                    type="search"
                     placeholder="Cari galeri..."
                     value={search}
                     onChange={(event) => setSearch(event.target.value)}
                 />
-                {search && (
-                    <InputGroupAddon align="inline-end">
-                        <button
-                            type="button"
-                            className="text-muted-foreground transition-colors hover:text-foreground"
-                            onClick={() => setSearch("")}
-                        >
-                            <X className="size-4" />
-                        </button>
-                    </InputGroupAddon>
-                )}
             </InputGroup>
 
             <div className="flex items-center gap-4">
-                {" "}
                 <Select
                     value={query.category || "all"}
                     onValueChange={(value) =>
@@ -78,7 +67,7 @@ export default function GalleryToolbar({
                         })
                     }
                 >
-                    <SelectTrigger className="w-full md:w-[200px]">
+                    <SelectTrigger className="w-full md:w-[200px] rounded-full">
                         <SelectValue placeholder="Pilih Kategori" />
                     </SelectTrigger>
                     <SelectContent>
@@ -101,7 +90,7 @@ export default function GalleryToolbar({
                         })
                     }
                 >
-                    <SelectTrigger className="w-full md:w-[160px]">
+                    <SelectTrigger className="w-full md:w-[160px] rounded-full">
                         <SelectValue placeholder="Tahun" />
                     </SelectTrigger>
                     <SelectContent>

@@ -9,7 +9,6 @@ import Faq from "./components/Faq";
 import Cta from "./components/Cta";
 import {
     type AnnouncementSection,
-    type ProgramSection,
     type EkskulSection,
     type GalleryCardProps,
 } from "@/types/welcome";
@@ -23,7 +22,6 @@ type WelcomePageComponentProps = {
     posts: PostType[];
     galleries: GalleryCardProps[];
     announcements: AnnouncementSection;
-    programs: ProgramSection;
     ekskul: EkskulSection;
 };
 
@@ -32,7 +30,6 @@ export default function WelcomePage({
     posts,
     galleries,
     announcements,
-    programs,
     ekskul,
 }: WelcomePageComponentProps) {
     const { profile } = usePage().props;
@@ -46,7 +43,7 @@ export default function WelcomePage({
                 <Profil />
                 <Post posts={posts} />
                 <Announcement announcements={announcements.cards} />
-                <Program programs={programs.cards} />
+                <Program />
                 <Ekskul ekskuls={ekskul.cards} />
                 <Gallery galleries={galleries} />
                 <Faq />

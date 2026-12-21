@@ -15,7 +15,7 @@ class AnnouncementSeeder extends Seeder
         Announcement::factory()
             ->count(5)
             ->create([
-                "author_id" => $author->id,
+                'author_id' => $author->id,
             ]);
     }
 }

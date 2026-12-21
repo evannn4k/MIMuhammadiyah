@@ -17,7 +17,6 @@ import FormField from "@/components/form-field";
 import type { SchoolProfile } from "@/types/school-profile";
 import { Link } from "@inertiajs/react";
 import { welcome } from "@/routes";
-import { useState } from "react";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 
 interface SidebarProps {
@@ -36,7 +35,7 @@ export default function SchoolProfileSidebar({
     errors = {},
 }: SidebarProps) {
     return (
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4 md:gap-6">
             {/* Logo Section */}
             <Card className="bg-muted/50">
                 <CardHeader>
@@ -171,10 +170,6 @@ export default function SchoolProfileSidebar({
                     </div>
                 </CardHeader>
                 <CardContent className="space-y-2 pt-2">
-                    <Button className="w-full justify-center gap-2">
-                        <Download className="size-4" />
-                        Unduh Profil (PDF)
-                    </Button>
                     <Button
                         variant="outline"
                         className="w-full justify-center gap-2"

@@ -50,7 +50,7 @@ export default function Hero({ sliders }: { sliders: Slider[] }) {
                         {sliders.map((slider) => (
                             <CarouselItem
                                 key={slider.id}
-                                className="bg-red-200 flex h-dvh p-0"
+                                className="flex h-dvh p-0"
                             >
                                 <img
                                     src={slider.image_url}
