@@ -30,7 +30,6 @@ export const navigationLinks: NavigationLink[] = [
         label: "Informasi",
         children: [
             { label: "Berita", url: postRoute.url() },
-            { label: "Pengumuman", url: "" },
             { label: "Prestasi", url: achievementRoute.url() },
             { label: "Galeri", url: galleryRoute.url() },
         ],
@@ -90,7 +89,7 @@ export default function Header() {
                             {profile.name ?? "-"}
                         </span>
                     </Link>
-                    <span className="lg:hidden font-semibold">
+                    <span className="lg:hidden text-sm font-semibold">
                         {profile.name ?? "-"}
                     </span>
                 </div>
@@ -100,15 +99,9 @@ export default function Header() {
                 <div className="flex items-center gap-4 shrink-0">
                     <Link
                         href={"#"}
-                        className="text-center text-white rounded-full bg-primary px-4 py-2 text-sm font-semibold shadow-sm transition-transform hover:scale-105 active:scale-95"
+                        className="text-center text-white rounded-full bg-primary px-4 py-2 text-xs md:text-sm font-semibold shadow-sm transition-transform hover:scale-105 active:scale-95"
                     >
                         Daftar PPDB
-                    </Link>
-                    <Link
-                        href="/login"
-                        className="text-center text-white rounded-full bg-primary px-4 py-2 text-sm font-semibold shadow-sm transition-transform hover:scale-105 active:scale-95"
-                    >
-                        LOGIN ADMIN
                     </Link>
                     <MobileNav />
                 </div>

@@ -5,6 +5,10 @@ use App\Http\Controllers\Dashboard\AchievementController\DeleteAchievementContro
 use App\Http\Controllers\Dashboard\AchievementController\TogglePublicationAchievementController;
 use App\Http\Controllers\Dashboard\AchievementController\UpdateAchievementController;
 use App\Http\Controllers\Dashboard\AchievementController\ViewAchievementController;
+use App\Http\Controllers\Dashboard\AnnouncementController\CreateAnnouncementController;
+use App\Http\Controllers\Dashboard\AnnouncementController\DeleteAnnouncementController;
+use App\Http\Controllers\Dashboard\AnnouncementController\UpdateAnnouncementController;
+use App\Http\Controllers\Dashboard\AnnouncementController\ViewAnnouncementController;
 use App\Http\Controllers\Dashboard\ContactMessageController\DeleteContactMessageController;
 use App\Http\Controllers\Dashboard\ContactMessageController\ReadContactMessageController;
 use App\Http\Controllers\Dashboard\ContactMessageController\ViewContactMessageController;
@@ -95,6 +99,26 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::delete('{slug}', DeletePostController::class)->name(
                 'delete',
             );
+        });
+
+    // Announcement (Pengumuman)
+    Route::prefix('pengumuman')
+        ->name('announcement.')
+        ->group(function () {
+            Route::get('', [ViewAnnouncementController::class, 'index'])->name(
+                'index',
+            );
+            Route::post('', CreateAnnouncementController::class)->name(
+                'store',
+            );
+            Route::put(
+                '{announcement}',
+                UpdateAnnouncementController::class,
+            )->name('update');
+            Route::delete(
+                '{announcement}',
+                DeleteAnnouncementController::class,
+            )->name('delete');
         });
 
     // Achievement (Prestasi)

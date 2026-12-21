@@ -134,15 +134,9 @@ export default function StaffTable({
                                         }
                                     >
                                         {staff.is_active ? (
-                                            <>
-                                                <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                                                Aktif Tampil
-                                            </>
+                                            <>Aktif Tampil</>
                                         ) : (
-                                            <>
-                                                <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-muted" />
-                                                Disembunyikan
-                                            </>
+                                            <>Disembunyikan</>
                                         )}
                                     </Badge>
                                 </TableCell>
@@ -175,8 +169,11 @@ export default function StaffTable({
                                                     Aksi
                                                 </DropdownMenuLabel>
                                                 <DropdownMenuSeparator />
-                                                <DropdownMenuItem asChild
-                                                    onClick={() => onView(staff)}
+                                                <DropdownMenuItem
+                                                    asChild
+                                                    onClick={() =>
+                                                        onView(staff)
+                                                    }
                                                 >
                                                     <FileText className="mr-2 size-4" />
                                                     Detail

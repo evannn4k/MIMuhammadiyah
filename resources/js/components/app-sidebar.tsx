@@ -8,6 +8,7 @@ import {
     Images,
     LayoutGrid,
     Mail,
+    Megaphone,
     Newspaper,
     School,
     Settings,
@@ -58,6 +59,11 @@ const contentNavItems: NavItem[] = [
         title: "Berita",
         href: dashboardRoutes.post.index(),
         icon: Newspaper,
+    },
+    {
+        title: "Pengumuman",
+        href: dashboardRoutes.announcement.index(),
+        icon: Megaphone,
     },
     {
         title: "Prestasi",

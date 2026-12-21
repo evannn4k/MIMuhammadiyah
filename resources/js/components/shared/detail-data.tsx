@@ -5,17 +5,19 @@ import {
     ItemMedia,
     ItemTitle,
 } from "@/components/ui/item";
+import { cn } from "@/lib/utils";
 import type { ReactNode } from "react";
 
 interface DetailDataProps {
     title: string;
     value: ReactNode;
     icon?: ReactNode;
+    className?: string;
 }
 
-export function DetailData({ title, value, icon }: DetailDataProps) {
+export function DetailData({ title, value, icon, className }: DetailDataProps) {
     return (
-        <Item className="p-0">
+        <Item className={cn(className, "p-0")}>
             {icon && (
                 <ItemMedia variant="icon">
                     <span className="text-primary">{icon}</span>

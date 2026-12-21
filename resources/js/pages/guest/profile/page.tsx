@@ -1,4 +1,5 @@
 import { GuestPageHeader } from "@/components/shared/guest-page-header";
+import { SectionHeader } from "@/components/shared/section-header";
 import AboutSection from "./components/AboutSection";
 import VisionMissionSection from "./components/VisionMissionSection";
 import HistorySection from "./components/HistorySection";
@@ -73,18 +74,12 @@ export default function ProfilePage({
             />
             <section id="guru-staff" className="py-16">
                 <div className="container mx-auto px-6">
-                    <div className="text-center max-w-2xl mx-auto mb-12">
-                        <span className="text-sm font-semibold text-amber-300 tracking-wider uppercase">
-                            Program Unggulan
-                        </span>
-                        <h2 className="text-3xl lg:text-4xl font-bold tracking-tight text-primary mt-3 font-sans">
-                            Program Unggulan Madrasah
-                        </h2>
-                        <p className="text-slate-600 mt-2 text-base">
-                            Berbagai program pembentukan karakter dan keunggulan
-                            akademik serta spiritual.
-                        </p>
-                    </div>
+                    <SectionHeader
+                        badge="PENDIDIK & TENAGA KEPENDIDIKAN"
+                        title="Guru & Staf Madrasah"
+                        description="Tenaga pendidik dan kependidikan yang berdedikasi dalam mendidik dan mendukung kegiatan belajar mengajar di MI Muhammadiyah Gempolsewu."
+                        secondary
+                    />
                     <StaffToolbar query={query} updateQuery={updateQuery} />
                     <StaffGrid
                         staffs={staffs}
@@ -94,18 +89,12 @@ export default function ProfilePage({
             </section>
             <section id="fasilitas" className="py-16 bg-slate-100/60">
                 <div className="container mx-auto px-6">
-                    <div className="text-center max-w-2xl mx-auto mb-12">
-                        <span className="text-sm font-semibold text-amber-300 tracking-wider uppercase">
-                            Sarana & Prasarana
-                        </span>
-                        <h2 className="text-3xl lg:text-4xl font-bold tracking-tight text-primary mt-3 font-sans">
-                            Fasilitas Madrasah
-                        </h2>
-                        <p className="text-slate-600 mt-2 text-base">
-                            Sarana dan prasarana yang mendukung kegiatan belajar
-                            mengajar di MI Muhammadiyah Gempolsewu.
-                        </p>
-                    </div>
+                    <SectionHeader
+                        badge="Sarana & Prasarana"
+                        title="Fasilitas Madrasah"
+                        description="Sarana dan prasarana yang mendukung kegiatan belajar mengajar di MI Muhammadiyah Gempolsewu."
+                        secondary
+                    />
                     <FacilityToolbar query={query} updateQuery={updateQuery} />
                     <FacilityGrid
                         facilities={facilities}

@@ -109,18 +109,18 @@ export default function ContactMessageDetail({
                     />
                     <DetailData
                         title="Status"
+                        className="md:col-span-2"
                         icon={<CheckCircle className="size-4 text-primary" />}
                         value={
-                            <div className="flex items-center gap-2">
+                            <div className="flex items-center gap-2 w-full">
                                 {message.status === "new" ? (
                                     <span className="flex items-center gap-1.5 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">
-                                        <span className="size-1.5 animate-pulse rounded-full bg-primary" />{" "}
+                                        <span className="size-3.5 animate-pulse rounded-full bg-primary" />{" "}
                                         Belum Dibaca
                                     </span>
                                 ) : (
                                     <span className="flex items-center gap-1.5 rounded-full bg-secondary/10 px-2 py-0.5 text-xs font-semibold">
-                                        <CheckCircle className="size-3" /> Sudah
-                                        Dibaca
+                                        <CheckCircle className="size-3.5 "/> Sudah Dibaca
                                     </span>
                                 )}
                                 {message.read_at && (

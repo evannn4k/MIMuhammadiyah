@@ -8,6 +8,7 @@ import {
     Heart,
     Sparkles,
 } from "lucide-react";
+import { SectionHeader } from "@/components/shared/section-header";
 
 const icons = [BookOpen, Award, Shield, Activity, Heart, Sparkles];
 
@@ -22,18 +23,12 @@ export default function Program({
             className="scroll-mt-16 py-16 border-y border-border/60"
         >
             <div className="container mx-auto px-6">
-                <div className="text-center max-w-2xl mx-auto mb-12">
-                    <span className="text-sm font-semibold text-amber-300 tracking-wider uppercase">
-                        Program Unggulan
-                    </span>
-                    <h2 className="text-3xl lg:text-4xl font-bold tracking-tight text-primary mt-3 font-sans">
-                        Program Unggulan Madrasah
-                    </h2>
-                    <p className="text-slate-600 mt-2 text-base">
-                        Berbagai program pembentukan karakter dan keunggulan
-                        akademik serta spiritual.
-                    </p>
-                </div>
+                <SectionHeader
+                    badge="Program Unggulan"
+                    title="Program Unggulan Madrasah"
+                    description="Berbagai program pembentukan karakter dan keunggulan akademik serta spiritual."
+                    secondary
+                />
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6">
                     {programs.map((program, index) => {

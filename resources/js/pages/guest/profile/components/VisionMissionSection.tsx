@@ -1,3 +1,4 @@
+import { SectionHeader } from "@/components/shared/section-header";
 import { Eye, Target, CheckCircle2 } from "lucide-react";
 
 interface VisionMissionSectionProps {
@@ -16,14 +17,11 @@ export default function VisionMissionSection({
             data-aos-delay="200"
         >
             <div className="container mx-auto px-6">
-                <div className="text-center max-w-2xl mx-auto mb-16">
-                    <span className="text-amber-300 font-semibold text-sm tracking-wider uppercase block mb-2">
-                        VISI & MISI
-                    </span>
-                    <h2 className="text-3xl lg:text-4xl font-bold text-slate-900">
-                        Panduan Kami dalam Mendidik
-                    </h2>
-                </div>
+                <SectionHeader
+                    badge="VISI & MISI"
+                    title="Panduan Kami dalam Mendidik"
+                    secondary
+                />
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
                     {/* Visi Card */}

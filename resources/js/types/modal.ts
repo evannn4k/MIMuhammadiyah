@@ -6,4 +6,5 @@ export interface useModalType {
     openCreate: () => void;
     openEdit: (value: any) => void;
     openDelete: (value: any) => void;
+    openView: (value: any) => void;
 }

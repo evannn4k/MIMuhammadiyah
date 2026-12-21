@@ -3,32 +3,13 @@ import {
     Target,
     Users,
     MapPin,
-    Phone,
-    Mail,
     Globe,
     Map,
-    Image,
-    BookOpen,
     History,
-    Linkedin,
-    Facebook,
-    Instagram,
-    Youtube,
-    Award,
-    Calendar,
-    Shield,
-    Edit,
-    ExternalLink,
-    Download,
-    Camera,
-    Upload,
     ImageIcon,
-    Plus,
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { Form } from "@inertiajs/react";
 import FormField from "@/components/form-field";
 import { FormFieldWrapper } from "@/components/form-field-wrapper";
 import type { ComponentProps } from "react";
