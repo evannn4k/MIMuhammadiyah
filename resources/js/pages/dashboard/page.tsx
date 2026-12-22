@@ -27,7 +27,7 @@ export default function DashboardPage({
             <div className="flex h-full flex-1 flex-col gap-4 md:gap-6 overflow-x-auto rounded-xl p-4 md:p-6">
                 <div className="w-full flex gap-4 md:gap-6 justify-between items-center">
                     <div className="flex-1 flex flex-col gap-1">
-                        <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                        <h1 className="text-2xl font-bold tracking-tight text-primary sm:text-3xl">
                             Dashboard
                         </h1>
                         <p className="text-sm text-muted-foreground">

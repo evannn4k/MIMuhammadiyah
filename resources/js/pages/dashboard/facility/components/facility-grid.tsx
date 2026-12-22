@@ -23,6 +23,7 @@ import { useModal } from "@/hooks/use-modal";
 import type { Facility } from "@/types/facility";
 import { show as facilityShow } from "@/routes/dashboard/facility";
 import { PaginationPage } from "@/components/pagination-page";
+import { can } from "@/lib/middleware";
 import { LaravelPagination } from "@/types/pagination";
 import {
     Empty,
@@ -52,6 +53,9 @@ export default function FacilityGrid({
     onDelete,
     onView,
 }: FacilityGridProps) {
+    const canEdit = can("facility.edit");
+    const canDelete = can("facility.delete");
+
     return (
         <Card>
             <CardContent className="grid grid-cols-1 gap-4 md:gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -143,21 +147,25 @@ export default function FacilityGrid({
                                                 Aksi
                                             </DropdownMenuLabel>
                                             <DropdownMenuSeparator />
-                                            <DropdownMenuItem
-                                                onClick={() => onEdit(facility)}
-                                            >
-                                                <Edit className="mr-1 size-3.5" />
-                                                Edit
-                                            </DropdownMenuItem>
-                                            <DropdownMenuItem
-                                                variant="destructive"
-                                                onClick={() =>
-                                                    onDelete(facility)
-                                                }
-                                            >
-                                                <Trash2 className="mr-1 size-3.5" />
-                                                Hapus
-                                            </DropdownMenuItem>
+                                            {canEdit && (
+                                                <DropdownMenuItem
+                                                    onClick={() => onEdit(facility)}
+                                                >
+                                                    <Edit className="mr-1 size-3.5" />
+                                                    Edit
+                                                </DropdownMenuItem>
+                                            )}
+                                            {canDelete && (
+                                                <DropdownMenuItem
+                                                    variant="destructive"
+                                                    onClick={() =>
+                                                        onDelete(facility)
+                                                    }
+                                                >
+                                                    <Trash2 className="mr-1 size-3.5" />
+                                                    Hapus
+                                                </DropdownMenuItem>
+                                            )}
                                         </DropdownMenuContent>
                                     </DropdownMenu>
                                 </CardFooter>

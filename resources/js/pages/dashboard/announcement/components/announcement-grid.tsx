@@ -30,6 +30,7 @@ import {
 } from "@/components/ui/empty";
 import { PaginationPage } from "@/components/pagination-page";
 import { formatDate } from "@/lib/utils";
+import { can } from "@/lib/middleware";
 import type { Announcement } from "@/types/announcement";
 import type { LaravelPagination } from "@/types/pagination";
 
@@ -59,6 +60,8 @@ export default function AnnouncementGrid({
     onDelete,
 }: AnnouncementGridProps) {
     const existsData = data.data.length > 0;
+    const canEdit = can("announcement.edit");
+    const canDelete = can("announcement.delete");
 
     return (
         <Card className="overflow-hidden bg-muted/50 pb-0">
@@ -104,23 +107,27 @@ export default function AnnouncementGrid({
                                                     <Eye className="mr-1 size-3.5" />
                                                     Detail
                                                 </DropdownMenuItem>
-                                                <DropdownMenuItem
-                                                    onClick={() =>
-                                                        onEdit(announcement)
-                                                    }
-                                                >
-                                                    <Edit className="mr-1 size-3.5" />
-                                                    Edit
-                                                </DropdownMenuItem>
-                                                <DropdownMenuItem
-                                                    variant="destructive"
-                                                    onClick={() =>
-                                                        onDelete(announcement)
-                                                    }
-                                                >
-                                                    <Trash2 className="mr-1 size-3.5" />
-                                                    Hapus
-                                                </DropdownMenuItem>
+                                                {canEdit && (
+                                                    <DropdownMenuItem
+                                                        onClick={() =>
+                                                            onEdit(announcement)
+                                                        }
+                                                    >
+                                                        <Edit className="mr-1 size-3.5" />
+                                                        Edit
+                                                    </DropdownMenuItem>
+                                                )}
+                                                {canDelete && (
+                                                    <DropdownMenuItem
+                                                        variant="destructive"
+                                                        onClick={() =>
+                                                            onDelete(announcement)
+                                                        }
+                                                    >
+                                                        <Trash2 className="mr-1 size-3.5" />
+                                                        Hapus
+                                                    </DropdownMenuItem>
+                                                )}
                                             </DropdownMenuContent>
                                         </DropdownMenu>
                                     </div>

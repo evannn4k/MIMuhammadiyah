@@ -35,6 +35,7 @@ import { update, deleteMethod } from "@/routes/dashboard/post";
 import { useModal } from "@/hooks/use-modal";
 import { DeleteAlert } from "@/components/delete-alert";
 import { Spinner } from "@/components/ui/spinner";
+import { can } from "@/lib/middleware";
 
 interface PostShowProps {
     data: Post;
@@ -67,6 +68,8 @@ export default function PostShow({ data }: PostShowProps) {
     } = useForm<Post>(initialValues);
 
     const modal = useModal();
+    const canEdit = can("post.edit");
+    const canDelete = can("post.delete");
 
     const handleDelete = (item: Record<string, any>) => {
         router.delete(deleteMethod.url(item.slug), {
@@ -114,7 +117,7 @@ export default function PostShow({ data }: PostShowProps) {
                 <form onSubmit={submit}>
                     <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                         <div className="flex flex-col gap-1">
-                            <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
+                            <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-primary">
                                 Detail & Edit Publikasi Berita
                             </h1>
                             <p className="text-sm text-muted-foreground">
@@ -130,10 +133,12 @@ export default function PostShow({ data }: PostShowProps) {
                                     Kembali
                                 </Link>
                             </Button>
-                            <Button type="submit" disabled={processing}>
-                                {processing ? <Spinner /> : <Save />}
-                                Simpan
-                            </Button>
+                            {canEdit && (
+                                <Button type="submit" disabled={processing}>
+                                    {processing ? <Spinner /> : <Save />}
+                                    Simpan
+                                </Button>
+                            )}
                         </div>
                     </div>
 
@@ -481,6 +486,7 @@ export default function PostShow({ data }: PostShowProps) {
                             </Card>
 
                             {/* Card Panel: Delete Post */}
+                            {canDelete && (
                             <Card className="bg-destructive/5 border-destructive/20">
                                 <CardHeader>
                                     <CardTitle className="text-base flex items-center gap-2 text-destructive">
@@ -510,6 +516,7 @@ export default function PostShow({ data }: PostShowProps) {
                                     </Button>
                                 </CardContent>
                             </Card>
+                            )}
                         </aside>
                     </div>
                 </form>

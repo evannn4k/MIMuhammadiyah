@@ -15,6 +15,7 @@ import FormField from "@/components/form-field";
 import { FormFieldWrapper } from "@/components/form-field-wrapper";
 import type { ContactInfo } from "@/types/contact";
 import { store } from "@/routes/contact";
+import { Spinner } from "@/components/ui/spinner";
 
 const subjectOptions = [
     { label: "Pendaftaran Siswa Baru", value: "Pendaftaran Siswa Baru" },
@@ -47,6 +48,8 @@ export default function ContactSection({ contact }: ContactSectionProps) {
     const submit = (event: React.FormEvent) => {
         event.preventDefault();
         post(store.url(), {
+            preserveScroll: true,
+            preserveState: true,
             onSuccess: () => {
                 reset();
             },
@@ -148,16 +151,11 @@ export default function ContactSection({ contact }: ContactSectionProps) {
                                     disabled={processing}
                                 >
                                     {processing ? (
-                                        <>
-                                            <Loader2 className="size-4 animate-spin" />
-                                            Mengirim...
-                                        </>
+                                        <Spinner />
                                     ) : (
-                                        <>
-                                            <Send className="size-4" />
-                                            Kirim Pesan
-                                        </>
+                                        <Send className="size-4" />
                                     )}
+                                    Kirim Pesan
                                 </Button>
                             </form>
                         </CardContent>

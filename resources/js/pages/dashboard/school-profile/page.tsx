@@ -12,12 +12,14 @@ import { Building2, Edit } from "lucide-react";
 import { Spinner } from "@/components/ui/spinner";
 import { useEffect, useState } from "react";
 import { update } from "@/routes/dashboard/school-profile";
+import { can } from "@/lib/middleware";
 
 interface SchoolProfilePageProps {
     data: SchoolProfile;
 }
 
 export default function SchoolProfilePage({ data }: SchoolProfilePageProps) {
+    const canEdit = can("school-profile.edit");
     const [previewImage, setPreviewImage] = useState<Record<string, string>>(
         {},
     );
@@ -98,7 +100,7 @@ export default function SchoolProfilePage({ data }: SchoolProfilePageProps) {
                                     <Building2 className="size-6" />
                                 </div>
                                 <div>
-                                    <h1 className="text-2xl leading-tight font-semibold text-slate-900 dark:text-slate-100">
+                                    <h1 className="text-2xl leading-tight font-semibold text-primary">
                                         {data.name}
                                     </h1>
                                     <p className="text-sm text-muted-foreground">
@@ -114,20 +116,22 @@ export default function SchoolProfilePage({ data }: SchoolProfilePageProps) {
                                 >
                                     Reset
                                 </Button>
-                                <Button
-                                    type="submit"
-                                    disabled={processing}
-                                    className="gap-2"
-                                >
-                                    {processing ? (
-                                        <Spinner />
-                                    ) : (
-                                        <Edit className="size-4" />
-                                    )}
-                                    {processing
-                                        ? "Menyimpan..."
-                                        : "Simpan Perubahan"}
-                                </Button>
+                                {canEdit && (
+                                    <Button
+                                        type="submit"
+                                        disabled={processing}
+                                        className="gap-2"
+                                    >
+                                        {processing ? (
+                                            <Spinner />
+                                        ) : (
+                                            <Edit className="size-4" />
+                                        )}
+                                        {processing
+                                            ? "Menyimpan..."
+                                            : "Simpan Perubahan"}
+                                    </Button>
+                                )}
                             </div>
                         </div>
 

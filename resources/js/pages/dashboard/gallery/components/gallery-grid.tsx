@@ -21,6 +21,7 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import type { LaravelPagination } from "@/types/pagination";
 import type { Gallery } from "@/types/gallery";
 import { PaginationPage } from "@/components/pagination-page";
+import { can } from "@/lib/middleware";
 import {
     Empty,
     EmptyMedia,
@@ -68,6 +69,9 @@ export default function GalleryGrid({
     onDelete: (item: Gallery) => void;
     onView: (item: Gallery) => void;
 }) {
+    const canEdit = can("gallery.edit");
+    const canDelete = can("gallery.delete");
+
     return (
         <Card className="overflow-hidden bg-card pb-0">
             <CardContent className="grid grid-cols-1 gap-4 md:gap-6 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
@@ -152,19 +156,23 @@ export default function GalleryGrid({
                                                 <Eye className="mr-2 size-4" />
                                                 Detail
                                             </DropdownMenuItem>
-                                            <DropdownMenuItem
-                                                onClick={() => onEdit(item)}
-                                            >
-                                                <Edit className="mr-2 size-4" />
-                                                Edit
-                                            </DropdownMenuItem>
-                                            <DropdownMenuItem
-                                                variant="destructive"
-                                                onClick={() => onDelete(item)}
-                                            >
-                                                <Trash2 className="mr-2 size-4" />
-                                                Hapus
-                                            </DropdownMenuItem>
+                                            {canEdit && (
+                                                <DropdownMenuItem
+                                                    onClick={() => onEdit(item)}
+                                                >
+                                                    <Edit className="mr-2 size-4" />
+                                                    Edit
+                                                </DropdownMenuItem>
+                                            )}
+                                            {canDelete && (
+                                                <DropdownMenuItem
+                                                    variant="destructive"
+                                                    onClick={() => onDelete(item)}
+                                                >
+                                                    <Trash2 className="mr-2 size-4" />
+                                                    Hapus
+                                                </DropdownMenuItem>
+                                            )}
                                         </DropdownMenuContent>
                                     </DropdownMenu>
                                 </div>

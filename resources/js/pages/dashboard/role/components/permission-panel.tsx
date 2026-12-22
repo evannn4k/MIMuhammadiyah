@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { ChevronDown, Shield } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
+import { Dispatch, SetStateAction, useState } from "react";
+import { ChevronDown, Shield } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
     Card,
     CardAction,
@@ -11,22 +11,23 @@ import {
     CardDescription,
     CardHeader,
     CardTitle,
-} from '@/components/ui/card';
+} from "@/components/ui/card";
 import {
     Collapsible,
     CollapsibleContent,
     CollapsibleTrigger,
-} from '@/components/ui/collapsible';
-import { Checkbox } from '@/components/ui/checkbox';
-import { Switch } from '@/components/ui/switch';
+} from "@/components/ui/collapsible";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Switch } from "@/components/ui/switch";
 import {
     Field,
     FieldContent,
     FieldDescription,
     FieldLabel,
     FieldTitle,
-} from '@/components/ui/field';
-import { RoleSummary } from '@/types/role';
+} from "@/components/ui/field";
+import { RoleSummary } from "@/types/role";
+import { Label } from "@/components/ui/label";
 
 interface GroupedPermission {
     name: string;
@@ -36,6 +37,7 @@ interface GroupedPermission {
 interface PermissionPanelProps {
     summary: RoleSummary;
     selectedPermissions: string[];
+    setSelectedPermissions: Dispatch<SetStateAction<string[]>>;
     togglePermission: (permName: string) => void;
     permissions: Record<string, GroupedPermission[]>;
 }
@@ -43,10 +45,14 @@ interface PermissionPanelProps {
 export default function PermissionPanel({
     summary,
     selectedPermissions,
+    setSelectedPermissions,
     togglePermission,
     permissions,
 }: PermissionPanelProps) {
     const [openCategories, setOpenCategories] = useState<string[]>([]);
+    const allPermission = Object.values(permissions)
+        .flat()
+        .flatMap((p) => p.name);
 
     const categories = Object.keys(permissions);
 
@@ -60,27 +66,46 @@ export default function PermissionPanel({
 
     const formatCategoryLabel = (category: string) => {
         return category
-            .split('-')
+            .split("-")
             .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-            .join(' ');
+            .join(" ");
     };
 
     const formatPermissionName = (name: string): string => {
         return name
-            .split('.')
+            .split(".")
             .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-            .join(' ');
+            .join(" ");
+    };
+
+    const selectAll = selectedPermissions.length === summary.total_permissions;
+
+    const handleSelectAll = () => {
+        if (selectAll) {
+            setSelectedPermissions([]);
+            return;
+        }
+
+        setSelectedPermissions(allPermission);
     };
 
     return (
         <Card className="bg-muted/50 p-4">
             <CardHeader className="p-0">
                 <CardTitle className="text-lg">Daftar Perizinan</CardTitle>
+                <CardDescription>
+                    {selectedPermissions.length} dari{" "}
+                    {summary.total_permissions} perizinan
+                </CardDescription>
                 <CardAction>
-                    <CardDescription>
-                        {selectedPermissions.length} dari{' '}
-                        {summary.active_permissions} perizinan
-                    </CardDescription>
+                    <div className="flex items-center space-x-2">
+                        <Label htmlFor="selectAll">Semua Perizinan</Label>
+                        <Switch
+                            id="selectAll"
+                            checked={selectAll}
+                            onCheckedChange={handleSelectAll}
+                        />
+                    </div>
                 </CardAction>
             </CardHeader>
             <CardContent className="flex flex-col gap-4 overflow-y-auto p-0">
@@ -110,7 +135,7 @@ export default function PermissionPanel({
                                                     {perms.length} izin
                                                 </Badge>
                                                 <ChevronDown
-                                                    className={`size-4 transition-transform ${isOpen ? 'rotate-180' : ''}`}
+                                                    className={`size-4 transition-transform ${isOpen ? "rotate-180" : ""}`}
                                                 />
                                             </div>
                                         </Button>
@@ -132,7 +157,7 @@ export default function PermissionPanel({
                                                             </FieldTitle>
                                                             <FieldDescription className="text-sm">
                                                                 {perm?.description ??
-                                                                    '-'}
+                                                                    "-"}
                                                             </FieldDescription>
                                                         </FieldContent>
                                                         <Switch

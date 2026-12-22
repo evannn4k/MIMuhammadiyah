@@ -1,7 +1,7 @@
 import { Head, router } from "@inertiajs/react";
 import { useQueryParams } from "@/hooks/use-query-params";
 import { dashboard } from "@/routes";
-import { index, deleteMethod } from "@/routes/dashboard/contact-message";
+import { index, read, deleteMethod } from "@/routes/dashboard/contact-message";
 import { useModal } from "@/hooks/use-modal";
 import type { ContactMessageSummary, Message } from "@/types/contact-message";
 import type { LaravelPagination } from "@/types/pagination";
@@ -26,6 +26,7 @@ export default function ContactMessagePage({
     const { data: messages, meta, links } = data;
     const { query, updateQuery } = useQueryParams(index.url(), filters);
     const modal = useModal();
+    const [readProcessing, setReadProcessing] = useState<boolean>(false);
 
     const [selectedMessageId, setSelectedMessageId] = useState<number | null>(
         null,
@@ -36,7 +37,20 @@ export default function ContactMessagePage({
     };
 
     const handleMarkAsRead = (id: number) => {
-        console.log("Mark as read:", id);
+        router.patch(
+            read.url(id),
+            {},
+            {
+                preserveScroll: true,
+                preserveState: true,
+                onBefore: () => {
+                    setReadProcessing(true);
+                },
+                onFinish: () => {
+                    setReadProcessing(false);
+                },
+            },
+        );
     };
 
     const handleDelete = (id: number) => {
@@ -73,6 +87,7 @@ export default function ContactMessagePage({
                     <div className="lg:col-span-8">
                         {selectedMessage ? (
                             <ContactMessageDetail
+                                readProcessing={readProcessing}
                                 message={selectedMessage}
                                 onBack={() => setSelectedMessageId(null)}
                                 onMarkAsRead={handleMarkAsRead}

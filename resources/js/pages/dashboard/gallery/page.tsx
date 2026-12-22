@@ -14,6 +14,7 @@ import GalleryDetailDialog from "@/components/shared/gallery-detail-dialog";
 import { LaravelPagination } from "@/types/pagination";
 import { Gallery } from "@/types/gallery";
 import { Plus } from "lucide-react";
+import { can } from "@/lib/middleware";
 
 interface GalleryPageProps {
     data: LaravelPagination<Gallery>;
@@ -51,7 +52,7 @@ export default function GalleryPage({ data, filters }: GalleryPageProps) {
             <div className="flex h-full flex-1 flex-col gap-4 md:gap-6 overflow-x-auto rounded-xl p-4 md:p-6">
                 <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
                     <div className="space-y-1">
-                        <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                        <h1 className="text-2xl font-bold tracking-tight text-primary sm:text-3xl">
                             Manajemen Lampiran Foto & Dokumentasi
                         </h1>
                         <p className="text-sm leading-relaxed text-muted-foreground">
@@ -61,14 +62,16 @@ export default function GalleryPage({ data, filters }: GalleryPageProps) {
                         </p>
                     </div>
                     <div className="flex flex-wrap items-center justify-end gap-2 self-start md:self-auto">
-                        <Button
-                            onClick={() => {
-                                modal.openCreate();
-                            }}
-                        >
-                            <Plus />
-                            Tambah Foto
-                        </Button>
+                        {can("gallery.create") && (
+                            <Button
+                                onClick={() => {
+                                    modal.openCreate();
+                                }}
+                            >
+                                <Plus />
+                                Tambah Foto
+                            </Button>
+                        )}
                     </div>
                 </div>
 

@@ -45,6 +45,7 @@ import { DEFAULT_THUMBNAIL } from "@/constans/app-constans";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { useState } from "react";
 import { publication } from "@/routes/dashboard/slider";
+import { can } from "@/lib/middleware";
 
 interface SliderListProps {
     data: LaravelPagination<Slider>;
@@ -102,6 +103,9 @@ export default function SliderList({
     onView,
 }: SliderListProps) {
     const [processingId, setProcessingId] = useState<number | null>(null);
+    const canEdit = can("slider.edit");
+    const canDelete = can("slider.delete");
+    const canPublish = can("slider.publication");
 
     const handleTogglePublish = (slider: Slider, checked: boolean) => {
         setProcessingId(slider.id);
@@ -213,19 +217,21 @@ export default function SliderList({
                                                         Aktif
                                                     </FieldTitle>
                                                 </FieldContent>
-                                                <Switch
-                                                    disabled={
-                                                        processingId ===
-                                                        slider.id
-                                                    }
-                                                    checked={slider.is_active}
-                                                    onCheckedChange={(val) => {
-                                                        handleTogglePublish(
-                                                            slider,
-                                                            val,
-                                                        );
-                                                    }}
-                                                />
+                                                {canPublish && (
+                                                    <Switch
+                                                        disabled={
+                                                            processingId ===
+                                                            slider.id
+                                                        }
+                                                        checked={slider.is_active}
+                                                        onCheckedChange={(val) => {
+                                                            handleTogglePublish(
+                                                                slider,
+                                                                val,
+                                                            );
+                                                        }}
+                                                    />
+                                                )}
                                             </Field>
                                         </FieldLabel>
                                         <div className="flex items-center gap-2">
@@ -238,24 +244,28 @@ export default function SliderList({
                                             >
                                                 <Maximize2 className="size-4" />
                                             </Button>
-                                            <Button
-                                                variant="outline"
-                                                size="icon"
-                                                className="h-8 w-8"
-                                                onClick={() => onEdit(slider)}
-                                                title="Edit Konten Banner"
-                                            >
-                                                <Edit className="size-4" />
-                                            </Button>
-                                            <Button
-                                                variant="outline"
-                                                size="icon"
-                                                className="h-8 w-8 text-destructive hover:bg-destructive/10"
-                                                onClick={() => onDelete(slider)}
-                                                title="Hapus Slide"
-                                            >
-                                                <Trash2 className="size-4" />
-                                            </Button>
+                                            {canEdit && (
+                                                <Button
+                                                    variant="outline"
+                                                    size="icon"
+                                                    className="h-8 w-8"
+                                                    onClick={() => onEdit(slider)}
+                                                    title="Edit Konten Banner"
+                                                >
+                                                    <Edit className="size-4" />
+                                                </Button>
+                                            )}
+                                            {canDelete && (
+                                                <Button
+                                                    variant="outline"
+                                                    size="icon"
+                                                    className="h-8 w-8 text-destructive hover:bg-destructive/10"
+                                                    onClick={() => onDelete(slider)}
+                                                    title="Hapus Slide"
+                                                >
+                                                    <Trash2 className="size-4" />
+                                                </Button>
+                                            )}
                                         </div>
                                     </div>
                                 </div>

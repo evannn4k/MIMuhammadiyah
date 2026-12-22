@@ -1,38 +1,36 @@
-import { Head, router } from '@inertiajs/react';
-import { useState } from 'react';
-import { dashboard } from '@/routes';
-import dashboardRoutes from '@/routes/dashboard';
-import { useModal } from '@/hooks/use-modal';
-import { summaryMock } from './mock';
-import type { Role, RoleFilters, RoleSummary } from '@/types/role';
-import RoleHeaderSection from './components/role-header-section';
-import RoleCardSummary from './components/role-card-summary';
-import RoleFormModal from './components/role-form-modal';
-import RoleCard from './components/role-card';
-import PermissionPanel from './components/permission-panel';
-import { sync as syncPermissionRole } from '@/routes/dashboard/role';
-import { RadioGroup } from '@/components/ui/radio-group';
+import { Head, router } from "@inertiajs/react";
+import { useState } from "react";
+import { dashboard } from "@/routes";
+import dashboardRoutes from "@/routes/dashboard";
+import { useModal } from "@/hooks/use-modal";
+import { summaryMock } from "./mock";
+import type { Role, RoleFilters, RoleSummary } from "@/types/role";
+import RoleHeaderSection from "./components/role-header-section";
+import RoleCardSummary from "./components/role-card-summary";
+import RoleFormModal from "./components/role-form-modal";
+import RoleCard from "./components/role-card";
+import PermissionPanel from "./components/permission-panel";
+import { sync as syncPermissionRole } from "@/routes/dashboard/role";
+import { RadioGroup } from "@/components/ui/radio-group";
 import {
     Card,
     CardAction,
     CardContent,
     CardHeader,
     CardTitle,
-} from '@/components/ui/card';
-import { Plus, Shield } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { DeleteAlert } from '@/components/delete-alert';
-import { deleteMethod } from '@/routes/dashboard/role';
+} from "@/components/ui/card";
+import { Plus, Shield } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { DeleteAlert } from "@/components/delete-alert";
+import { deleteMethod } from "@/routes/dashboard/role";
 
 interface RolePageProps {
-    filters: RoleFilters;
     roles: Role[];
     permissions: Record<string, { name: string; description: string }[]>;
     summary: RoleSummary;
 }
 
 export default function RolePage({
-    filters,
     roles,
     permissions,
     summary,
@@ -76,8 +74,8 @@ export default function RolePage({
         );
     };
 
-    const handleDelete = (id: string | number) => {
-        router.delete(deleteMethod(id as number), {
+    const handleDelete = (item: Record<string, any>) => {
+        router.delete(deleteMethod(item.id as number), {
             preserveScroll: true,
             preserveState: true,
         });
@@ -145,6 +143,7 @@ export default function RolePage({
                             <PermissionPanel
                                 summary={summary}
                                 selectedPermissions={selectedPermissions}
+                                setSelectedPermissions={setSelectedPermissions}
                                 togglePermission={handleTogglePermission}
                                 permissions={permissions}
                             />
@@ -165,11 +164,11 @@ export default function RolePage({
 RolePage.layout = {
     breadcrumbs: [
         {
-            title: 'Dashboard',
+            title: "Dashboard",
             href: dashboard(),
         },
         {
-            title: 'Peran & Hak Akses',
+            title: "Peran & Hak Akses",
             href: dashboardRoutes.role.index(),
         },
     ],

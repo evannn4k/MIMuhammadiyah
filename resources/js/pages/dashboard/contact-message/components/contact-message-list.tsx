@@ -53,13 +53,16 @@ export default function ContactMessageList({
                                     <div className="flex items-start justify-between gap-2">
                                         <div className="flex min-w-0 items-center gap-2">
                                             {isNew && (
-                                                <span className="flex h-2.5 w-2.5 shrink-0 animate-pulse rounded-full bg-primary" />
+                                                <span className="relative size-3">
+                                                    <span className="absolute inset-0 animate-ping rounded-full bg-primary opacity-75"></span>
+                                                    <span className="relative block size-3 rounded-full bg-primary"></span>
+                                                </span>
                                             )}
                                             <span className="truncate text-sm font-semibold text-foreground">
                                                 {msg.name}
                                             </span>
                                         </div>
-                                        <Badge className="text-xs flex-shrink-0">
+                                        <Badge variant="outline" className="text-xs flex-shrink-0">
                                             {msg.subject}
                                         </Badge>
                                     </div>

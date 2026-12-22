@@ -27,6 +27,7 @@ import {
     TableRow,
 } from "@/components/ui/table";
 import { formatDate, getInitials } from "@/lib/utils";
+import { can } from "@/lib/middleware";
 import type { Staff } from "@/types/staff";
 import { PaginationPage } from "@/components/pagination-page";
 import { LaravelPagination } from "@/types/pagination";
@@ -52,6 +53,9 @@ export default function StaffTable({
     onDelete: (staff: Staff) => void;
     onView: (staff: Staff) => void;
 }) {
+    const canEdit = can("staff.edit");
+    const canDelete = can("staff.delete");
+
     return (
         <div className="overflow-hidden rounded-xl border shadow-sm">
             <div className="overflow-x-auto">
@@ -170,7 +174,6 @@ export default function StaffTable({
                                                 </DropdownMenuLabel>
                                                 <DropdownMenuSeparator />
                                                 <DropdownMenuItem
-                                                    asChild
                                                     onClick={() =>
                                                         onView(staff)
                                                     }
@@ -178,23 +181,27 @@ export default function StaffTable({
                                                     <FileText className="mr-2 size-4" />
                                                     Detail
                                                 </DropdownMenuItem>
-                                                <DropdownMenuItem
-                                                    onClick={() =>
-                                                        onEdit(staff)
-                                                    }
-                                                >
-                                                    <SquarePen className="mr-2 size-4" />
-                                                    Edit
-                                                </DropdownMenuItem>
-                                                <DropdownMenuItem
-                                                    variant="destructive"
-                                                    onClick={() =>
-                                                        onDelete(staff)
-                                                    }
-                                                >
-                                                    <Trash2 className="mr-2 size-4" />
-                                                    Hapus
-                                                </DropdownMenuItem>
+                                                {canEdit && (
+                                                    <DropdownMenuItem
+                                                        onClick={() =>
+                                                            onEdit(staff)
+                                                        }
+                                                    >
+                                                        <SquarePen className="mr-2 size-4" />
+                                                        Edit
+                                                    </DropdownMenuItem>
+                                                )}
+                                                {canDelete && (
+                                                    <DropdownMenuItem
+                                                        variant="destructive"
+                                                        onClick={() =>
+                                                            onDelete(staff)
+                                                        }
+                                                    >
+                                                        <Trash2 className="mr-2 size-4" />
+                                                        Hapus
+                                                    </DropdownMenuItem>
+                                                )}
                                             </DropdownMenuContent>
                                         </DropdownMenu>
                                     </div>

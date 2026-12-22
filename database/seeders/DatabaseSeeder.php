@@ -18,6 +18,19 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+
+        $this->call([
+            PermissionSeeder::class,
+            // SchoolProfileSeeder::class,
+            // SliderSeeder::class,
+            // PostSeeder::class,
+            // GallerySeeder::class,
+            // StaffSeeder::class,
+            // FacilitySeeder::class,
+            // AchievementSeeder::class,
+            // AnnouncementSeeder::class,
+        ]);
+
         $role = Role::firstOrCreate([
             'name' => 'admin',
             'description' => 'Akses menyeluruh terhadap kofigurasi server dan sistem.',
@@ -35,17 +48,5 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $admin->assignRole($role);
-
-        $this->call([
-            // SchoolProfileSeeder::class,
-            // // PermissionSeeder::class,
-            // SliderSeeder::class,
-            // PostSeeder::class,
-            // GallerySeeder::class,
-            // StaffSeeder::class,
-            // FacilitySeeder::class,
-            // AchievementSeeder::class,
-            // AnnouncementSeeder::class,
-        ]);
     }
 }

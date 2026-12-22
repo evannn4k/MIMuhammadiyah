@@ -28,12 +28,15 @@ import {
 import { dashboard } from '@/routes';
 import dashboardRoutes from '@/routes/dashboard';
 import { formatDate } from '@/lib/utils';
+import { can } from '@/lib/middleware';
 
 interface SliderShowProps {
     data: Slider;
 }
 
 export default function SliderShow({ data }: SliderShowProps) {
+    const canEdit = can('slider.edit');
+    const canDelete = can('slider.delete');
     const now = new Date();
     const start = data.starts_at ? new Date(data.starts_at) : null;
     const end = data.ends_at ? new Date(data.ends_at) : null;
@@ -142,13 +145,15 @@ export default function SliderShow({ data }: SliderShowProps) {
                                 Pratinjau
                             </Link>
                         </Button>
-                        <Button
-                            variant="outline"
-                            onClick={() => console.log('Edit slider')}
-                        >
-                            <Edit className="mr-2 h-4 w-4" />
-                            Edit
-                        </Button>
+                        {canEdit && (
+                            <Button
+                                variant="outline"
+                                onClick={() => console.log('Edit slider')}
+                            >
+                                <Edit className="mr-2 h-4 w-4" />
+                                Edit
+                            </Button>
+                        )}
                     </div>
                 </div>
 
@@ -330,6 +335,7 @@ export default function SliderShow({ data }: SliderShowProps) {
                             </CardContent>
                         </Card>
 
+                        {canDelete && (
                         <Card className="border-destructive">
                             <CardHeader>
                                 <CardTitle className="text-base text-destructive">
@@ -353,6 +359,7 @@ export default function SliderShow({ data }: SliderShowProps) {
                                 </Button>
                             </CardContent>
                         </Card>
+                        )}
                     </div>
                 </div>
             </div>

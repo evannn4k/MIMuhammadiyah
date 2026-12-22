@@ -7,10 +7,10 @@ import {
     MoreVertical,
     SquarePen,
     Trash2,
-} from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+} from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -18,22 +18,22 @@ import {
     DropdownMenuLabel,
     DropdownMenuSeparator,
     DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import type { Role } from '@/types/role';
+} from "@/components/ui/dropdown-menu";
+import type { Role } from "@/types/role";
 import {
     Field,
     FieldContent,
     FieldDescription,
     FieldLabel,
     FieldTitle,
-} from '@/components/ui/field';
-import { RadioGroupItem } from '@/components/ui/radio-group';
-import { useModalType } from '@/types/modal';
+} from "@/components/ui/field";
+import { RadioGroupItem } from "@/components/ui/radio-group";
+import { useModalType } from "@/types/modal";
 
 const tierLabels: Record<string, string> = {
-    root: 'Root',
-    editorial: 'Editorial',
-    education: 'Edukasi',
+    root: "Root",
+    editorial: "Editorial",
+    education: "Edukasi",
 };
 
 interface RoleCardProps {
@@ -87,11 +87,11 @@ export default function RoleCard({ role, onClick, modal }: RoleCardProps) {
                         )}
                     </FieldTitle>
                     <FieldDescription className="mb-2 text-xs">
-                        {role?.description ?? '-'}
+                        {role?.description ?? "-"}
                     </FieldDescription>
                     <div className="flex justify-between gap-4">
                         <FieldDescription className="flex items-center gap-2 text-xs">
-                            <UsersRound className="size-4" /> {role.user_count}{' '}
+                            <UsersRound className="size-4" /> {role.user_count}{" "}
                             Pengguna
                         </FieldDescription>
                         <FieldDescription className="text-xs">

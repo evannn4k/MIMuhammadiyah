@@ -39,6 +39,7 @@ import type { LaravelPagination } from "@/types/pagination";
 import type { Achievement } from "@/types/achievement";
 import { PaginationPage } from "@/components/pagination-page";
 import { show as achievementShow } from "@/routes/dashboard/achievement";
+import { can } from "@/lib/middleware";
 
 interface AchievementTableProps {
     data: LaravelPagination<Achievement>;
@@ -125,6 +126,9 @@ export default function AchievementTable({
     onDelete,
 }: AchievementTableProps) {
     const [processingId, setProcessingId] = useState<number | null>(null);
+    const canEdit = can("achievement.edit");
+    const canDelete = can("achievement.delete");
+    const canPublish = can("achievement.publication");
 
     const handleTogglePublish = (
         achievement: Achievement,
@@ -254,24 +258,26 @@ export default function AchievementTable({
                                             onClick={(e) => e.stopPropagation()}
                                         >
                                             <div className="flex items-center gap-2">
-                                                <Switch
-                                                    id={`achievement-publish-${achievement.id}`}
-                                                    checked={
-                                                        achievement.is_published
-                                                    }
-                                                    disabled={
-                                                        processingId ===
-                                                        achievement.id
-                                                    }
-                                                    onCheckedChange={(
-                                                        checked,
-                                                    ) =>
-                                                        handleTogglePublish(
-                                                            achievement,
+                                                {canPublish && (
+                                                    <Switch
+                                                        id={`achievement-publish-${achievement.id}`}
+                                                        checked={
+                                                            achievement.is_published
+                                                        }
+                                                        disabled={
+                                                            processingId ===
+                                                            achievement.id
+                                                        }
+                                                        onCheckedChange={(
                                                             checked,
-                                                        )
-                                                    }
-                                                />
+                                                        ) =>
+                                                            handleTogglePublish(
+                                                                achievement,
+                                                                checked,
+                                                            )
+                                                        }
+                                                    />
+                                                )}
                                                 <Label
                                                     htmlFor={`achievement-publish-${achievement.id}`}
                                                     className="text-xs text-muted-foreground cursor-pointer"
@@ -329,25 +335,29 @@ export default function AchievementTable({
                                                             Detail
                                                         </Link>
                                                     </DropdownMenuItem>
-                                                    <DropdownMenuItem
-                                                        onClick={() =>
-                                                            onEdit(achievement)
-                                                        }
-                                                    >
-                                                        <SquarePen className="mr-2 size-4" />
-                                                        Edit
-                                                    </DropdownMenuItem>
-                                                    <DropdownMenuItem
-                                                        variant="destructive"
-                                                        onClick={() =>
-                                                            onDelete(
-                                                                achievement,
-                                                            )
-                                                        }
-                                                    >
-                                                        <Trash2 className="mr-2 size-4" />
-                                                        Hapus
-                                                    </DropdownMenuItem>
+                                                    {canEdit && (
+                                                        <DropdownMenuItem
+                                                            onClick={() =>
+                                                                onEdit(achievement)
+                                                            }
+                                                        >
+                                                            <SquarePen className="mr-2 size-4" />
+                                                            Edit
+                                                        </DropdownMenuItem>
+                                                    )}
+                                                    {canDelete && (
+                                                        <DropdownMenuItem
+                                                            variant="destructive"
+                                                            onClick={() =>
+                                                                onDelete(
+                                                                    achievement,
+                                                                )
+                                                            }
+                                                        >
+                                                            <Trash2 className="mr-2 size-4" />
+                                                            Hapus
+                                                        </DropdownMenuItem>
+                                                    )}
                                                 </DropdownMenuContent>
                                             </DropdownMenu>
                                         </div>

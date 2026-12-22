@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import type { Staff } from '@/types/staff';
 import { Button } from '@/components/ui/button';
+import { can } from '@/lib/middleware';
 import { FileDown } from 'lucide-react';
 
 const groupBadgeVariants: Record<string, 'default' | 'secondary' | 'outline'> =
@@ -39,6 +40,8 @@ interface StaffDetailProps {
 }
 
 export default function StaffDetail({ staff }: StaffDetailProps) {
+    const canEdit = can('staff.edit');
+
     // TODO(backend): replace with real data from props
     const mockStaff: Staff = {
         id: staff.id,
@@ -82,9 +85,11 @@ export default function StaffDetail({ staff }: StaffDetailProps) {
                         <FileDown className="size-4" />
                         Export Profil
                     </Button>
-                    <Button size="sm" className="gap-2">
-                        Edit Data
-                    </Button>
+                    {canEdit && (
+                        <Button size="sm" className="gap-2">
+                            Edit Data
+                        </Button>
+                    )}
                 </div>
             </div>
 

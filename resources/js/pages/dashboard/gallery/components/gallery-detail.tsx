@@ -5,6 +5,7 @@ import DetailFieldWrapper from "@/components/detail-field-wrapper";
 import { DetailData } from "@/components/shared/detail-data";
 import type { Gallery } from "@/types/gallery";
 import { Button } from "@/components/ui/button";
+import { can } from "@/lib/middleware";
 import { useModalType } from "@/types/modal";
 
 interface GalleryDetailProps {
@@ -30,6 +31,8 @@ function getCategoryColor(category: Gallery["category"]): any {
 }
 
 export default function GalleryDetail({ data, modal }: GalleryDetailProps) {
+    const canDelete = can("gallery.delete");
+
     return (
         <div className="grid gap-6 lg:grid-cols-3">
             <Card className="lg:col-span-2">
@@ -111,6 +114,7 @@ export default function GalleryDetail({ data, modal }: GalleryDetailProps) {
                 </CardContent>
             </Card>
             <div>
+                {canDelete && (
                 <Card className="border-destructive/20 bg-destructive/5">
                     <CardHeader>
                         <CardTitle className="flex items-center gap-2 text-base text-destructive">
@@ -140,6 +144,7 @@ export default function GalleryDetail({ data, modal }: GalleryDetailProps) {
                         </Button>
                     </CardContent>
                 </Card>
+                )}
             </div>
         </div>
     );

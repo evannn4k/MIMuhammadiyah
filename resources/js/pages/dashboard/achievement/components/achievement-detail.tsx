@@ -23,6 +23,7 @@ import { Button } from "@/components/ui/button";
 import { DetailData } from "@/components/shared/detail-data";
 import DetailFieldWrapper from "@/components/detail-field-wrapper";
 import { useModal } from "@/hooks/use-modal";
+import { can } from "@/lib/middleware";
 import { DeleteAlert } from "@/components/delete-alert";
 import {
     deleteMethod,
@@ -132,6 +133,7 @@ export default function AchievementDetail({
     achievement,
 }: AchievementDetailProps) {
     const modal = useModal();
+    const canDelete = can("achievement.delete");
 
     const handleDelete = (item: Record<string, any>) => {
         const id = item?.id ?? achievement.id;
@@ -355,6 +357,7 @@ export default function AchievementDetail({
                         </CardContent>
                     </Card>
 
+                    {canDelete && (
                     <Card className="border-destructive/20 bg-destructive/5">
                         <CardHeader>
                             <CardTitle className="flex items-center gap-2 text-base text-destructive">
@@ -384,6 +387,7 @@ export default function AchievementDetail({
                             </Button>
                         </CardContent>
                     </Card>
+                    )}
                 </div>
             </div>
 

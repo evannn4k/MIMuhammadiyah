@@ -19,6 +19,7 @@ import {
     TableRow,
 } from '@/components/ui/table';
 import { formatDate, getInitials } from '@/lib/utils';
+import { can } from '@/lib/middleware';
 import type { User } from '@/types/user';
 import { show } from '@/routes/dashboard/user';
 import { PaginationPage } from '@/components/pagination-page';
@@ -44,6 +45,9 @@ export default function UserTable({
     onEdit,
     onDelete,
 }: UserTableProps) {
+    const canEdit = can('user.edit');
+    const canDelete = can('user.delete');
+
     return (
         <div className="overflow-hidden rounded-xl shadow-sm">
             <div className="overflow-x-auto">
@@ -111,19 +115,23 @@ export default function UserTable({
                                                     Detail
                                                 </Link>
                                             </DropdownMenuItem>
-                                            <DropdownMenuItem
-                                                onClick={() => onEdit(user)}
-                                            >
-                                                <SquarePen />
-                                                Edit
-                                            </DropdownMenuItem>
-                                            <DropdownMenuItem
-                                                variant="destructive"
-                                                onClick={() => onDelete(user)}
-                                            >
-                                                <Trash2 />
-                                                Hapus
-                                            </DropdownMenuItem>
+                                            {canEdit && (
+                                                <DropdownMenuItem
+                                                    onClick={() => onEdit(user)}
+                                                >
+                                                    <SquarePen />
+                                                    Edit
+                                                </DropdownMenuItem>
+                                            )}
+                                            {canDelete && (
+                                                <DropdownMenuItem
+                                                    variant="destructive"
+                                                    onClick={() => onDelete(user)}
+                                                >
+                                                    <Trash2 />
+                                                    Hapus
+                                                </DropdownMenuItem>
+                                            )}
                                         </DropdownMenuContent>
                                     </DropdownMenu>
                                 </TableCell>

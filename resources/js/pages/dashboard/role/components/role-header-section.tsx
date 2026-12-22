@@ -17,9 +17,9 @@ export default function RoleHeaderSection({
     onSave,
 }: RoleHeaderSectionProps) {
     return (
-        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center justify-start lg:justify-between">
             <div className="flex max-w-3xl flex-col gap-1.5">
-                <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                <h1 className="text-2xl font-bold tracking-tight text-primary sm:text-3xl">
                     Manajemen Pengguna & Matriks Hak Akses
                 </h1>
                 <p className="text-sm leading-relaxed text-muted-foreground">

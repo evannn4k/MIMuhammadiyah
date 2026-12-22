@@ -7,14 +7,18 @@ import {
     Calendar,
     Clock,
     User,
+    Trash,
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useModalType } from "@/types/modal";
 import { DeleteAlert } from "@/components/delete-alert";
 import { DetailData } from "@/components/shared/detail-data";
+import { can } from "@/lib/middleware";
+import { Spinner } from "@/components/ui/spinner";
 
 interface ContactMessageDetailProps {
+    readProcessing: boolean;
     message: Message;
     onBack: () => void;
     onMarkAsRead?: (id: number) => void;
@@ -23,12 +27,15 @@ interface ContactMessageDetailProps {
 }
 
 export default function ContactMessageDetail({
+    readProcessing,
     message,
     onBack,
     onMarkAsRead,
     onDelete,
     modal,
 }: ContactMessageDetailProps) {
+    const canEdit = can("contact-message.edit");
+
     const handleConfirmDelete = () => {
         onDelete(message.id);
     };
@@ -115,12 +122,16 @@ export default function ContactMessageDetail({
                             <div className="flex items-center gap-2 w-full">
                                 {message.status === "new" ? (
                                     <span className="flex items-center gap-1.5 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">
-                                        <span className="size-3.5 animate-pulse rounded-full bg-primary" />{" "}
+                                        <span className="relative size-3">
+                                            <span className="absolute inset-0 animate-ping rounded-full bg-primary opacity-75"></span>
+                                            <span className="relative block size-3 rounded-full bg-primary"></span>
+                                        </span>
                                         Belum Dibaca
                                     </span>
                                 ) : (
                                     <span className="flex items-center gap-1.5 rounded-full bg-secondary/10 px-2 py-0.5 text-xs font-semibold">
-                                        <CheckCircle className="size-3.5 "/> Sudah Dibaca
+                                        <CheckCircle className="size-3.5 " />{" "}
+                                        Sudah Dibaca
                                     </span>
                                 )}
                                 {message.read_at && (
@@ -144,20 +155,34 @@ export default function ContactMessageDetail({
                     </p>
                 </div>
 
-                {message.status === "new" && (
-                    <div className="flex gap-2">
+                <div className="flex justify-end gap-2">
+                    {can("contact-message.delete") && (
                         <Button
-                            variant="outline"
+                            variant="destructive"
+                            size="sm"
+                            onClick={() => modal.openDelete(message)}
+                        >
+                            <Trash className="mr-2 size-4" />
+                            Hapus Pesan
+                        </Button>
+                    )}
+                    {message.status === "new" && canEdit && (
+                        <Button
                             size="sm"
                             onClick={() =>
                                 onMarkAsRead && onMarkAsRead(message.id)
                             }
+                            disabled={readProcessing}
                         >
-                            <CheckCircle className="mr-2 size-4" />
+                            {readProcessing ? (
+                                <Spinner />
+                            ) : (
+                                <CheckCircle className="size-4" />
+                            )}
                             Tandai Sudah Dibaca
                         </Button>
-                    </div>
-                )}
+                    )}
+                </div>
             </CardContent>
             <DeleteAlert
                 modal={modal}

@@ -17,6 +17,8 @@ import type { useModalType } from "@/types/modal";
 import type { User } from "@/types/user";
 import { RoleName } from "@/types/role";
 import { create, update } from "@/routes/dashboard/user";
+import { Spinner } from "@/components/ui/spinner";
+import { Save } from "lucide-react";
 
 type FieldConfig = ComponentProps<typeof FormField>;
 
@@ -168,11 +170,8 @@ export default function UserFormModal({ roles, modal }: UserFormModalProps) {
                             Batal
                         </Button>
                         <Button type="submit" disabled={processing}>
-                            {processing
-                                ? "Menyimpan..."
-                                : isEdit
-                                  ? "Simpan"
-                                  : "Tambah"}
+                            {processing ? <Spinner /> : <Save />}
+                            Simpan
                         </Button>
                     </DialogFooter>
                 </form>
